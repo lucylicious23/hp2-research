@@ -253,13 +253,13 @@ for f, owners in slot_owner.items():
     v, i = owners[0]
     meth = "GetClassName" if v in real_name and real_name[v][1] == i else "vf%02d" % i
     out_names.append(("%08x" % f, "func", "%s::%s" % (final[v], meth), "virtual slot %d of %s" % (i, final[v])))
-with open(outdir + "\\class_names.tsv", "w", encoding="utf-8") as fh:
+with open(os.path.join(outdir, "class_names.tsv"), "w", encoding="utf-8") as fh:
     for row in out_names:
         fh.write("\t".join(row) + "\n")
 for v in vt_starts:
     names[v] = [final[v]] + [c for c in names[v] if c != final[v]]
 
-with open(outdir + "\\classes.tsv", "w", encoding="utf-8") as fh:
+with open(os.path.join(outdir, "classes.tsv"), "w", encoding="utf-8") as fh:
     fh.write("vtable\tslots\tparent\tname_candidates\tctors_dtors\tmembers\n")
     for v in vt_starts:
         fh.write("%08x\t%d\t%s\t%s\t%s\t%s\n" % (
@@ -278,7 +278,7 @@ def label(v):
     return "%s `vt_%08x` (%d slots)" % (n, v, len(vt_slots[v]))
 
 
-with open(outdir + "\\class_tree.md", "w", encoding="utf-8") as fh:
+with open(os.path.join(outdir, "class_tree.md"), "w", encoding="utf-8") as fh:
     fh.write("# Recovered class hierarchy (vtable based, heuristic names)\n\n")
     fh.write("vtables: %d, with parent: %d, roots: %d\n\n" % (len(vt_starts), len(parent), len(roots)))
 
