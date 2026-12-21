@@ -7,11 +7,14 @@ and guesses class names from strings used by each class's own virtual methods.
 Usage: python classes.py <NFSHP2.exe> <functions.tsv> <strings_xref.tsv> <out_dir>
 Writes classes.tsv, class_tree.md, class_names.tsv (for make_names merge).
 """
-import collections, re, struct, sys
+import collections, os, re, struct, sys
 import capstone, pefile
 from capstone import x86
 
+if len(sys.argv) < 5:
+    sys.exit(__doc__)  # no arguments: print the usage
 exe, ftsv, stsv, outdir = sys.argv[1:5]
+os.makedirs(outdir, exist_ok=True)
 pe = pefile.PE(exe)
 B = pe.OPTIONAL_HEADER.ImageBase
 secs = {s.Name.rstrip(b"\0").decode(): (B + s.VirtualAddress, B + s.VirtualAddress + max(s.Misc_VirtualSize, s.SizeOfRawData), s) for s in pe.sections}

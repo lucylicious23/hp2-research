@@ -7,6 +7,8 @@ Usage: python merge_names.py <_RE dir> <out.tsv> <codex_report.md> [more reports
 """
 import os, re, sys
 
+if len(sys.argv) < 4:
+    sys.exit(__doc__)  # no arguments: print the usage
 redir, out = sys.argv[1], sys.argv[2]
 reports = sys.argv[3:]
 funcs = {}

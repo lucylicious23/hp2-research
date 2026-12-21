@@ -1,7 +1,7 @@
 """Lists the speech banks HP2 indexes in speechdr.viv but ships without audio.
 
 Usage: python cut_speech.py <audio\\speech\\english> <out.md>
-Header layout (RE-3 D3 + own check): +0 bank id (u16), +2 location id (u16, ffff = none),
+Header layout (from the audio analysis, checked against the files): +0 bank id (u16), +2 location id (u16, ffff = none),
 +5 line count, +7 size scale ((x+1)*256), +8 .dat size / scale (u32).
 """
 import collections, glob, os, struct, sys
@@ -65,4 +65,6 @@ def main(folder, out):
     print(s, c, len(names))
 
 if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)  # no arguments: print the usage
     main(sys.argv[1], sys.argv[2])

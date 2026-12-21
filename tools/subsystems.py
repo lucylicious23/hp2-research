@@ -5,6 +5,8 @@ Usage: python subsystems.py <NFSHP2.exe> <_RE dir>   (writes subsystems.tsv and 
 import csv, os, struct, sys
 import pefile, capstone
 
+if len(sys.argv) < 3:
+    sys.exit(__doc__)  # no arguments: print the usage
 exe, redir = sys.argv[1:3]
 pe = pefile.PE(exe)
 B = pe.OPTIONAL_HEADER.ImageBase

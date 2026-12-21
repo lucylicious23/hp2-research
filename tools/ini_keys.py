@@ -6,7 +6,10 @@ ini keys but never appear in any shipped .ini -> candidates for hidden / unused 
 """
 import os, re, sys, collections
 
+if len(sys.argv) < 3:
+    sys.exit(__doc__)  # no arguments: print the usage
 root, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
 keys = collections.defaultdict(set)
 sections = collections.defaultdict(set)
 for dp, dn, fn in os.walk(root):

@@ -114,6 +114,8 @@ def walk(root, ext):
 
 
 def main():
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)  # no arguments: print the usage
     cmd = sys.argv[1]
     if cmd == "viv-list":
         data = open(sys.argv[2], "rb").read()

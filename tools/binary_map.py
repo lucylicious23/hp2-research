@@ -4,6 +4,8 @@ Usage: python binary_map.py <functions.tsv> <out.md>
 """
 import re, sys, collections
 
+if len(sys.argv) < 3:
+    sys.exit(__doc__)  # no arguments: print the usage
 src, out = sys.argv[1], sys.argv[2]
 STOP = set("the and for not with this that from are was can has have into you your out all any but err error file "
            "failed invalid null true false none data size type name value list count unknown".split())

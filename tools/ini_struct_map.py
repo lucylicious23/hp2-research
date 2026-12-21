@@ -5,6 +5,8 @@ Usage: python ini_struct_map.py <NFSHP2_decompiled.c> <out.md> [<out.tsv>]
 """
 import re, sys, collections
 
+if len(sys.argv) < 3:
+    sys.exit(__doc__)  # no arguments: print the usage
 src, out = sys.argv[1], sys.argv[2]
 tsv = sys.argv[3] if len(sys.argv) > 3 else None
 GET = re.compile(r"(?:IniFile::Get|CarIni::Require)(Int|Float|String|Short)\([^;]*?(?:s_([A-Za-z_][A-Za-z0-9_]*?)_[0-9a-f]{8}|(&?DAT_[0-9a-f]+))[^;]*?,\s*(&?[A-Za-z_][A-Za-z0-9_\[\]]*)")

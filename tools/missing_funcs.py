@@ -9,6 +9,8 @@ Usage: python missing_funcs.py <NFSHP2.exe> <_RE dir> <out.tsv>
 import bisect, csv, os, struct, sys
 import pefile, capstone
 
+if len(sys.argv) < 4:
+    sys.exit(__doc__)  # no arguments: print the usage
 exe, redir, out = sys.argv[1:4]
 pe = pefile.PE(exe)
 B = pe.OPTIONAL_HEADER.ImageBase

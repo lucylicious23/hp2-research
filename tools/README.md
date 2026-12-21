@@ -34,4 +34,4 @@ These work on `NFSHP2.exe` and on the files that [`HP2Export.java`](../symbols/R
 | `make_names.py` | Generates names for INI variables, developer switches and EAGL bindings. |
 | `merge_names.py` | Merges all name sources into one table for `HP2Names.java`, by priority. |
 
-The first lines of each script describe what it does and how to call it.
+Run a script without arguments to see how to call it. The first lines of each script describe what it does.

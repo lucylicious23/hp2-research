@@ -4,6 +4,8 @@ Usage: python make_names.py <NFSHP2_decompiled.c> <args_table.txt> <out names.ts
 """
 import re, sys, collections
 
+if len(sys.argv) < 4:
+    sys.exit(__doc__)  # no arguments: print the usage
 src, table, out = sys.argv[1:4]
 names = {}      # addr -> (kind, name, comment)
 conflicts = []
