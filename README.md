@@ -53,21 +53,21 @@ The decompiler output itself is not published. With the symbol tables here, you 
 | Folder | Contents |
 |---|---|
 | [docs/overview.md](docs/overview.md) | The research in short: executable, address map, engine overview, data formats, developer switches, hidden INI keys, cut content, bugs in the original |
-| `docs/handbook/` | The full research handbook, chapter by chapter. Being translated into English. |
+| [docs/handbook](docs/handbook/README.md) | The full research handbook in 21 chapters: engine, simulation, race flow, vehicles, physics, AI, police, camera, tracks, rendering, audio, replays, network, cut content and an address reference |
 | [symbols](symbols/README.md) | Names, missing functions and recovered classes for Ghidra, and the scripts that apply them |
 | [tools](tools/README.md) | Python tools: `.viv` archives, EAGL model objects, class recovery, name merging, cut speech |
 
 ## Highlights
 
-- **Two threads.** The simulation runs at a fixed 60 Hz in its own thread, separate from rendering.
-- **PS2 inheritance.** Models and animations are MIPS ELF object files from the PlayStation 2 version, linked by the PC executable at runtime.
-- **Replays re-simulate the race.** The game records only each player's driving command per tick and plays a replay back by simulating the race again.
+- **Fixed 60 Hz simulation.** Every frame, the game catches up the simulation in fixed steps of 1/60 second, at most 15 per frame.
+- **Console heritage.** Models and animations are MIPS ELF object files, the object format of the PlayStation 2 toolchain. The PC executable links them itself at runtime.
+- **Replays re-simulate the race.** The game records each player's driving command 30 times a second, with one coordinate for a sync check, and plays a replay back by simulating the race again.
 - **Developer switches.** 77 command-line switches; 36 still have code behind them, and the names of the other 41 hint at removed features such as split screen and playing as a cop.
 - **Hidden settings.** INI keys that the game reads but no shipped file sets, for example `freezeCops`.
 - **Cut content.** Three emergency vehicles, about 209 minutes of indexed speech without audio, a hidden replay button in the pause menu, an unused wet asphalt surface and a screen droplet effect that no shipped effect uses.
 - **Bugs in the original.** The PC car loader writes the anti-roll bar values into the anti-dive and anti-squat fields, so the anti-roll bars stay at zero.
 
-Details are in the [overview](docs/overview.md).
+The [overview](docs/overview.md) sums up the research. The [handbook](docs/handbook/README.md) has the detail.
 
 ## Target version
 
@@ -77,7 +77,7 @@ All addresses are for `NFSHP2.exe` **version 1.32.20-R** (official patch 242): P
 
 1. Load your own `NFSHP2.exe` (version 1.32.20-R) into Ghidra and let the default analysis run.
 2. Apply the symbols as described in [symbols/README.md](symbols/README.md).
-3. Read the [overview](docs/overview.md) for orientation.
+3. Read the [overview](docs/overview.md) for orientation, then the [handbook](docs/handbook/README.md) chapters you need.
 
 ## How this was made
 

@@ -1,0 +1,710 @@
+# 8. Police and pursuits
+
+## Contents
+
+- [Police management](#police-management)
+- [Configuration](#configuration)
+- [Officer states](#officer-states)
+- [Radar and detection](#radar-and-detection)
+- [Immunity](#immunity)
+- [The pursuit object](#the-pursuit-object)
+- [Pursuit levels](#pursuit-levels)
+- [The escape countdown](#the-escape-countdown)
+- [Threat radius](#threat-radius)
+- [Arrests](#arrests)
+- [Damage to AI fugitives](#damage-to-ai-fugitives)
+- [Pursuit tactics](#pursuit-tactics)
+- [Backup](#backup)
+- [Roadblocks](#roadblocks)
+- [Spike strips](#spike-strips)
+- [Helicopters](#helicopters)
+- [Police stun](#police-stun)
+- [Playing as a police officer](#playing-as-a-police-officer)
+
+## Police management
+
+The police system combines individual officers, shared pursuits, global management and specialised roadblock, spike strip and helicopter systems.
+
+The active race class evaluates the result.
+
+| Resource | Identified capacity |
+|---|---:|
+| Shared pursuits | 2 |
+| Officers per pursuit | 3 |
+| Regular police references | 8 |
+| Roadblock police references | 4 |
+| Helicopter references | 2 |
+| Helicopter projectile references | 5 |
+| Spike strips | 2 |
+| Shared roadblock reservation | 1 |
+
+### `ChaseManager`
+
+The global manager, `g_chaseManager`, is at `0x703348`.
+
+| Offset | Meaning |
+|---|---|
+| `+0x00` | Regular police pointers |
+| `+0x20` | Roadblock police pointers |
+| `+0x50` | Regular police count |
+| `+0x52` | Roadblock police count |
+| `+0x58` | Active pursuit count |
+| `+0x80` | Available roadblock location count |
+| `+0x84` | Roadblock location list |
+| `+0x94` | Owner of the roadblock reservation |
+
+`ChaseManager::Update` at `0x4ABB20` manages speed traps, available officers and current pursuits.
+
+The examined configuration uses `initialSpawnDelay=30`, equivalent to 1,800 simulation ticks.
+
+The normal initial target is one active speed trap. A human `PlayerCop` can reduce it to zero.
+
+A police force of several cars therefore need not have several officers waiting visibly on the road at the same time.
+
+## Configuration
+
+Two main files control police behaviour.
+
+| File | Main responsibilities |
+|---|---|
+| `AI\racetune.ini` | Radar, arrests, threat radius, driver tuning, immunity and fugitive damage |
+| `AI\AIChaseDefs.ini` | Pursuit duration, spawning, backup, roadblocks, helicopters, projectiles and stun |
+
+The difficulty-dependent loader is at `0x4C84F0`. The cop and fugitive settings come from the relevant `*_CopMode` sections.
+
+`AIChase::LoadChaseDefs` at `0x4ACBE0` reads the second file.
+
+### Hidden roadblock settings
+
+| Key in `[roadblock]` | Default | Meaning |
+|---|---:|---|
+| `freezeCops` | 0 | Affects police activity and distance decisions |
+| `startPursuitLevel` | -1 | Overrides the input to the pursuit level selection |
+| `startPursuitStrategy` | -1 | Supplies a strategy value that later selection can overwrite |
+| `spikestripSize` | 1.0 | Spike strip size |
+| `fudgeSpacing` | 0.2 | Additional spacing |
+| `secondsMinBackupWait` | 10 | Minimum backup wait |
+| `secondsMaxBackupWait` | 15 | Maximum backup wait |
+
+**Derived from the code.** These INI keys have identified readers. Their effects have not all been tested through edited configuration files.
+
+### Freezing the police
+
+`g_chase_freezeCops` at `0x70319C` influences several police distance and idle decisions.
+
+Relevant paths include `0x4A9890`, `0x4A98C0`, `0x4ADF90` and `0x4AF450`. The radar routine itself has no direct read of this flag.
+
+The same flag can also affect ordinary AI racers through the branch at `0x4C39B6`.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can freeze police separately from other racers, change live police tuning and hold a pursuit at a selected level.
+
+The separate implementation intended to keep a larger set of police values fixed across resets remains untested.
+
+## Officer states
+
+`AICop` occupies `0x784` bytes and has vtable `0x6625B0`.
+
+`CopAI::GetStateName` at `0x4A9030` supplies the original state names. `CopAI::GetEventName` at `0x4A90B0` supplies event names.
+
+The current state is stored at `AICop+0x23C`.
+
+| ID | Original name | Meaning |
+|---:|---|---|
+| 0 | `Inactivated` | Inactive |
+| 1 | `EnterSpeedTrap` | Move into a speed trap |
+| 2 | `SpeedTrap` | Wait for a speeding racer |
+| 3 | `Roadblock` | Form a roadblock |
+| 4 | `pursuitAcceleration` | Accelerate into pursuit |
+| 5 | `pursuit` | Active pursuit |
+| 6 | `ticket` | Arrest or ticket |
+| 7 | `PulloverAndWait` | Pull over and wait |
+| 8 | `AwaitingReassignment` | Wait for another assignment |
+
+The event system contains 13 identified events numbered 0–12.
+
+Detection of a racer creates an event. A successful assignment to a pursuit causes the corresponding state change. An officer cannot normally begin pursuing a target without a valid pursuit object.
+
+**Not confirmed.** Complete normal entry paths for states 4 and 8 have not been established.
+
+## Radar and detection
+
+### Speed trap locations
+
+The surviving class names include `copSpawnLocationManager` and `copRoadblockLocationManager`.
+
+| Address | Purpose |
+|---|---|
+| `0x4AFB60` | Build the speed trap location list |
+| `0x4AF800` | Select a location for an officer |
+| `0x4ABB20` | Update deployment |
+
+A speed trap location record occupies `0x28` bytes.
+
+The game selects an inactive regular officer and assigns an appropriate location. It can later reuse the same car elsewhere on the route.
+
+`copSpawnDistanceThreshold=300.0` relates primarily to placement and deployment. Radar detection uses a separate range calculation.
+
+### Detecting a speeding racer
+
+`AICop::DetectSpeeder` at `0x4A9B00` requires a suitable officer state, automatic detection, no existing pursuit assignment and an eligible neighbouring racer.
+
+The racer must be available for pursuit and outside the applicable immunity conditions.
+
+| Address | Value | Meaning |
+|---|---:|---|
+| `0x699904` | 40 | Minimum radar radius |
+| `0x69990C` | 60 | Forward limit in mph |
+| `0x699910` | −15 | Reverse limit in mph |
+
+The game multiplies the signed speed in m/s by 2.23699.
+
+Radar range is the greater of 40 and `speedMph×Cop.Radar.time`.
+
+A racer within range can trigger a pursuit when travelling above 60 mph, reversing below −15 mph or driving with a punctured tyre.
+
+| Speed | Equivalent |
+|---|---:|
+| 60 mph | 96.56 km/h |
+| −15 mph | −24.14 km/h |
+| 10 mph | 16.09 km/h |
+
+### Radar time
+
+| Difficulty | `Cop.Radar.time` |
+|---|---:|
+| Beginner | 1.0 |
+| Intermediate | 1.5 |
+| Advanced | 2.0 |
+
+The game uses the numerical speed in mph directly in the distance calculation.
+
+| Speed | Beginner | Intermediate | Advanced |
+|---:|---:|---:|---:|
+| 61 mph | 61 | 91.5 | 122 |
+| 80 mph | 80 | 120 | 160 |
+| 100 mph | 100 | 150 | 200 |
+| 150 mph | 150 | 225 | 300 |
+| 200 mph | 200 | 300 | 400 |
+
+The signed speed means that reversing uses the minimum radius even when the reverse-speed condition is met.
+
+### Collision detection
+
+`AICop::OnCollision` at `0x4A9FB0` provides another way to start a pursuit.
+
+A collision with a police car can initiate a chase independently of normal radar detection. This path also processes collision consequences during a pursuit and police stun.
+
+## Immunity
+
+### After a pursuit
+
+| Difficulty | `Perp.gracePeriod` |
+|---|---:|
+| Beginner | 20 s |
+| Intermediate | 15 s |
+| Advanced | 15 s |
+
+The pursuit end path at `0x4A8780` stores a timestamp in the target. The check at `0x4C2F10` uses that time to restrict a new pursuit.
+
+A collision-related entry against a human racer has a separate shorter period of five seconds.
+
+### Near the finish
+
+The examined configuration sets `SecondsImmunityBeforeFinish=20`.
+
+For a suitable near-finish candidate, detection compares remaining distance with the value at `C+0x740` multiplied by this setting.
+
+If the product exceeds the remaining distance, the officer can skip detection.
+
+**Not confirmed.** The exact meaning of `C+0x740` remains unresolved. The setting cannot yet be described as a guaranteed 20 seconds of immunity.
+
+## The pursuit object
+
+`g_chases` at `0x7030B0` contains two `AIChase` objects of `0x74` bytes each.
+
+| Offset | Meaning |
+|---|---|
+| `+0x0C` | Planned additional officers |
+| `+0x10` | Roadblock formation |
+| `+0x14` | Helicopter requested |
+| `+0x1C` | Up to three officer pointers |
+| `+0x28` | Participating officer count |
+| `+0x2C` | Target |
+| `+0x30` | Assigned helicopter |
+| `+0x34` | Current pursuit level |
+| `+0x38` | Maximum level |
+| `+0x3C` | Requested result |
+| `+0x44` | Total duration |
+| `+0x48` | Remaining duration |
+| `+0x4C` | Last timer update |
+| `+0x50` | Last threat contact |
+| `+0x54` | Countdown hold threshold |
+| `+0x58` | Pursuit phase |
+| `+0x5C` | Result |
+| `+0x60` | Roadblock location |
+| `+0x6C` | Support already processed |
+| `+0x70` | Helicopter activation tick |
+
+### Pursuit phases
+
+The dispatcher at `0x4ABDA0` processes five phases.
+
+| Phase | Reconstructed name | Purpose |
+|---:|---|---|
+| 0 | `Inactive` | No pursuit |
+| 1 | `Starting` | Initial pursuit setup |
+| 2 | `Active` | Timer, threat, support and arrest |
+| 3 | `Busted` | Process the arrest |
+| 4 | `BustSequence` | Wait for the arrest sequence to finish |
+
+The start function at `0x4A8660` initialises the pursuit. The transition at `0x4A8600` uses an initial threshold of 180 ticks, or three seconds.
+
+An officer can already follow the player with flashing lights while the shared pursuit remains in phase 1.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can initiate a pursuit and call all available forms of support. The combined maximum deployment waits for an active pursuit before requesting resources that require phase 2.
+
+## Pursuit levels
+
+`ChaseManager::BeginPursuit` at `0x4AAC10` selects the level in the normal pursuit path.
+
+The selection at `0x4AAD35`–`0x4AAD8E` uses difficulty and the number of previous pursuits.
+
+| Previous pursuits | Beginner | Intermediate | Advanced |
+|---:|---:|---:|---:|
+| 0 | 1 | 2 | 3 |
+| 1 | 1 | 2 | 4 |
+| 2 | 2 | 3 | 4 |
+| 3 | 2 | 3 | 5 |
+| 4 | 3 | 4 | 5 |
+| 5 or more | 3 | 4 | 5 |
+
+A non-human target receives level 1 in the corresponding normal path.
+
+### `startPursuitLevel`
+
+The hidden setting supplies a replacement input to this table. The game subtracts one from the supplied value.
+
+For example, `startPursuitLevel=3` gives an input of two previous pursuits.
+
+| Difficulty | Resulting level |
+|---|---:|
+| Beginner | 2 |
+| Intermediate | 3 |
+| Advanced | 4 |
+
+### Pursuit duration
+
+`AIChase::SetPursuitLevelDuration` at `0x4A8580` accepts levels 1–5.
+
+| Level | Setting | Seconds | Ticks |
+|---:|---|---:|---:|
+| 1 | `pursuitLevel_1_Duration` | 30 | 1,800 |
+| 2 | `pursuitLevel_2_Duration` | 30 | 1,800 |
+| 3 | `pursuitLevel_3_Duration` | 45 | 2,700 |
+| 4 | `pursuitLevel_4_Duration` | 45 | 2,700 |
+| 5 | `pursuitLevel_5_Duration` | 45 | 2,700 |
+
+The loader can read `pursuitLevel_0_Duration`, but the level setter rejects level zero.
+
+## The escape countdown
+
+`AIChase::UpdateEscapeTimer` at `0x4A8A70` maintains the remaining pursuit duration.
+
+The displayed fraction corresponds to remaining ticks divided by total ticks.
+
+The constant `g_chase_countdownHoldFraction` at `0x6998EC` is 0.2.
+
+| Pursuit duration | Final 20% |
+|---:|---:|
+| 30 s | 6 s |
+| 45 s | 9 s |
+
+The global threat grace period at `0x703050` is normally 120 ticks, or two seconds.
+
+When an officer threatens the target, the game updates the last threat timestamp. Below the hold threshold, recent threat contact can stop the countdown from decreasing.
+
+The final part of the bar therefore behaves differently from the beginning. The player must leave the effective threat area and remain clear long enough for the grace period to expire.
+
+The game can then reduce the remaining time to zero and award an escape.
+
+### Special cases
+
+The timer has additional handling for:
+
+- A human officer pursuing an AI fugitive.
+- An AI officer pursuing a car with a damaged tyre.
+
+These cases can count as a continuing threat independently of the ordinary officer count.
+
+A racer who has finished can receive a forced escape. The `-aicopswin` behaviour can convert an escape into an arrest.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can keep a pursuit running, force the police to win or cause an immediate escape or arrest.
+
+## Threat radius
+
+The threat classification routine is at `0x4C3160`.
+
+| Difficulty | `Cop.Threat.radius` |
+|---|---:|
+| Beginner | 30 |
+| Intermediate | 45 |
+| Advanced | 60 |
+
+The examined settings use `Cop.Threat.racePositionFactor=0.5` at all three difficulties.
+
+The recovered calculation starts with the base radius. Where its denominator is non-zero, it multiplies the radius by approximately:
+
+`1−(racePosition/denominator)×racePositionFactor`
+
+The leader has position zero and receives the full radius. Drivers further back can have a smaller radius.
+
+**Not confirmed.** The exact meaning of the denominator in every race context remains unresolved.
+
+Three police ranges serve separate purposes.
+
+| Radius | Purpose |
+|---|---|
+| Radar | Start a pursuit |
+| Threat | Control escape countdown progress |
+| Arrest | Determine whether a slow target can be arrested |
+
+**Tested in the game.** The [3D police radius display](https://github.com/lucylicious23/HP2Menu) follows the observed police behaviour.
+
+## Arrests
+
+The active pursuit update at `0x4AC0D0` checks whether the target is slow enough and whether an officer is near enough.
+
+| Condition | Beginner | Intermediate | Advanced |
+|---|---:|---:|---:|
+| Arrest radius | 15 | 15 | 15 |
+| Arrest speed | 10 mph | 10 mph | 10 mph |
+| Arrest time | 3 s | 3 s | 3 s |
+
+The speed setting is `Cop.Bust.speed`. The active caller converts the target's speed to mph before comparing it with the threshold, despite the unit suggested by the configuration comment.
+
+### Arrest sequence
+
+| Address | Purpose |
+|---|---|
+| `0x4AC0D0` | Process the active pursuit |
+| `0x4A8F20` | Compare speed with the arrest threshold |
+| `0x4A8E90` | Update the arrest timer |
+| `0x4A8F50` | Check timer expiry |
+| `0x4A8C20` | Set the pursuit result |
+| `0x4AC370` | Process the arrest |
+| `0x4AC630` | Complete the arrest sequence |
+
+The normal calculation first checks whether the absolute speed is below 10 mph. A nearby officer within the arrest radius can then contribute to the arrest timer.
+
+The timer expiry check requires strictly more than 180 global simulation ticks.
+
+The contact grace period at `0x703060` is normally 15 ticks, or 0.25 seconds.
+
+The timer separately tracks the start of low speed, the last close officer contact, the current contact state and the speed condition. Brief contact loss and sustained separation can therefore have different effects.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supports normal arrests, a filling arrest bar without an arrest, and complete arrest prevention.
+
+## Damage to AI fugitives
+
+`Perp` has an additional damage meter at `Perp+0x294`.
+
+`Perp::OnCollision` at `0x4C0270` evaluates an impact against the relevant police vehicle. The recovered impact calculation uses the ratio of collision data elements 1 and 14.
+
+Damage begins above a minimum impact. An impact reaching the maximum fills the meter. Intermediate impacts add a fraction proportional to their position between the two thresholds.
+
+| Difficulty | Minimum impact | Maximum impact |
+|---|---:|---:|
+| Beginner | 2 | 30 |
+| Intermediate | 5 | 30 |
+| Advanced | 10 | 40 |
+
+Reaching a damage value of one can produce an arrest.
+
+Helicopter projectiles add damage through `0x4C01E0`. The examined `Perp.projectileDamage` value is 0.5.
+
+**Not confirmed.** An equivalent damage meter for the normal human `AIPlayer` has not been established.
+
+## Pursuit tactics
+
+The individual officer's tactic is at `AICop+0x244`.
+
+Values 1 and 7 occur in ordinary pursuits.
+
+### Tactic 7
+
+The calculation at `0x4ADF90` allows an officer to follow at a controlled distance.
+
+The desired gap is the target's absolute speed multiplied by `Cop.contentLagTime`, plus `Cop.contentLagDist`, limited by `Cop.contentLagDistMax`.
+
+| Setting | Examined value |
+|---|---:|
+| `Cop.contentLagDist` | 0.0 |
+| `Cop.contentLagTime` | 1.0 |
+| `Cop.contentLagDistMax` | 10.0 |
+
+Other tactics can initially calculate a target point with no lag. The steering path also considers road direction, nearby cars and target movement.
+
+### Strategy selection
+
+The following table describes the ordinary strategy choices before resource checks and special overrides.
+
+| Level | Strategy | Probability | Additional action |
+|---:|---:|---:|---|
+| 1 | 0 | 1/3 | None, tactic 7 |
+| 1 | 1 | 1/3 | None, tactic 7 |
+| 1 | 2 | 1/3 | None, tactic 1 |
+| 2 | 0 | 1/3 | None |
+| 2 | 1 | 1/3 | Delayed backup |
+| 2 | 2 | 1/3 | None |
+| 3 | 0 | 1/4 | Delayed backup |
+| 3 | 1 | 1/4 | Roadblock |
+| 3 | 2 | 1/4 | Helicopter |
+| 3 | 3 | 1/4 | One immediate additional officer |
+| 4 | 0 | 1/4 | One immediate additional officer |
+| 4 | 1 | 1/4 | One immediate additional officer |
+| 4 | 2 | 1/4 | Additional officer and roadblock |
+| 4 | 3 | 1/4 | Additional officer and helicopter |
+| 5 | 0 | 1/2 | Additional officer and helicopter |
+| 5 | 1 | 1/2 | Additional officer and roadblock |
+
+| Address | Selection |
+|---|---|
+| `0x4AAC10` | Start and lower levels |
+| `0x4AB230` | Level 3 |
+| `0x4AB3B0` | Level 4 |
+| `0x4AB520` | Level 5 |
+| `0x4CFDB0` | AI random selection |
+
+`-helicoptersOnly` selects the helicopter branch in the level 3–5 strategy routines. Existing police involvement and other deployment conditions still apply.
+
+The `startPursuitStrategy` setting can be copied into a strategy field before the subsequent random selection at `0x4AADC0` overwrites it.
+
+**Not confirmed.** It is unreliable as a general strategy override and has not been established as a direct roadblock formation selector.
+
+## Backup
+
+The request method is at `0x4A8BB0`.
+
+Backup uses police cars already prepared for the race. The construction path at `0x4CA0E0` creates a complete police entity and vehicle. Its `-1` argument can refer to role or viewport assignment.
+
+Calling the constructor with `-1` does not provide a general live-spawn facility.
+
+### Waiting time
+
+| Address | Default |
+|---|---:|
+| `0x703098` | 600 ticks, 10 seconds |
+| `0x703094` | 900 ticks, 15 seconds |
+
+The game chooses a random delay within the inclusive range.
+
+The support check at `0x4A8B80` allows deployment when the scheduled time arrives or the remaining pursuit fraction falls below one half.
+
+It also checks whether support has already been processed. The completed state is stored at `AIChase+0x6C`.
+
+The loader reads `secondsMinBackupWait` and `secondsMaxBackupWait` in `[roadblock]`. The examined `secondsBetweenTryingForBackup` entry has no identified effective reader in this path.
+
+**Tested in the game.** Direct requests for backup work through [HP2Menu](https://github.com/lucylicious23/HP2Menu).
+
+## Roadblocks
+
+| Address | Purpose |
+|---|---|
+| `0x4AF620` | Build the location list |
+| `0x4AEC50` | Calculate location geometry |
+| `0x4AF450` | Select a location |
+| `0x4AB090` | Check deployment availability |
+| `0x4ABED0` | Create the roadblock |
+| `0x4AEDE0` | Position police cars |
+| `0x4AEC10` | Clear a location |
+| `0x4AC9A0` | Process the outcome |
+
+Roadblock location records occupy `0x40` bytes. The location vtable is `0x66282C`.
+
+### Location selection
+
+The game prefers an available location at a suitable distance. On an open track, it tries to avoid locations behind the target.
+
+The examined `Roadblock.playerDistance` value is 300. This is a preferred distance. The game can choose a nearer location if no better alternative exists.
+
+### Formations
+
+| Formation | Police cars | Spike strip |
+|---:|---:|---|
+| 0 | 1 | Yes |
+| 1 | 2 | No |
+| 2 | 2 | Yes |
+
+The formation is stored at `AIChase+0x10`.
+
+The ordinary strategy availability check considers the existing reservation, available roadblock officers and a free spike strip.
+
+This can make a formation without a strip depend on the general strip availability check. If resources are missing, the strategy can fall back to a helicopter.
+
+The shared reservation owner is at `ChaseManager+0x94`, also available as `g_roadblockOwnerChase` at `0x7033DC`.
+
+**Tested in the game.** Creating and clearing roadblocks and selecting formations work through [HP2Menu](https://github.com/lucylicious23/HP2Menu).
+
+## Spike strips
+
+`Spikestrip::Spikestrip` at `0x4C7050` creates an object of `0x140` bytes.
+
+The manager searches loaded track objects for the prefix `spikestrip` at `0x4C77C0`. It manages two strips.
+
+| Offset | Meaning |
+|---|---|
+| `+0xE8` | Availability |
+| `+0x11C` | Associated roadblock location |
+
+| Address | Purpose |
+|---|---|
+| `0x4C7A50` | Check availability |
+| `0x4C7A80` | Reserve a strip |
+| `0x4C7390` | Place the strip |
+| `0x4AF090` | Calculate geometry and spacing |
+| `0x4C7430` | Check wheel contacts |
+| `0x4C2FC0` | Process the hit |
+
+The contact calculation transforms the wheel positions and returns a bitmask of the wheels that crossed the strip.
+
+The driver logic processes newly affected wheels, records the time, plays the puncture sound and applies tyre damage.
+
+This allows a vehicle to cross a strip with only some of its wheels.
+
+A strip needs a valid roadblock location reference. A visible strip placed independently of that relationship may have no physical effect.
+
+The examined configuration contains `fudgeSpace`, while the loader requests `fudgeSpacing`. The latter string is at `0x699DE4`.
+
+**Tested in the game.** Individual punctures through the native damage path work. Suppression of existing strip effects has been observed, although the combined strip and helicopter attack suppression feature remains partly tested.
+
+**Not confirmed.** Freely placing a fully functional spike strip remains open.
+
+## Helicopters
+
+The helicopter manager is `g_helicopterManager` at `0x7031AC`.
+
+### Functions
+
+| Address | Purpose |
+|---|---|
+| `0x4B40C0` | Obtain the manager |
+| `0x4B3D50` | Find helicopter and projectile resources |
+| `0x4B12A0` | Construct a helicopter |
+| `0x4B47E0` | Construct a projectile |
+| `0x4B42B0` | Reserve a helicopter |
+| `0x4ACB10` | Process a request |
+| `0x4B1860` | Activate a helicopter |
+| `0x4B2550` | Update flight |
+| `0x4B3120` | Calculate the attack flight |
+| `0x4B3AC0` | Check the drop conditions |
+| `0x4B4AC0` | Activate a projectile |
+| `0x4B5030` | Update projectile lifetime and damage |
+| `0x4B1CD0` | End the pursuit |
+
+Relevant resource names include `helicopter`, `blades_main`, `blades_tail` and `Tbarrel`.
+
+The `AIHelicopter` object occupies `0x6B4` bytes. The projectile object occupies `0x128` bytes.
+
+### Helicopter layout
+
+| Offset | Meaning |
+|---|---|
+| `+0x150` | Drop pattern |
+| `+0x158` | Projectile index within a series |
+| `+0x15C` | Reserved |
+| `+0x15D` | Active deployment |
+| `+0x160` | Completed drop series |
+| `+0x17C` | Flight state |
+| `+0x198` | Associated pursuit |
+| `+0x674` | Scheduled end of deployment |
+| `+0x67C` | Target reached sufficiently closely |
+| `+0x680` | Earliest next drop |
+| `+0x684` | Drop window open |
+| `+0x688` | Calculated fall time |
+| `+0x68C` | Additional vertical drop velocity |
+
+### Activation
+
+`AIChase+0x14` records the request.
+
+| Setting | Seconds | Ticks |
+|---|---:|---:|
+| `helicopterActivationDelay` | 8.5 | 510 |
+| `helicopterMaxFlightTime` | 45 | 2,700 |
+
+The activation path uses the road-based spawn search at `0x4CD1B0`. The recovered placement includes an additional height of 5.5 units and an initial speed of about 44.703 m/s.
+
+The helicopter must approach the target before attacking. The identified activation distance is 100.
+
+### Projectile prediction
+
+The attack logic predicts where the target will be when a projectile reaches the road.
+
+The basic fall-time relationship is approximately the square root of `2×height/gravity`. Further calculations account for the target's movement and projectile velocity.
+
+`0x4B3AC0` checks the earliest drop time, flight state, relative height, target position in the drop window and projectile availability.
+
+`0x4B39A0` supplies the spatial drop pattern.
+
+| Parameter | Examined value |
+|---|---:|
+| Maximum relative drop height | 25 |
+| Drop lead parameter | 0.5 |
+| Minimum drop interval | 1.0 s |
+| Maximum drop interval | 1.5 s |
+| Pause between series | 5.0 s |
+| Projectile mass | 1,000 |
+| Elasticity | 0.5 |
+| Projectile lifetime | 6.0 s |
+
+Changing global gravity also changes the assumptions used for projectile prediction.
+
+**Tested in the game.** A helicopter requested through [HP2Menu](https://github.com/lucylicious23/HP2Menu) entered pursuit and dropped barrels.
+
+**Partly tested.** Suppressing the attack path at `0x4B1AE2` still needs a reproducible test covering the different attack conditions.
+
+## Police stun
+
+A suitable impact can temporarily impair an officer.
+
+Relevant functions include `0x4A9FB0`, `AICar::ApplyStun` at `0x4A6D30` and `AICar::GetRemainingStun` at `0x4A6DA0`.
+
+The recovered strength calculation is approximately `(impact−3)×0.05`.
+
+A positive, limited strength produces a duration between the configured minimum and maximum. A longer existing stun can remain in effect.
+
+The examined `AIChaseDefs.ini` contains similarly named values in `[chase]` and `[cop stun]`.
+
+| Key in `[cop stun]` | Examined value |
+|---|---:|
+| `minAICopStunPeriod` | 10 |
+| `maxAICopStunPeriod` | 20 |
+| `copStunThreshold` | 0.4 |
+| `copCanBeStunned` | 1 |
+| `copCanBeStunnedByBoomObject` | 0 |
+| `copCanBeStunnedByAITraffic` | 1 |
+| `copCanBeStunnedByAIRacers` | 1 |
+| `copStunRadius` | 50.0 |
+
+The actual effect depends on the loader and collision path. Similar names in different sections do not establish that both sets of values are active.
+
+## Playing as a police officer
+
+`PlayerCop::ProcessTacticInput` at `0x4C1E00` handles the additional police controls.
+
+| Bit | Action | Function |
+|---:|---|---|
+| 9 | Select a target or begin pursuit | `0x4C2090` |
+| 10 | Request backup | `0x4C25F0` |
+| 11 | Request a roadblock | `0x4C2440` |
+| 12 | Request a helicopter | `0x4C22F0` |
+
+The target selection searches for an eligible racer with a physical distance and route distance of at most 500.
+
+It also checks direction and existing pursuit assignments.
+
+The direction comparison uses approximately 0.707. With normalised direction vectors, that corresponds to a half-angle of about 45°.
+
+These actions belong to `PlayerCop`. An `AIPlayer` driving a police-painted car retains the ordinary player controls unless the game constructs the correct police role.
+
+[Handbook](README.md) · [Previous: AI and traffic](07-ai-and-traffic.md) · [Next: Camera system](09-camera-system.md)

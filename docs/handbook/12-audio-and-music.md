@@ -1,0 +1,502 @@
+# 12. Audio and music
+
+## Contents
+
+- [Audio architecture](#audio-architecture)
+- [Volume controls](#volume-controls)
+- [Engine configurations](#engine-configurations)
+- [Player engine sounds](#player-engine-sounds)
+- [Low-volume engine cut-outs](#low-volume-engine-cut-outs)
+- [Music](#music)
+- [Speech banks](#speech-banks)
+- [Police radio](#police-radio)
+- [Sirens and horns](#sirens-and-horns)
+- [Acoustic zones](#acoustic-zones)
+- [Wind sounds](#wind-sounds)
+- [Environmental sound points](#environmental-sound-points)
+- [Location names](#location-names)
+
+## Audio architecture
+
+The game uses EA audio libraries and DirectSound.
+
+| Subsystem | Position |
+|---|---|
+| `AudioLoader` | `G+0x1C` |
+| `Audio` | `G+0x50` |
+| `Speech` | `G+0x54` |
+| `GameRules` | `G+0x48` |
+| `LevelManager` | `G+0x18` |
+
+| Address | Name | Purpose |
+|---|---|---|
+| `0x7930D4` | `g_audioEnabled` | Audio enabled |
+| `0x7930DC` | `g_vehicleAudioSuppressed` | Vehicle sounds suppressed |
+| `0x7930E0` | `g_audioPaused` | Audio paused |
+| `0x84E460` | `g_eaAudioInitialized` | Audio library ready |
+| `0x84E461` | `g_eaMasterGain` | Master volume |
+| `0x84E468` | `g_eaVoiceCount` | Voice capacity |
+| `0x84E4CC` | `g_eaVoices` | Active voices |
+| `0x84E4D0` | `g_eaRegisteredBanks` | Registered banks |
+
+`DirectSoundCreate_Thunk` is at `0x638440`. `EAAudio::OpenDirectSound` at `0x5F2910` and `EAAudio::ProbeDirectSound` at `0x5F2EA0` handle device setup.
+
+The library also provides `EAAudio::Lock` at `0x5ECE10` and `EAAudio::Unlock` at `0x5ECE30`.
+
+## Volume controls
+
+`AudioScreen::vf21` at `0x446530` connects the five audio options to the interface.
+
+| Channel | Option ID | `GameRules` offset | Mixer class |
+|---|---|---|---|
+| Menu music | `0x30` | `+0x918` | 4 |
+| Race music | `0x31` | `+0x91C` | 5 |
+| Engine | `0x32` | `+0x930` | 1 |
+| Speech and radio | `0x33` | `+0x934` | 3 |
+| Effects | `0x34` | `+0x920` | 2, 6, 7, 8 |
+
+The values are 32-bit integers. The PC sliders run up to 127. Several initial profile defaults are 100.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can adjust all five channels while the game is running.
+
+## Engine configurations
+
+The main engine audio resources include:
+
+- `audio\sfx\car.ini`
+- `audio\sfx\careng.viv`
+- `audio\sfx\cartable.viv`
+- `audio\sfx\volumes.ini`
+- `audio\sfx\oppbnk.viv`
+- `audio\sfx\genopp.bnk`
+
+The vehicle configuration selects an engine type.
+
+`VehicleAudio::LoadConfiguration` at `0x513EE0` reads the central audio configuration.
+
+Each engine record begins at `0x7930E4+engineType×0x34`.
+
+| Offset | Meaning |
+|---|---|
+| `+0x00` | Base volume |
+| `+0x04` | Pitch bend range |
+| `+0x08` | Bass or base pitch parameter |
+| `+0x0C` | Interior camera mix |
+| `+0x10` | Exterior camera mix |
+| `+0x14` | Archive name |
+| `+0x24` | Engine code |
+| `+0x2C` | Exhaust code |
+
+### Shared engine sounds
+
+| Vehicle folders | Type | Sound code | Base volume |
+|---|---:|---|---:|
+| `diablovt`, `murcie` | 0 | `pan` | 75 |
+| `f50` | 1 | `tst` | 74 |
+| `carrgt` | 2 | `993` | 73 |
+| `f1`, `f1lm` | 3 | `348` | 78 |
+| `xkr` | 4 | `ndf` | 66 |
+| `911t` | 5 | `tpr` | 72 |
+| `m5` | 6 | `bmw` | 71 |
+| `speedstr`, `vx220` | 7 | `dmr` | 65, fallback |
+| `hsvcgts` | 8 | `cvc` | 85 |
+| `cobrar` | 9 | `css` | 88 |
+| `vanq` | 10 | `snu` | 70 |
+| `cl55amg` | 11 | `prw` | 61 |
+| `modenas` | 12 | `bru` | 57 |
+| `corvz06` | 13 | `cmr` | 55 |
+| `elise` | 14 | `gti` | 56 |
+| `z8`, `crnvic` | 15 | `ctr` | 50 |
+| `barch` | 16 | `dnf` | 67 |
+| `clkgtr` | 17 | `prw` | 61 |
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can select another car's engine sound during loading while retaining the original driving physics. Pitch and RPM-dependent pitch changes also work.
+
+## Player engine sounds
+
+`EngineAudio::LoadPlayerEngine` at `0x4355E0` creates a player engine audio object of `0x1BC` bytes.
+
+Its pointer is `[0x6E26E8+viewport×4]`.
+
+| Offset | Meaning |
+|---|---|
+| `+0x04` | Input volume |
+| `+0x08` | Processed throttle |
+| `+0x0C` | Doppler factor |
+| `+0x0E` | Direction angle |
+| `+0x10` | Stereo position |
+| `+0x12` | Engine and exhaust balance |
+| `+0x13` | Layer slot count |
+| `+0x14` | Current RPM table position |
+| `+0x16` | Requested RPM table position |
+| `+0x1C` | Pitch bend range |
+| `+0x20` | Base pitch parameter |
+| `+0x24` | Interior mix |
+| `+0x28` | Exterior mix |
+| `+0x2C` | First group of layer states |
+| `+0x34` | First group of voice handles |
+| `+0xEC` | Second group of layer states |
+| `+0xF4` | Second group of voice handles |
+
+### Audio tables
+
+| Address | Data |
+|---|---|
+| `0x6E26C0` | `g_playerEngineRPMTables` |
+| `0x6E26C8` | `g_playerEngineCoastTables` |
+| `0x6E26D0` | `g_playerEngineLoadTables` |
+| `0x6E26D8` | `g_playerEngineActiveTables` |
+
+### From the accelerator to the mixer
+
+| Address | Function |
+|---|---|
+| `0x519F00` | `VehicleAudio::UpdateViewports` |
+| `0x51A670` | `VehicleAudio::UpdatePlayerSounds` |
+| `0x51D060` | `VehicleAudio::UpdateLocalEngine` |
+| `0x435430` | `EngineAudio::NormalizeRPM` |
+| `0x51CA10` | `Audio::CalculateChannelGain` |
+| `0x51E1E0` | `Audio::UpdateEnvironment` |
+| `0x4348F0` | `EngineAudio::UpdatePlayerParameters` |
+| `0x4350A0` | `EngineAudio::UpdateBothPlayers` |
+| `0x4349E0` | `EngineAudio::UpdateLayerVoices` |
+
+The first part of the calculation normalises RPM between `MinRPM` and `RedLine` into a range of 0–127.
+
+For a normalised value `r`, the following table index is approximately `32+floor(r×408/128)`. The maximum used index is about 436.
+
+The audio system keeps an additional throttle history at `0x7A0C5C`.
+
+When throttle increases, the recorded state moves halfway towards the target. When it decreases, it moves one eighth of the way.
+
+The resulting sound also depends on camera distance, Doppler effect, stereo direction, interior or exterior view, base pitch, volume and the RPM and load tables.
+
+## Low-volume engine cut-outs
+
+The PC game performs several volume calculations using integers. A quiet layer can round down to zero and lose its active voice.
+
+At the engine gain call at `0x51D247`, `Audio::CalculateChannelGain` at `0x51CA10` produces a value approximately equal to:
+
+`floor(baseVolume×engineSlider×127/16384)`
+
+For an engine with a base volume of 56:
+
+| Slider | Intermediate gain |
+|---:|---:|
+| 127 | 55 |
+| 64 | 27 |
+| 32 | 13 |
+| 24 | 10 |
+| 16 | 6 |
+| 12 | 5 |
+| 8 | 3 |
+| 4 | 1 |
+| 2 | 0 |
+
+The remaining calculations apply RPM curves, load curves, engine and exhaust balance, bank volume and master volume. Further integer rounding occurs along this path.
+
+### Lotus Elise example
+
+The examined idle example uses a base volume of 56, engine slider 12, zero throttle and master volume 120.
+
+The first gain calculation gives five.
+
+Further scaling can leave zero on the engine side and one on the exhaust side. The final bank and master volume calculations can also reduce the remaining one to zero.
+
+The checks at `0x434BC8` and `0x434ED5` stop zero-gain voices through `EAAudio::StopVoice` at `0x5ECE50` and clear their handles.
+
+A fluctuating quiet layer can therefore alternate between an active and stopped voice.
+
+There is no established universal cut-off at exactly 25%. The audible threshold depends on the vehicle, RPM, throttle, camera mix, sample and other gains.
+
+**Tested in the game.** The [engine volume correction](https://github.com/lucylicious23/HP2Menu) keeps the requested engine input gain at a minimum of 11 when sound is intended. A slider setting of zero still mutes the engine. Replay distance fades receive separate handling.
+
+This removed the observed low-volume cut-outs.
+
+## Music
+
+`audio\music\music.ini` describes the playlist. The music streams use names such as `track0.asf` and `track1.asf`.
+
+| Setting | Examined value |
+|---|---:|
+| `numtunes` | 23 |
+| `numinsttunes` | 15 |
+| `numvocaltunes` | 15 |
+| `firstinst` | 8 |
+| `curtune` | -1 |
+
+The instrumental and vocal counts describe selection groups and need not form disjoint sets.
+
+### Music functions
+
+| Address | Purpose |
+|---|---|
+| `0x513220` | `Audio::LoadPlaylist` |
+| `0x512FA0` | `Music::ChooseNextTrack` |
+| `0x513545` | Initial track choice |
+| `0x514C84` | Automatic next track |
+| `0x5EE210` | `EAStream::ClearGroup` |
+| `0x5ED620` | `EAStream::SetGroupGain` |
+| `0x5EE910` | `EAStream::GetEntryInfo` |
+
+### Music data
+
+| Address | Meaning |
+|---|---|
+| `0x79371C` | Music base gain |
+| `0x79D6F8` | Music active |
+| `0x79D6FC` | Current track index |
+| `0x79D700` | Music mode |
+| `0x79D704` | Stream group |
+| `0x79D708` | Track count |
+| `0x79D3E8` | Current title |
+| `0x79D4EC` | Artist |
+| `0x79D5F0` | Album |
+| `0x79D8F8` | Music path table |
+| `0x793B90` | Metadata table |
+| `0x7A0C50` | Music ducking |
+
+Path entries have a stride of `0x104` bytes. Metadata records occupy `0x30C` bytes.
+
+The examined mod implementation handles up to 50 track slots.
+
+### Track duration
+
+The audio streams contain an `SCHl` identifier and a `PT` area containing tagged values.
+
+| Tag | Meaning |
+|---|---|
+| `0x84` | Sample rate |
+| `0x85` | Sample count |
+
+Duration in milliseconds equals `sampleCount×1000/sampleRate`.
+
+**Tested in the game.** [HP2Menu's music controls](https://github.com/lucylicious23/HP2Menu) display title, artist, album and time. Track duration, next, previous, restart, direct selection and repeat have been tested.
+
+## Speech banks
+
+The English speech index is `audio\speech\english\speechdr.viv`.
+
+The examined available recordings are distributed as follows.
+
+| Archive | Banks | Recordings |
+|---|---:|---:|
+| `radio.viv` | 187 | 2,984 |
+| `frontend.viv` | 13 | 370 |
+| `19loc.viv` | 31 | 124 |
+| `27loc.viv` | 30 | 120 |
+| `31loc.viv` | 31 | 124 |
+| `46loc.viv` | 30 | 121 |
+| `rtrloc.viv` | 26 | 26 |
+| `disploc.viv` | 30 | 60 |
+| **Total** | **378** | **3,929** |
+
+The calculated offsets for available recordings were checked against actual `SCHl` streams.
+
+Eight expected line numbers are missing from the examined English archive combination.
+
+`261`, `323`, `337`, `351`, `352`, `353`, `354`, `385`
+
+A speech browser should use the registered entries.
+
+### Speech bank table
+
+`g_speechBankRows` at `0x82E838` contains 450 rows of `0x60` bytes.
+
+| Offset | Meaning |
+|---|---|
+| `+0x00` | Bank ID |
+| `+0x04` | Archive path |
+| `+0x54` | Header |
+| `+0x5C` | Base audio offset |
+
+| Address | Function |
+|---|---|
+| `0x524380` | `Speech::LoadEventsAndBanks` |
+| `0x63B330` | `SpeechEvents::ResolveLine` |
+| `0x5239D0` | `Speech::PlayBankLine` |
+| `0x523A90` | `Speech::PlaybackCallback` |
+| `0x5241D0` | `RadioAudio::StopCurrentHandle` |
+
+**Tested in the game.** The [speech jukebox](https://github.com/lucylicious23/HP2Menu) uses the original playback system to select available recordings. It can also count which lines the game chooses and filter the list to those that have not been heard.
+
+The index also describes [6,243 missing recordings](15-cut-content.md#unused-speech).
+
+## Police radio
+
+`PoliceRadio::QueueEvent` at `0x524C40` takes 11 explicit arguments, occupying `0x2C` bytes on the stack.
+
+Its decisions consider the event, police unit, speech state, queue, previous speaker, previous event time, context masks, location and random selection.
+
+The examined event codes range from zero to `0x1C`.
+
+| Caller | Event | Meaning |
+|---|---|---|
+| `0x4AAC10` | Variable | Pursuit begins |
+| `0x4ABED0` | Variable | Roadblock |
+| `0x4AC9A0` | 5 or 6 | Roadblock outcome |
+| `0x4AC370` | 7 | Arrest |
+| `0x4AC370` | `0x0C` and others | Pursuit result |
+| `0x4ACB10` | `0x0D` | Helicopter requested |
+| `0x4B1860` | `0x0F` | Helicopter activated |
+| `0x4B1CD0` | `0x1A` | Helicopter deployment ends |
+| `0x4C25F0` | 0 or `0x19` | Player officer support or position |
+
+### Speaker identifiers
+
+| Prefix | Speaker |
+|---|---|
+| `19` | Police unit 19 |
+| `27` | Police unit 27 |
+| `31` | Police unit 31 |
+| `46` | Police unit 46 |
+| `Disp` | Dispatcher |
+| `Rtr`, `Rotor` | Helicopter |
+| `Sup` | Supervisor |
+
+### Selective muting
+
+Speech and front-end voice recordings share parts of the playback system.
+
+The call at `0x523AA9` provides a point where individual bank requests can be filtered. The front-end bank can remain available while radio and police location announcements are suppressed.
+
+**Tested in the game.** The [police radio filter](https://github.com/lucylicious23/HP2Menu) mutes radio separately from front-end speech.
+
+## Sirens and horns
+
+`VehicleAudio::UpdatePlayerSounds` at `0x51A670` reads the vehicle's siren state at `0x51AB08`.
+
+The same vehicle byte, `C+0x62B`, also controls the graphical police lights.
+
+The siren bank is `SIREN.BNK`.
+
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supports siren suppression and a forced siren. A silent police car can retain its flashing lights.
+
+The original individual test of a forced siren on an ordinary non-police car was not separately documented.
+
+A permanently forced siren can suppress the ordinary horn.
+
+## Acoustic zones
+
+The current acoustic code comes from `B+0x248`. The local engine sound path reads it at `0x51D15C`.
+
+`TrackAudio::InitializeEnvironmentPresets` at `0x5160E0` prepares the acoustic mapping. `Audio::UpdateEnvironment` at `0x51E1E0` applies changes.
+
+The hardware preset table is at `0x79377C`. The software table is at `0x79379C`.
+
+| Zone | Hardware preset | Software preset | Interpretation |
+|---:|---:|---:|---|
+| 0 | 0 | 0 | Open |
+| 1 | 13 | 1 | Reflective area, absent from the examined meshes |
+| 2 | 15 | 1 | Reflective area |
+| 3 | 17 | 1 | Rock or some tunnel approaches |
+| 4 | 40 | 2 | Covered area or tunnel |
+| 5 | 0 | 0 | Rare special classification |
+| 6 | 0 | 0 | Often a bridge |
+| 7 | 0 | 0 | No established practical assignment |
+
+### Ground face measurements
+
+The following counts come from the examined `mesh.sim` files.
+
+| Environment | Zone 0 | Zone 2 | Zone 3 | Zone 4 | Zone 5 | Zone 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Alpine | 11,884 | 0 | 1,130 | 1,447 | 0 | 0 |
+| Mediterranean | 19,658 | 0 | 1,929 | 532 | 0 | 0 |
+| Parkland | 20,750 | 557 | 699 | 1,217 | 0 | 487 |
+| Tropics | 21,062 | 272 | 3,773 | 790 | 4 | 554 |
+
+**Tested in the game.** Entering a tunnel produced a change from acoustic zone 0 to zone 4.
+
+The same information is useful for [camera placement](09-camera-system.md#cinema-camera) and [rain suppression](11-rendering-and-effects.md#weather).
+
+## Wind sounds
+
+The examined `gen.bnk`, `genopp.bnk`, `FESFX.bnk`, `SIREN.BNK` and `boomobj.ini` contain vehicle, collision, siren, horn and object sounds. No dedicated rain or thunder sound was identified in these resources.
+
+Sound slot zero supplies a wind loop.
+
+`VehicleAudio::UpdatePlayerSounds` at `0x51A670`, called from the viewport update at `0x51A057`, handles two relevant cases.
+
+| Environment | Behaviour |
+|---|---|
+| Tunnel, zone 4 | Pitch `0x40`, gain rises in steps of four to 127 |
+| Bridge, zone 6 | Gusts above 45 mph, gain `0x23`–`0x7F`, pitch `0x2C`–`0x54` |
+
+`VehicleAudio::UpdateSoundSlot` at `0x51CAB0` takes a combined slot and viewport value, voice, pitch, gain, stereo position and a further full-state argument.
+
+The combined value places the viewport in the next byte above the slot.
+
+The activity flags begin at:
+
+`0x7EED10+viewport×0x7C+slot`
+
+At the start of an audio frame, an active value of one becomes two. Updating a slot sets it back to one. Any remaining value of two at the end of the frame causes the sound to stop.
+
+## Environmental sound points
+
+`TrackAudio::LoadSoundPoints` at `0x516B70` reads `audiopts.ini`.
+
+The table begins at `0x7EC2F8`. Its count is at `0x7EBD40`. It holds at most 120 records of `0x40` bytes.
+
+| Offset | Meaning |
+|---|---|
+| `+0x00` | `SFXnum` |
+| `+0x04` | `SFXrand` |
+| `+0x08` | `oneshot` |
+| `+0x0C` | `density` |
+| `+0x10` | `dist` |
+| `+0x14` | `maxvol` |
+| `+0x18` | `minvol` |
+| `+0x1C` | Handle |
+| `+0x20` | Position |
+| `+0x2C` | `playcode` |
+| `+0x30` | `lapnum` |
+
+The sound point path runs through the local engine update, `0x516490` and `0x5173D0`.
+
+Continuous sounds reach `0x518AC0` through a 12-word description containing position, movement, handle, flags, sound number, range and volume limits. The identified flags include `0x1101`.
+
+The game collects up to 32 candidates per viewport at `0x7EF050`. A repeated handle updates an existing candidate.
+
+`0x518EB0` selects the 12 nearest entries at `0x7EF650`. `0x51A440` plays them and `0x518A80` clears the temporary lists.
+
+Sound numbers belong to the track's own bank. The `dbgcomments` settings contain descriptive development notes.
+
+### Water sounds
+
+| Environment | Sound points | Identified water loops |
+|---|---:|---|
+| Alpine | 63 | Dam 4/5, river 2/3 |
+| Tropics | 104 | Waterfall 1/2 |
+| Parkland | 72 | River 20/21, stream 18/19 |
+| Mediterranean | 89 | Waves 64–66 |
+
+The Alpine dam sounds have ranges of up to 198 metres.
+
+The point counts distinguish the four examined environments.
+
+**Not confirmed.** The [rain audio implementation](https://github.com/lucylicious23/HP2Menu) adds a sound point 2.5 metres above the listener, using the viewport context at `0x7EEE08` and an existing water loop. Its effectiveness as rain noise has not yet been tested in the game.
+
+## Location names
+
+`Speech::FindLocation` at `0x523320` uses a table of named geographical areas.
+
+| Field | Meaning |
+|---|---|
+| `LevelManager+0x6C` | Number of location records |
+| `LevelManager+0x70` | Location record table |
+| Record size | `0x14` bytes |
+
+The records come from `level.dat`, processed through `0x4D8080` and `0x4D90F0`. `LevelManager::GetSpeechLocation` is at `0x4D9A50`.
+
+Two separate systems therefore describe the surroundings.
+
+| System | Question |
+|---|---|
+| Ground polygon acoustic zone | How should the environment sound? |
+| Named geographical area | Which location should the radio announce? |
+
+The location system remains functional even though many corresponding recordings are missing from the PC release.
+
+[Handbook](README.md) · [Previous: Rendering and effects](11-rendering-and-effects.md) · [Next: Replay system](13-replay-system.md)
