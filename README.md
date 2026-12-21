@@ -1,9 +1,28 @@
-# Hot Pursuit 2 PC Research
+<p align="center">
+  <img src="docs/images/logo.png" alt="Hot Pursuit 2 PC research" width="760">
+</p>
+
+<h3 align="center">Reverse engineering of <i>Need for Speed: Hot Pursuit 2</i> on PC</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/target-NFSHP2.exe%201.32.20--R-30363d?style=for-the-badge" alt="Target: NFSHP2.exe 1.32.20-R">
+  <img src="https://img.shields.io/badge/names-~5000-30363d?style=for-the-badge" alt="About 5,000 names">
+  <img src="https://img.shields.io/badge/tool-Ghidra-c62828?style=for-the-badge" alt="Ghidra">
+  <img src="https://img.shields.io/badge/license-MIT-30363d?style=for-the-badge" alt="MIT License">
+</p>
+
+<p align="center">
+  <a href="docs/overview.md"><b>Overview</b></a> &nbsp;&middot;&nbsp;
+  <a href="symbols/README.md"><b>Ghidra symbols</b></a> &nbsp;&middot;&nbsp;
+  <a href="tools/README.md"><b>Tools</b></a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/lucylicious23/HP2Menu"><b>HP2Menu</b></a>
+</p>
 
 Reverse engineering of the PC version of *Need for Speed: Hot Pursuit 2* (2002, EA Seattle). It documents how the executable works: its architecture, physics, AI, police, rendering, replay system, audio, data formats, hidden settings and cut content. It also provides names for about 5,000 functions and variables, ready to apply in Ghidra.
 
 This research is the foundation of [HP2Menu](https://github.com/lucylicious23/HP2Menu), an in-game mod menu for the game.
 
+> [!NOTE]
 > Unofficial fan project. Not affiliated with or endorsed by Electronic Arts. *Need for Speed* and *Hot Pursuit 2* are trademarks of Electronic Arts Inc. This repository contains no game files, no game code and no decompiled code. You need your own copy of the game.
 
 ## Contents
@@ -18,7 +37,10 @@ This research is the foundation of [HP2Menu](https://github.com/lucylicious23/HP
 
 ## What this is, and what it is not
 
-This is **not a matching decompilation**. A matching decompilation rebuilds source code that compiles back into an identical executable. This project analyses the original binary instead:
+> [!IMPORTANT]
+> This is **not a matching decompilation**.
+
+A matching decompilation rebuilds source code that compiles back into an identical executable. This project analyses the original binary instead:
 
 - The whole executable was decompiled with Ghidra and studied function by function.
 - Functions, classes and data were named from EA's debug strings, recovered vtables, data flow and tests in the running game.
