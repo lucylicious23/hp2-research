@@ -121,7 +121,7 @@ The effects are derived from the code and have not been tested key by key.
 ## Bugs in the original
 
 - **Car loader.** The PC loader writes `FrontAntiRoll` and `RearAntiRoll` into the anti-dive and anti-squat fields (`0x421015`, `0x421030`). Anti-roll bars stay at zero, which makes the cars feel soft and sway in corners.
-- **Crown Victoria (latent).** The AI picks a paint job with `rand() % number of paint jobs` (`0x430650`). The Crown Victoria has no normal paint jobs, only the police one, so forcing it on an opponent would divide by zero. HP2Menu never assigns it to opponents.
+- **Crown Victoria (latent).** The AI picks an opponent's paint job in `VehicleInfoManager::SelectRacerSkin` (`0x430650`) from the paint entries of the car's model. The Crown Victoria has no racer paint entry, so the function returns a random paint of another car, and an opponent in a Crown Victoria crashes the game. HP2Menu never assigns it to opponents.
 - **Car shadows at a low sun.** Car shadows are projected along the level's sun position. When the sun is near the horizon, they stretch across the map.
 - **Headlights.** The PC version switches the headlight glows off in code (`0x42C08A`). Eight models have headlight bones but do not use them.
 - **Engine sound.** The engine computes its volume in integers several times. Below about a quarter of the volume, quiet layers round down to zero and the game stops them.
