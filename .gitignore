@@ -1,0 +1,21 @@
+# Never commit game files or decompiler output
+*.exe
+*.dll
+*.asi
+*.viv
+*.fsh
+*.bnk
+*.asf
+*.mad
+*.o
+*.gpr
+*.rep/
+NFSHP2_decompiled.c
+
+# Python and editors
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
