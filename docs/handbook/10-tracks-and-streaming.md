@@ -112,7 +112,46 @@ Sun and shade are stored in the vertex colours of the track. The renderer multip
 
 Because the source stays in memory, a mod can rewrite the colours of a buffer right before it is drawn and restore them exactly later.
 
-**Derived from the code.** HP2Menu 0.36 uses this to let the track light follow the time of day and the weather. The result was checked with a separate renderer and the track files of the game, but not in the game yet.
+**Derived from the code.** HP2Menu 0.36 uses this to let the track light follow the time of day and the weather.
+
+**Tested in the game.** The track light follows the time of day, rain and snow in HP2Menu 0.36.
+
+### The four main materials
+
+The track uses seven materials. Four of them cover almost everything. The vertex format tells them apart.
+
+| Vertex format | Material | Picture |
+|---|---|---|
+| `0x142` | NamedTexture | texture 0 × vertex colour |
+| `0x242` | ShadowTexture | texture 0 × shade in texture 1 |
+| `0x342` | BlendedOverlay | texture 0 and texture 1 mixed by the alpha of texture 2 |
+| `0x442` | BlendedWithShadow | the same × shade in texture 3 |
+
+Each texture stage has its own coordinate set, and the order of the pictures in the file differs from the stages.
+
+| Material | Stage 0 | Stage 1 | Stage 2 | Stage 3 |
+|---|---:|---:|---:|---:|
+| ShadowTexture, picture | 1 | 0 | | |
+| BlendedOverlay, picture | 1 | 0 | 2 | |
+| BlendedOverlay, coordinate set | 1 | 2 | 0 | |
+| BlendedWithShadow, picture | 2 | 1 | 3 | 0 |
+| BlendedWithShadow, coordinate set | 1 | 2 | 0 | 3 |
+
+After a part has been drawn, these globals still describe it.
+
+| Address | Meaning |
+|---|---|
+| `0x847944` | Primitive type |
+| `0x8474FC` | Number of vertices |
+| `0x847504` | Number of primitives |
+| `0x847960` | Index object |
+| `0x846954` | Direct3D textures, one per stage |
+| `0x8465F8` | Model matrix |
+| `0x846678` | View matrix |
+| `0x8465B8` | Projection matrix |
+| `0x846638` | View matrix × projection matrix |
+
+**Derived from the code.** The mixes were read from the shader programs in `EAGL\eaglrm.o` and checked in a separate Direct3D 8 program with four tracks of the game. HP2Menu 0.37 draws lit parts a second time from this information.
 
 ## Logical nodes and physical sections
 

@@ -439,8 +439,10 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A90B0` | `CopAI::GetEventName` | Function | Event names |
 | `0x4A9160` | `AICop::AICop` | Constructor | Police entity |
 | `0x4A9490` | `AICop::UpdateControls` | Method | Police driving |
+| `0x4A9680` | `AICop::UpdateWaitingControls` | Method | Return a waiting officer to duty |
 | `0x4A9B00` | `AICop::DetectSpeeder` | Method | Radar detection |
 | `0x4A9CD0` | `AICop::TryStartPursuit` | `T(8)` | Request pursuit. Used |
+| `0x4A9D80` | `AICop::OnChaseLeft` | Method | Release an officer from a pursuit |
 | `0x4A9FB0` | `AICop::OnCollision` | Method | Pursuit entry and stun |
 | `0x4AA960` | Speed trap count | Method | Desired deployments |
 | `0x4AAC10` | `ChaseManager::BeginPursuit` | Method | Level and strategy |
@@ -449,6 +451,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4AB3B0` | Level 4 strategy | Method | Select support |
 | `0x4AB520` | Level 5 strategy | Method | Select support |
 | `0x4AB6C0` | Backup tactic | Method | Assign assistance |
+| `0x4AB7F0` | `ChaseManager::ReassignCop` | Method | Return an officer to the pool |
 | `0x4ABB20` | `ChaseManager::Update` | Method | Speed traps and pursuits |
 | `0x4ABDA0` | Pursuit phase dispatcher | Method | Update pursuit objects |
 | `0x4ABED0` | `ChaseManager::CreateRoadblock` | `T(4)` | Create roadblock. Used |

@@ -19,6 +19,7 @@
 - [Spike strips](#spike-strips)
 - [Helicopters](#helicopters)
 - [Police stun](#police-stun)
+- [Taking one officer out of a pursuit](#taking-one-officer-out-of-a-pursuit)
 - [Playing as a police officer](#playing-as-a-police-officer)
 
 ## Police management
@@ -465,6 +466,20 @@ It is rarely seen because AI racers do not slow down enough. `ChaseManager::Begi
 
 **Derived from the code.** What the racer does after the arrest still needs a test.
 
+### Arrest of the player when the race goes on
+
+For the player an arrest normally ends the race: when the number of arrests reaches the limit, the race is over. If a mod raises that limit, or uses a mode without one, the arrest scene leaves three things behind that nothing takes back.
+
+| What stays | Where |
+|---|---|
+| Driving mode 4, stopped. Steering still works, throttle does not. | driver `+0x194` |
+| The camera of the arrest scene | camera controller 6 |
+| The cinema bars | shown and hidden by `0x45D9B0` |
+
+The scene is running while the byte at `0x7033E4` is set. A mod can clean up when it goes from 1 to 0.
+
+**Tested in the game.** The leftovers were seen in a free run with police. The clean-up is not tested yet.
+
 ## Damage to AI fugitives
 
 `Perp` has an additional damage meter at `Perp+0x294`.
@@ -632,7 +647,7 @@ The driver logic processes newly affected wheels, records the time, plays the pu
 
 This allows a vehicle to cross a strip with only some of its wheels.
 
-The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object. A strip placed without the reference is visible but has no effect.
+The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object, the edge of the driving path and the sample on it. The AI uses them to look for obstacles. A strip placed without the reference is visible but has no effect.
 
 For the human racer, `0x4C2FC0` checks strips only during a pursuit.
 
@@ -640,7 +655,11 @@ The examined configuration contains `fudgeSpace`, while the loader requests `fud
 
 **Tested in the game.** Individual punctures through the native damage path work. Suppression of existing strip effects has been observed, although the combined strip and helicopter attack suppression feature remains partly tested.
 
-**Not confirmed.** A small substitute object at `+0x11C` should make a freely placed strip work. This has not been tested.
+The long side of a strip is its local x axis. `0x4AF090` lines it up nose to tail with police cars that stand across the road. The pose of a car that drives down the road therefore puts the strip across it.
+
+Only racers and the player are tested against strips. Police cars drive over them without damage. The contact function works for them too if a mod calls it.
+
+**Not confirmed.** A small substitute object at `+0x11C` should make a freely placed strip work. HP2Menu 0.37 does it this way, but it has not been tested in the game yet.
 
 ## Helicopters
 
@@ -776,6 +795,25 @@ While stunned, an officer steers blindly for part of the time in `AICop::UpdateP
 State 8, `AwaitingReassignment`, is never entered and does nothing in `UpdateState` at `0x4A95E0`.
 
 **Derived from the code.**
+
+## Taking one officer out of a pursuit
+
+The game has no function for this. It only releases all officers together, in `AIChase::Finish` at `0x4A8780`. The parts can be used one by one.
+
+| Step | How |
+|---|---|
+| Find the pursuit of an officer | participant part of the object: `cop + 4 + *(int*)(*(int*)(cop+4) + 0x10)`, pursuit at `+8` of it |
+| Release the officer | virtual function `+0x0C` of that part, with the pursuit as argument. For police cars this is `AICop::OnChaseLeft` at `0x4A9D80`. |
+| Close the gap | officers at `AIChase+0x1C`, count at `+0x28` |
+| Last officer | set the requested result at `AIChase+0x3C` to 2 and call `ChaseManager::UpdateActiveChase` at `0x4AC0D0`. The pursuit ends like an escape. |
+
+The list must not become empty while the pursuit is active. The radio logic at `0x526240` reads the first officer without a check.
+
+A stopped officer, driving mode 4, runs `AICop::UpdateWaitingControls` at `0x4A9680`. When the waiting time at `+0x174` and `+0x178` is over and no player is within the spawn distance, it puts the car back to work through `ChaseManager::ReassignCop` at `0x4AB7F0`. State 8 combined with this mode gives a wreck that the game clears away by itself.
+
+`ChaseManager::AssignBackupCop` at `0x4AB6C0` only takes officers in state 0, so such a wreck is not called as backup.
+
+**Derived from the code.** HP2Menu 0.37 uses this for police cars that can be wrecked. It has not been tested in the game yet.
 
 ## Playing as a police officer
 

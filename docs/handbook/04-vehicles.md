@@ -289,7 +289,7 @@ About 75 places in the code compare a slot number with 24. The participant recor
 | `+0x1F04` | `short` | Vehicle state |
 | `+0x1F10` | `byte` | Damaged tyre mask |
 | `+0x1F14` | `int` | First tyre damage tick |
-| `+0x1F18` | `float` | Accumulated frontal impact damage |
+| `+0x1F18` | `float` | Accumulated frontal impact damage. From 0.25 on `Car::UpdateExhaust` at `0x4181E0` lets the engine smoke. Repairing the model does not reset it, only `0x428B90` does. |
 | `+0x1F1C` | `float[4]` | Additional damage areas |
 | `+0x1F2C` | `Car*` | Damage component's owner |
 | `+0x1F30` | `int` | Drive path index |
