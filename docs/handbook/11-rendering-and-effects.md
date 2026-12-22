@@ -405,7 +405,9 @@ More fields of a definition:
 
 `VehicleGlow::Draw` is called from one place only, `0x42C02B`, and runs for every visible car.
 
-**Derived from the code.** The places of the tail lamps were read from the skeleton files and checked on pictures of all models. HP2Menu 0.38 draws headlights, tail lights and brake lights for all cars this way. It has not been tested in the game yet.
+**Derived from the code.** The places of the tail lamps were read from the skeleton files and checked on pictures of all models. HP2Menu 0.38 draws headlights, tail lights and brake lights for all cars this way.
+
+**Tested in the game.** The lamps sit in the right places on player, traffic and police cars, and the brake lights of the traffic work.
 
 ### Police lights and siren
 

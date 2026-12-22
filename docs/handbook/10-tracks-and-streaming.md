@@ -155,6 +155,10 @@ After a part has been drawn, these globals still describe it.
 
 Where a part with a shade picture meets a part without one, the baked vertex colours match only if the shade counts as white. This was measured on about 19,000 vertex pairs on the tracks of all four areas. A mod that fades the painted shade out has to fade it to white. Fading it to the average of the picture leaves dark patches with straight edges.
 
+Neighbouring track sections overlap. Both contain the same piece of road at the same height, built from different numbers of vertices. On the Alpine tracks this was seen between `comp06.o` and `comp08.o`. When both are loaded, the game draws the road twice at that place.
+
+**Derived from the files.** A mod that draws parts again can use the depth test of the game for both copies. In a separate test program with track data this doubled the light on fewer than one in a thousand pixels.
+
 ## Logical nodes and physical sections
 
 The route through an environment uses logical nodes. Each node selects a physical compartment.
