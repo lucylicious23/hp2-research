@@ -86,7 +86,7 @@ A pursuit accepts at most three officers. The list is `AIChase+0x1C`, its count 
 
 Setting the option only while this function runs is enough to give these modes the normal police force, without changing the player's own selection.
 
-**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35 uses this path.
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this path. Free Run and single races get their police, and an arrest in Free Run works. With the enlarged model pool, a force of twelve officers also works, eight on patrol and four for roadblocks.
 
 ## Configuration
 
@@ -239,6 +239,8 @@ Element 1 divided by element 14 is therefore the speed at which the two bodies m
 
 **Derived from the code.**
 
+**Tested in the game.** As a measure of damage, the square of the speed that a police car itself loses works well. Nudges hardly count, and a crash at full speed decides. The speed at which the bodies meet does not work, because every road sign then counts like a wall. HP2Menu uses the square for police cars that can be wrecked.
+
 ## Immunity
 
 ### After a pursuit
@@ -331,7 +333,7 @@ The selection at `0x4AAD35`–`0x4AAD8E` uses difficulty and the number of previ
 | 4 | 3 | 4 | 5 |
 | 5 or more | 3 | 4 | 5 |
 
-A non-human target receives level 1 in the corresponding normal path.
+A non-human target always receives level 1. The branch at `0x4AAD15` skips the table for it. The game still counts the pursuits of AI racers, in `AIRacer::OnChaseJoined` at `0x4C2EC0`.
 
 ### `startPursuitLevel`
 
@@ -472,11 +474,15 @@ The complete arrest path also exists for AI racers.
 | The car pulls over | `0x4A5A20` |
 | Below about 0.22 m/s it changes to mode 4, stopped | `0x4A7C50` |
 | The arrest is accepted | `0x4A85C0` |
-| The arrest is processed | `0x4AC370` |
+| The arrest is processed. `Car::Reset` puts the car back on the road at 15.65 m/s, or 56 km/h | `0x4AC370` |
+| The pursuit ends | `0x4AC6E0` |
+| The racer is released: driving mode 0 and fresh tyres | `0x4BA1F0` |
 
-It is rarely seen because AI racers do not slow down enough. `ChaseManager::BeginPursuit` at `0x4AAC10` also always gives them level 1, without backup, roadblocks or a helicopter, and allows only one pursuit of an AI racer at a time.
+The racer then simply drives on. The race does not hear of the arrest, because the branch at `0x4AC73A` reports it for human racers only. The rule functions behind that report, such as `0x5035E0`, work with any participant slot.
 
-**Derived from the code.** What the racer does after the arrest still needs a test.
+An arrest is rarely seen because AI racers do not slow down enough. `ChaseManager::BeginPursuit` at `0x4AAC10` also always gives them level 1, without backup, roadblocks or a helicopter. The byte `g_chase_aiRacerPursuitActive` at `0x70319A` allows only one pursuit of an AI racer at a time.
+
+**Derived from the code.**
 
 ### Arrest of the player when the race goes on
 
@@ -490,7 +496,7 @@ For the player an arrest normally ends the race: when the number of arrests reac
 
 The scene is running while the byte at `0x7033E4` is set. A mod can clean up when it goes from 1 to 0.
 
-**Tested in the game.** The leftovers were seen in a free run with police. HP2Menu 0.37 cleans them up this way.
+**Tested in the game.** The leftovers were seen in a free run with police. HP2Menu cleans them up this way.
 
 ## Damage to AI fugitives
 
@@ -661,7 +667,24 @@ This allows a vehicle to cross a strip with only some of its wheels.
 
 The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object, the edge of the driving path and the sample on it. The AI uses them to look for obstacles. A strip placed without the reference is visible but has no effect.
 
-For the human racer, `0x4C2FC0` checks strips only during a pursuit.
+### Which cars are tested
+
+`Racer::CheckSpikestripContact` at `0x4C2FC0` has only two callers.
+
+| Car | Test |
+|---|---|
+| Player | `AIPlayer::vf40`, call at `0x4C14D2`, only during a pursuit |
+| AI fugitive in police events | `Perp::vf40`, call at `0x4C0076` |
+| AI opponent | None. `AIRacer::vf40` at `0x4C3990` contains no call. |
+| Police car | None |
+
+Opponents therefore drive over strips without damage. The reaction to a hit is present in their code, for 60 ticks after the time at `+0x250`, but nothing triggers it. They still steer around strips: `AIRacer::vf55` at `0x4C51F0` gives a strip a weight of −45 in the choice of the path.
+
+A fugitive decides once per pursuit whether it avoids strips and roadblocks. The chance comes from `g_chase_perpEvadeRoadblock`: 25% for Beginner, 50% for Intermediate and 75% for Advanced. The result is at `Perp+0x290`. `Perp::vf55` at `0x4BFF70` ignores the obstacles when it is zero.
+
+**Derived from the code.**
+
+### Placing strips freely
 
 The examined configuration contains `fudgeSpace`, while the loader requests `fudgeSpacing`. The latter string is at `0x699DE4`.
 
@@ -669,11 +692,13 @@ The examined configuration contains `fudgeSpace`, while the loader requests `fud
 
 The long side of a strip is its local x axis. `0x4AF090` lines it up nose to tail with police cars that stand across the road. The pose of a car that drives down the road therefore puts the strip across it.
 
-Only racers and the player are tested against strips. Police cars drive over them without damage. The contact function works for them too if a mod calls it.
+The contact function at `0x4C7430` works for every car if a mod calls it.
 
-A police car keeps a flat tyre for the rest of the race. Only racers get their tyres back through `TyreMask::Clear` at `0x4290A0`. The original does not need more, because strips never damage police cars. A mod that lets them do so has to repair the tyres when the game uses the car again.
+`TyreMask::Clear` at `0x4290A0` has two callers. One prepares a racer, at `0x4C2B04`. The other releases an AI racer after an arrest, at `0x4BA22C`. A police car therefore keeps a flat tyre for the rest of the race. The original does not need more, because strips never damage police cars. A mod that lets them do so has to repair the tyres when the game uses the car again.
 
-**Tested in the game.** A small substitute object at `+0x11C` makes a freely placed strip work. HP2Menu 0.37 lays strips this way.
+While `+0x11C` is zero, the strip is visible but harmless. This allows a strip to fall from the air and to become active on the ground. The object at `+0xE4` is what is drawn. `0x433870` gives it the place of the body, and `0x444F20` a new place in the scene.
+
+**Tested in the game.** A small substitute object at `+0x11C` makes a freely placed strip work. HP2Menu lays strips this way and lets the helicopter drop them. Police cars get flat tyres from them too.
 
 ## Helicopters
 
@@ -705,6 +730,7 @@ The `AIHelicopter` object occupies `0x6B4` bytes. The projectile object occupies
 
 | Offset | Meaning |
 |---|---|
+| `+0x140` | Vehicle interface. Its second virtual function returns the rigid body |
 | `+0x150` | Drop pattern |
 | `+0x158` | Projectile index within a series |
 | `+0x15C` | Reserved |
@@ -718,6 +744,10 @@ The `AIHelicopter` object occupies `0x6B4` bytes. The projectile object occupies
 | `+0x684` | Drop window open |
 | `+0x688` | Calculated fall time |
 | `+0x68C` | Additional vertical drop velocity |
+
+The rigid body has the same layout as that of a car, with the position at `B+0x2A8`.
+
+**Tested in the game.** HP2Menu places a camera under the helicopter this way.
 
 ### Activation
 
@@ -740,7 +770,7 @@ The helicopter must approach the target before attacking. The identified activat
 
 A small stand-in object with these two fields is therefore enough to fly a helicopter in a race without police. An end tick of zero at `Helicopter+0x674` removes the flight time limit. A race restart resets the helicopter, including its pursuit pointer.
 
-**Tested in the game.** HP2Menu 0.35 uses this path in Free Run. The helicopter follows in reverse too. While the car stands still, it can keep dropping barrels on the same spot. The helicopter uses the AI random number generator, so calling it during a recorded race can make the replay diverge.
+**Tested in the game.** HP2Menu uses this path, also in Free Run. The helicopter follows in reverse too. While the car stands still, it can keep dropping barrels on the same spot. The helicopter uses the AI random number generator, so calling it during a recorded race can make the replay diverge.
 
 ### Projectile prediction
 
@@ -766,6 +796,8 @@ The basic fall-time relationship is approximately the square root of `2×height/
 Changing global gravity also changes the assumptions used for projectile prediction.
 
 **Tested in the game.** A helicopter requested through [HP2Menu](https://github.com/lucylicious23/HP2Menu) entered pursuit and dropped barrels.
+
+**Tested in the game.** Replacing the call at `0x4B1AE2` changes what the helicopter does at that moment. HP2Menu drops spike strips there, with the barrels or instead of them.
 
 **Partly tested.** Suppressing the attack path at `0x4B1AE2` still needs a reproducible test covering the different attack conditions.
 
@@ -827,7 +859,7 @@ A stopped officer, driving mode 4, runs `AICop::UpdateWaitingControls` at `0x4A9
 
 `ChaseManager::AssignBackupCop` at `0x4AB6C0` only takes officers in state 0, so such a wreck is not called as backup.
 
-**Tested in the game.** HP2Menu 0.37 uses this for police cars that can be wrecked.
+**Tested in the game.** HP2Menu uses this for police cars that can be wrecked.
 
 ## Playing as a police officer
 

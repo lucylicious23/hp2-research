@@ -149,12 +149,12 @@
 0040c750	func	Camera::BuildView	HP2Menu (Claude): view matrix from the camera block (+4 eye, +0x10 target, +0x1C fov, +0x3C up), thiscall(float out[16]) ret 4; HP2Menu freecam hooks the call at 0x40D644
 0040cb00	func	Class_0065d7cc::Class_0065d7cc	writes Class_0065d7cc vftable
 0040ccc0	func	Class_0065d7cc::~Class_0065d7cc	writes Class_0065d7cc vftable
-0040cd00	func	CameraDirector::RefreshTrackedPosition	codex/track high: Aktualisiert +120 aus dem bei +12C verfolgten Fahrzeug
+0040cd00	func	CameraDirector::RefreshTrackedPosition	codex/track high: Updates +120 from the car tracked at +12C
 0040cd70	func	CameraDirector::Update	codex/catalogue_extra high: replay: Update camera target, stack and special shots
 0040cfd0	func	CameraDirector::GetActiveCamera	codex/catalogue_extra high: replay: Return active controller camera block
 0040d000	func	Class_0065d7cc::vf03	virtual slot 3 of Class_0065d7cc
 0040d070	func	CameraDirector::RebindTarget	codex/catalogue_extra high: replay: Rebind car-dependent camera behaviors without push
-0040d1b0	func	CameraDirector::SetTarget	codex/vehicle_lifecycle high: Car und interne Kamera-Beziehungen aktualisieren
+0040d1b0	func	CameraDirector::SetTarget	codex/vehicle_lifecycle high: Updates the car and the internal camera links
 0040d470	func	Class_0065d7cc::vf04	virtual slot 4 of Class_0065d7cc
 0040d4c0	func	CameraDirector::PushController	codex/catalogue_extra high: replay: Push and activate camera ID
 0040d530	func	CameraDirector::PopController	codex/catalogue_extra high: replay: Pop and restore previous camera
@@ -212,20 +212,20 @@
 00413970	func	Class_0065d808::vf03	virtual slot 3 of Class_0065d808
 00413b90	func	Car::Car	writes Class_0065d844 vftable
 00414100	func	Vehicle::GetChaseMeter	cop_ai high: Returns the pursuit pointer plus 0x34
-00414160	func	Car::IsNonPlayerVehicle	codex/track high: Prueft AIPlayer und PlayerCop ueber Entity-Typ
+00414160	func	Car::IsNonPlayerVehicle	codex/track high: Checks for AIPlayer and PlayerCop by entity type
 004141f0	func	Car::IsLocalControlled	codex/catalogue_extra high: ai_control: Identify player-style input processing
 00414220	func	Car::IsNetworkVehicle	codex/catalogue_extra high: ai_control: Check entity type 6
-00414270	func	Car::RegisterRoleAndCounters	codex/vehicle_lifecycle high: Erhoeht CarManager-Counter und setzt lokale Spielerrolle
-00414550	func	Car::ResetToStartingGrid	codex/track high: Gridposition Bodenabfrage Rotation und Body-Synchronisierung
+00414270	func	Car::RegisterRoleAndCounters	codex/vehicle_lifecycle high: Raises the CarManager counters and sets the local player role
+00414550	func	Car::ResetToStartingGrid	codex/track high: Grid position, ground query, rotation and body synchronisation
 00415030	func	Car::LoadSpec	calls CarSpec::OpenPhysicsIni with this=car+0x1F4 and struct=car
-004154e0	func	Car::FinishInitialization	codex/vehicle_lifecycle medium: Finalisierung nach Aufbau des VehicleModel
-00415a30	func	Car::InitializeDerivedState	codex/vehicle_lifecycle medium: Abgeleitete Fahrzeugzustandsdaten
-00415e10	func	Car::ReleasePhysicsBody	codex/vehicle_lifecycle high: Gibt Body ueber 00442A10 frei
-00415f40	func	Car::ResetAfterPlacement	codex/track medium: Setzt Kontaktzustand Dynamik und weitere Fahrzeugflags zurueck
-00416030	func	Car::RecoverIfUnstable	codex/track medium: Prueft Orientierung GroundFace und Kontaktstatus vor Platzierung
-004160e0	func	Car::PlaceOnRoad	codex/track high: FindRoadPose GroundProjection und Hoehenoffset 1.5
+004154e0	func	Car::FinishInitialization	codex/vehicle_lifecycle medium: Finishes the car after its VehicleModel is built
+00415a30	func	Car::InitializeDerivedState	codex/vehicle_lifecycle medium: Derived vehicle state data
+00415e10	func	Car::ReleasePhysicsBody	codex/vehicle_lifecycle high: Releases the body through 00442A10
+00415f40	func	Car::ResetAfterPlacement	codex/track medium: Resets contact state, dynamics and further vehicle flags
+00416030	func	Car::RecoverIfUnstable	codex/track medium: Checks orientation, GroundFace and contact state before placing the car
+004160e0	func	Car::PlaceOnRoad	codex/track high: FindRoadPose, ground projection and a height offset of 1.5
 004163a0	func	Car::Reset	codex/catalogue_extra high: ai_control: Reset onto road with initial speed
-004164d0	func	Car::SetSpeed	codex/vehicle_lifecycle high: Floatgeschwindigkeit inklusive Gang und Raddrehzahlen
+004164d0	func	Car::SetSpeed	codex/vehicle_lifecycle high: Speed as float, including gear and wheel speeds
 00416900	func	Car::CheckStuck	HP2Menu (Claude): stuck check, refused before 600 race ticks (like Car::Reset)
 00416c90	func	Car::UpdateForceFeedback	codex/catalogue_extra medium: replay: Suppress ordinary force feedback in replay
 00417080	func	Car::UpdateEffects	codex/catalogue_extra high: world_render: Dispatch vehicle effects
@@ -235,8 +235,8 @@
 004181e0	func	Car::UpdateExhaust	codex/catalogue_extra high: world_render: Exhaust-related emissions
 004183e0	func	Car::UpdateWheelSkid	codex/catalogue_extra high: world_render: Update individual wheel skid
 0041a9a0	func	Car::vf00	virtual slot 0 of Class_0065d844
-0041a9d0	func	Car::RebuildDrivePathIndex	codex/track high: Vollsuche ueber DrivePath und Speicherung bei +1F30
-0041aa20	func	Car::UpdateDrivePathIndex	codex/track high: Inkrementelle Suche mit bisherigem Index
+0041a9d0	func	Car::RebuildDrivePathIndex	codex/track high: Full search over the DrivePath, stored at +1F30
+0041aa20	func	Car::UpdateDrivePathIndex	codex/track high: Incremental search from the previous index
 0041af80	func	CarManager::CarManager	ctor, called right after Memory::Alloc tag "CarManager" in Game::Game
 0041aff0	func	CarManager::vf05	virtual slot 5 of CarManager_LoadAllCars_guess
 0041b0f0	func	CarManager::vf01	virtual slot 1 of CarManager_LoadAllCars_guess
@@ -245,11 +245,11 @@
 0041b170	func	CarManager::vf04	virtual slot 4 of CarManager_LoadAllCars_guess
 0041b1f0	func	CarManager::Init	resets counters, allocates a 0x1F44 placeholder car into cars[0] (was mis-named LoadAllCars from its alloc tag)
 0041b270	func	CarManager::vf07	virtual slot 7 of CarManager_LoadAllCars_guess
-0041b290	func	CarManager::BuildStartGrid	codex/vehicle_lifecycle high: Startpositionen und Rotationen fuer 24 Slots
-0041bc60	func	CarManager::ResolveStartPositions	codex/vehicle_lifecycle medium: Verarbeitet Startplatzflags und Positionen
+0041b290	func	CarManager::BuildStartGrid	codex/vehicle_lifecycle high: Start positions and rotations for 24 slots
+0041bc60	func	CarManager::ResolveStartPositions	codex/vehicle_lifecycle medium: Processes grid slot flags and positions
 0041c1d0	func	CarManager::LoadCar	(name, ?, ?, ?, ?, slot|-1): allocates Car (0x1F44, CARS pool) into cars[slot] (+0x14), loads spec via Car::LoadSpec
-0041c430	func	CarManager::UpdateActiveCars	codex/vehicle_lifecycle high: Reset-Timer und aktive Body-Verarbeitung
-0041c510	func	CarManager::GetViewportCar	codex/vehicle_lifecycle high: GameRules-Slot und CameraDirector-Fallback
+0041c430	func	CarManager::UpdateActiveCars	codex/vehicle_lifecycle high: Reset timer and processing of active bodies
+0041c510	func	CarManager::GetViewportCar	codex/vehicle_lifecycle high: GameRules slot with the CameraDirector as fallback
 0041c550	func	CarManager::vf00	virtual slot 0 of CarManager_LoadAllCars_guess
 0041c580	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 0041c6a0	func	CarParticle::Spawn	codex/catalogue_extra high: world_render: Allocate and initialize native particle
@@ -273,56 +273,56 @@
 004233b0	func	CarIni::RequireString2	GetString variant + error log
 00424db0	func	Car::ApplyWheelBrakes	codex/catalogue_extra high: ai_control: Apply service brake and handbrake
 00424f70	func	Car::UpdateDynamics	full physics: body velocity -> local (+0xC58/+0xC5C/+0xC60), slip angle +0x1DC, wheel surfaces, 4 substeps; zero velocity before race start
-00425750	func	Car::UpdateWheelGroundContacts	codex/track medium: Bodenprojektion fuer die Radkontakte
-004258e0	func	Wheel::ResetGroundContact	codex/track high: Kopiert 21 DWORDs aus Body-GroundCache nach Wheel+30
-00425a80	func	Car::ResetDynamics	codex/vehicle_lifecycle high: Nach Ground-Synchronisation und Warp
+00425750	func	Car::UpdateWheelGroundContacts	codex/track medium: Ground projection for the wheel contacts
+004258e0	func	Wheel::ResetGroundContact	codex/track high: Copies 21 DWORDs from the body GroundCache to Wheel+30
+00425a80	func	Car::ResetDynamics	codex/vehicle_lifecycle high: Used after ground synchronisation and warp
 00427460	func	Car::Substep	called 4x per Car::UpdateDynamics
 004277d0	func	Car::TyreGripScale	HP2Menu (Claude): flat tyre halves grip
 004286f0	func	Car::ProcessDrivingInputs	codex/catalogue_extra high: ai_control: Filter pedals and steering
-00429050	func	Car::IsTireDamaged	codex/vehicle_lifecycle high: Radindex im Spikestrip-Kontaktpfad
-00429070	func	Car::DamageTire	codex/vehicle_lifecycle high: Reifenschaden nach erfolgreichem Strip-Kontakt
+00429050	func	Car::IsTireDamaged	codex/vehicle_lifecycle high: Wheel index in the spike strip contact path
+00429070	func	Car::DamageTire	codex/vehicle_lifecycle high: Tyre damage after a strip contact
 004290a0	func	TyreMask::Clear	HP2Menu (Claude): fastcall(mask): flat-tyre mask 0, tick -1 (HP2Menu repair)
 00429dd0	func	Car::AutomaticReverse	codex/catalogue_extra high: ai_control: Automatic forward/reverse behavior
-0042b090	func	VehicleModel::VehicleModel	codex/vehicle_lifecycle high: Konstruktor fuer Pool-Elemente der Groesse FE0
-0042b210	func	VehicleModel::~VehicleModel	codex/vehicle_lifecycle high: Array-Destruktor
-0042b2b0	func	VehicleModel::Build	codex/vehicle_lifecycle high: Modell Skin Geometrie Skeleton Driver und Bounds
-0042b690	func	VehicleModel::ReleaseResources	codex/vehicle_lifecycle high: Renderobjekte und Ressourcenreferenzen abbauen
-0042b710	func	VehicleModel::CreateDriver	codex/vehicle_lifecycle high: DriverKind anhand Skin 15 und Bone 28
-0042b7f0	func	VehicleModel::ReleaseDriver	codex/vehicle_lifecycle high: Tailwrapper fuer Driver-Release bei VM plus 358
-0042b880	func	VehicleModel::BindCar	codex/vehicle_lifecycle high: Aktualisiert mehrere Car-Rueckverbindungen
-0042b940	func	VehicleModel::Render	codex/vehicle_lifecycle high: Viewport Position und Rotation
+0042b090	func	VehicleModel::VehicleModel	codex/vehicle_lifecycle high: Constructor for pool elements of size FE0
+0042b210	func	VehicleModel::~VehicleModel	codex/vehicle_lifecycle high: Array destructor
+0042b2b0	func	VehicleModel::Build	codex/vehicle_lifecycle high: Model, skin, geometry, skeleton, driver and bounds
+0042b690	func	VehicleModel::ReleaseResources	codex/vehicle_lifecycle high: Releases render objects and resource references
+0042b710	func	VehicleModel::CreateDriver	codex/vehicle_lifecycle high: DriverKind from skin 15 and bone 28
+0042b7f0	func	VehicleModel::ReleaseDriver	codex/vehicle_lifecycle high: Tail wrapper for the driver release at VM+358
+0042b880	func	VehicleModel::BindCar	codex/vehicle_lifecycle high: Updates several back references to the car
+0042b940	func	VehicleModel::Render	codex/vehicle_lifecycle high: Viewport, position and rotation
 0042ba50	func	VehicleModel::IsVisible	codex/catalogue_extra high: world_render: Distance, camera and frustum visibility
 0042bba0	func	VehicleModel::UpdateBounceHood	HP2Menu (Claude): opens the hood above 70% zone-0 damage on bouncehood cars
-0042bd70	func	VehicleModel::GetBounds	codex/vehicle_lifecycle high: Bounds fuer Body-Initialisierung
+0042bd70	func	VehicleModel::GetBounds	codex/vehicle_lifecycle high: Bounds for the body initialisation
 0042be80	func	VehicleModel::PrepareVisible	codex/catalogue_extra high: world_render: Prepare visible model effects and LOD
 0042c010	func	VehicleModel::DrawGlows	codex/catalogue_extra high: world_render: Submit glows if visible
-0042c040	func	VehicleModel::UpdateLightStates	codex/vehicle_lifecycle high: Liest Car plus 62B fuer Polizeilicht
-0042c110	func	VehicleModel::GetSkinColorId	codex/vehicle_lifecycle high: Modellspezifische Color-ID
+0042c040	func	VehicleModel::UpdateLightStates	codex/vehicle_lifecycle high: Reads Car+62B for the police lights
+0042c110	func	VehicleModel::GetSkinColorId	codex/vehicle_lifecycle high: Model-specific colour ID
 0042da40	func	Car::RepairAllDamage	HP2Menu (Claude): all 10 damage zones to 0 (HP2Menu repair, tested)
-0042e3b0	func	VehicleDriver::Initialize	codex/vehicle_lifecycle high: DriverKind Sitzseite Skeleton und Car
-0042e420	func	VehicleDriver::ReleaseActor	codex/vehicle_lifecycle high: Loescht Actor und Initialisierungsflag
-0042e490	func	VehicleDriver::CreateActor	codex/vehicle_lifecycle high: Driver oder CopDriver Model1 Tex1
-0042e590	func	VehicleDriver::BindCar	codex/vehicle_lifecycle medium: Wird vom VehicleModel-Bindepfad verwendet
+0042e3b0	func	VehicleDriver::Initialize	codex/vehicle_lifecycle high: DriverKind, seat side, skeleton and car
+0042e420	func	VehicleDriver::ReleaseActor	codex/vehicle_lifecycle high: Deletes the actor and the initialisation flag
+0042e490	func	VehicleDriver::CreateActor	codex/vehicle_lifecycle high: Driver or CopDriver, Model1, Tex1
+0042e590	func	VehicleDriver::BindCar	codex/vehicle_lifecycle medium: Used by the bind path of VehicleModel
 0042eb60	func	VehicleAddons::EnableAll	codex/catalogue_extra high: world_render: Set add-on flags
-0042f130	func	VehicleInfoManager::InitializeEntries	codex/vehicle_lifecycle medium: Initialisiert Modellkatalog
-0042f240	func	VehicleInfoManager::LoadCatalog	codex/vehicle_lifecycle high: Liest Cars.ini vehicle.ini und bounds.ini
-0042fca0	func	VehicleInfoManager::LoadBounds	codex/vehicle_lifecycle high: Liest boundsnormal und boundsaddon
-0042fe60	func	VehicleInfoManager::GetFolderById	codex/vehicle_lifecycle high: Interner Modellordner
+0042f130	func	VehicleInfoManager::InitializeEntries	codex/vehicle_lifecycle medium: Initialises the model catalogue
+0042f240	func	VehicleInfoManager::LoadCatalog	codex/vehicle_lifecycle high: Reads Cars.ini, vehicle.ini and bounds.ini
+0042fca0	func	VehicleInfoManager::LoadBounds	codex/vehicle_lifecycle high: Reads boundsnormal and boundsaddon
+0042fe60	func	VehicleInfoManager::GetFolderById	codex/vehicle_lifecycle high: Internal model folder
 0042ffd0	func	VehicleList::IsAvailableForCop	HP2Menu (Claude): cop car select availability by list entry +0x18
-00430090	func	VehicleInfoManager::CountTrafficModels	codex/vehicle_lifecycle high: Zaehlt Eintraege mit Traffic-Flag
-004300b0	func	VehicleInfoManager::GetTrafficModelId	codex/vehicle_lifecycle high: n-ter Traffic-Katalogeintrag
-00430100	func	VehicleInfoManager::GetSkinCount	codex/vehicle_lifecycle high: Normale Skins pro Modell
-00430120	func	VehicleInfoManager::GetSkinInfo	codex/vehicle_lifecycle high: Normale Skins und Sonderfaelle 15 und 16
-00430190	func	VehicleInfoManager::IsSkinAddonEnabled	codex/vehicle_lifecycle high: Addon-Zustand aus Skin-Metadaten
-00430340	func	VehicleInfoManager::FindIdByFolder	codex/vehicle_lifecycle high: Ordnername zu Modell-ID oder minus eins
-00430610	func	VehicleInfo::GetSkinColorId	codex/vehicle_lifecycle high: Color-ID aus Skin-Datensatz
-00430650	func	VehicleInfoManager::SelectRacerSkin	codex/vehicle_lifecycle medium: AI-Racer-Skinauswahl aus Prototype-Daten
+00430090	func	VehicleInfoManager::CountTrafficModels	codex/vehicle_lifecycle high: Counts entries with the traffic flag
+004300b0	func	VehicleInfoManager::GetTrafficModelId	codex/vehicle_lifecycle high: The n-th traffic entry of the catalogue
+00430100	func	VehicleInfoManager::GetSkinCount	codex/vehicle_lifecycle high: Ordinary skins per model
+00430120	func	VehicleInfoManager::GetSkinInfo	codex/vehicle_lifecycle high: Ordinary skins and the special cases 15 and 16
+00430190	func	VehicleInfoManager::IsSkinAddonEnabled	codex/vehicle_lifecycle high: Addon state from the skin metadata
+00430340	func	VehicleInfoManager::FindIdByFolder	codex/vehicle_lifecycle high: Folder name to model ID, or -1
+00430610	func	VehicleInfo::GetSkinColorId	codex/vehicle_lifecycle high: Colour ID from the skin record
+00430650	func	VehicleInfoManager::SelectRacerSkin	codex/vehicle_lifecycle medium: Skin choice for AI racers from prototype data
 004307c0	func	VehicleGlow::Load	codex/catalogue_extra high: world_render: Read vehicle glow configuration
 00430900	func	VehicleGlow::LoadDefinitions	codex/catalogue_extra high: world_render: Initialize glow definitions
 00430cf0	func	VehicleGlow::AttachGroup	codex/catalogue_extra high: world_render: Resolve glue between bones and glow definitions
 00430eb0	func	VehicleGlow::UpdateBones	codex/catalogue_extra high: world_render: Transform attachment positions
 00430fa0	func	VehicleGlow::Draw	codex/catalogue_extra high: world_render: Render enabled glow groups
-00431090	func	VehicleLightController::SetState	codex/vehicle_lifecycle high: Lichtgruppe und Aktivzustand mit Zeitstempel
+00431090	func	VehicleLightController::SetState	codex/vehicle_lifecycle high: Light group and active state with a time stamp
 00431150	func	VehicleManager::VehicleManager	ctor, called right after Memory::Alloc tag "VehicleManager" in Game::Game
 00431210	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 00431280	func	VehicleManager::SelectRenderQuality	codex/catalogue_extra high: world_render: Select reflection and detail settings
@@ -334,27 +334,27 @@
 00431530	func	VehicleManager::vf03	virtual slot 3 of Class_0065dce8
 004315f0	func	VehicleManager::vf04	virtual slot 4 of Class_0065dce8
 004317b0	func	VehicleManager::vf05	virtual slot 5 of Class_0065dce8
-004317e0	func	VehicleManager::AcquireVehicleModel	codex/vehicle_lifecycle high: Monotone Vergabe ohne Kapazitaetspruefung
-00431880	func	VehicleManager::ReleaseVehicleModel	codex/vehicle_lifecycle high: Dekrementiert UsedCount ohne Free-List
+004317e0	func	VehicleManager::AcquireVehicleModel	codex/vehicle_lifecycle high: Hands out models in order, without a capacity check
+00431880	func	VehicleManager::ReleaseVehicleModel	codex/vehicle_lifecycle high: Lowers UsedCount, no free list
 00431910	func	VehicleManager::vf00	virtual slot 0 of Class_0065dce8
 004319a0	func	Class_0065dd0c::Class_0065dd0c	writes Class_0065dd0c vftable
 00431ac0	func	Class_0065dd0c::Class_0065dd0c	writes Class_0065dd0c vftable
-00431bd0	func	VehicleRenderObject::ResolveObject	codex/vehicle_lifecycle medium: Ermittelt benanntes EAGL-Objekt aus Dynamic Loader
-00431d30	func	VehicleRenderObject::ApplySkinMaterials	codex/vehicle_lifecycle high: Specular- und Materialparameter aus SkinInfo
+00431bd0	func	VehicleRenderObject::ResolveObject	codex/vehicle_lifecycle medium: Finds a named EAGL object in the dynamic loader
+00431d30	func	VehicleRenderObject::ApplySkinMaterials	codex/vehicle_lifecycle high: Specular and material parameters from SkinInfo
 00431df0	func	VehicleRenderer::EnableAddons	codex/catalogue_extra high: world_render: Forward to add-on activation
 00432080	func	VehicleRenderer::DrawShadow	codex/catalogue_extra high: world_render: Check shadow mode and ground state
 00432330	func	VehicleRenderer::UpdateBrightness	codex/catalogue_extra high: world_render: Smooth sampled vehicle illumination
 00432500	func	VehicleRenderer::UpdateLOD	codex/catalogue_extra high: world_render: Select distance-dependent detail
 004326f0	func	Class_0065dd0c::vf05	virtual slot 5 of Class_0065dd0c
-00432700	func	VehicleResource::InitializeCaches	codex/vehicle_lifecycle high: Geometrie und Texturtabellen initialisieren
-004328f0	func	VehicleResource::ShutdownCaches	codex/vehicle_lifecycle medium: Ressourcenabbau am Levelende
-00432b10	func	VehicleResource::ReleaseGeometry	codex/vehicle_lifecycle high: Modellreferenz abgeben
-00432b50	func	VehicleResource::LoadCarArchive	codex/vehicle_lifecycle high: car.viv Geometrie Shadow Skeleton und optionale FSH
-00432d30	func	VehicleResource::AcquireGeometry	codex/vehicle_lifecycle high: Zwoelf Eintraege Stride 28 mit Referenzzaehler
-00433010	func	VehicleResource::AcquireSkin	codex/vehicle_lifecycle high: 68 Skin-Eintraege nach Modell und Skin
-00433200	func	VehicleResource::ReleaseSkin	codex/vehicle_lifecycle high: Referenzzaehler und FSH-Freigabe
+00432700	func	VehicleResource::InitializeCaches	codex/vehicle_lifecycle high: Initialises the geometry and texture tables
+004328f0	func	VehicleResource::ShutdownCaches	codex/vehicle_lifecycle medium: Releases the resources at the end of a level
+00432b10	func	VehicleResource::ReleaseGeometry	codex/vehicle_lifecycle high: Gives up a model reference
+00432b50	func	VehicleResource::LoadCarArchive	codex/vehicle_lifecycle high: car.viv: geometry, shadow, skeleton and optional FSH
+00432d30	func	VehicleResource::AcquireGeometry	codex/vehicle_lifecycle high: Twelve entries, stride 28, with reference count
+00433010	func	VehicleResource::AcquireSkin	codex/vehicle_lifecycle high: 68 skin entries by model and skin
+00433200	func	VehicleResource::ReleaseSkin	codex/vehicle_lifecycle high: Reference count and FSH release
 00433610	func	Class_0065dd34::vf03	virtual slot 3 of Class_0065dd34
-00433c00	func	GameObject::InitializePhysicsBody	codex/vehicle_lifecycle medium: Body-Initialisierung fuer GOB und Spikestrip
+00433c00	func	GameObject::InitializePhysicsBody	codex/vehicle_lifecycle medium: Body initialisation for GOBs and spike strips
 00433e70	func	Class_0065dd34::Class_0065dd34	writes Class_0065dd34 vftable
 00433f00	func	Class_0065d50c::Class_0065d50c	writes Class_0065d50c vftable
 004343a0	func	Class_0065dd34::vf00	virtual slot 0 of Class_0065dd34
@@ -362,7 +362,7 @@
 004343d0	func	Class_0065dd34::vf05	virtual slot 5 of Class_0065dd34
 00434510	func	Class_0065dd34::vf02	virtual slot 2 of Class_0065dd34
 004348f0	func	EngineAudio::UpdatePlayerParameters	codex/catalogue_extra medium: replay: Replay-specific engine sound behavior
-004355e0	func	EngineAudio::LoadPlayerEngine	codex/vehicle_lifecycle high: Lokaler Engine-Typ und Viewport
+004355e0	func	EngineAudio::LoadPlayerEngine	codex/vehicle_lifecycle high: Local engine type and viewport
 004361c0	func	FogSystem::FogSystem	ctor, called right after Memory::Alloc tag "FogSystem" in Game::Game
 00436230	func	FogSystem::BeginPhase	codex/catalogue_extra high: world_render: Set active fog phase
 00436240	func	FogSystem::EndPhase	codex/catalogue_extra high: world_render: Clear phase and disable fog
@@ -389,11 +389,11 @@
 00436c10	func	LOD::vf00	virtual slot 0 of Class_0065dd84
 00436d30	func	SunGlow::Initialize	codex/catalogue_extra high: world_render: Initialize sun position and glow
 00437010	func	SunGlow::Draw	codex/catalogue_extra high: world_render: Dormant native sun draw routine
-00437180	func	TrackNode::ReleaseResources	codex/track high: Gibt Particle und Glow-Ressourcen frei und invalidiert Ladezustand
-00437200	func	TrackNode::LoadCompartment	codex/track high: Laedt compNN.viv in zugewiesenen Buffer
+00437180	func	TrackNode::ReleaseResources	codex/track high: Releases particle and glow resources and clears the load state
+00437200	func	TrackNode::LoadCompartment	codex/track high: Loads compNN.viv into the assigned buffer
 00437310	func	TrackNode::ResolveRenderGroups	codex/catalogue_extra high: world_render: Resolve opaque and alpha groups
-00437440	func	TrackNode::LoadRenderObject	codex/track high: Laedt compNN.o
-00437540	func	TrackNode::BindCompartment	codex/track high: Extrahiert mesh.sim und initialisiert weitere Abschnittsdaten
+00437440	func	TrackNode::LoadRenderObject	codex/track high: Loads compNN.o
+00437540	func	TrackNode::BindCompartment	codex/track high: Extracts mesh.sim and initialises further section data
 004377d0	func	TrackNode::ClearRenderGroups	codex/catalogue_extra high: world_render: Clear group-selection flags
 00437870	func	TrackNode::DrawOpaque	codex/catalogue_extra high: world_render: Draw opaque and detail geometry
 00437980	func	TrackNode::DrawAlpha	codex/catalogue_extra high: world_render: Draw alpha groups
@@ -404,42 +404,42 @@
 004387d0	func	PersistentTrack::Draw	codex/catalogue_extra high: world_render: Draw sky and persistent environment
 004388d0	func	PersistentTrack::DrawReflectionSky	codex/catalogue_extra high: world_render: Draw reflection sky
 004389a0	func	PersistentTrack::SunPassStub	codex/catalogue_extra high: world_render: Empty render stub
-004389b0	func	Track::ReadDrivePathConfig	codex/track high: Liest nodenum compartmentId Startdaten und Fogparameter
-00439120	func	Track::LoadStreamingWindow	codex/track high: Laedt drei aktive Nodes und einen Prefetch-Node
+004389b0	func	Track::ReadDrivePathConfig	codex/track high: Reads nodenum, compartmentId, start data and fog parameters
+00439120	func	Track::LoadStreamingWindow	codex/track high: Loads three active nodes and one prefetch node
 004392c0	func	ConsoleObj_guess::vf03	virtual slot 3 of ConsoleObj_guess
 004394a0	func	ConsoleObj_guess::vf04	virtual slot 4 of ConsoleObj_guess
 004395b0	func	ConsoleObj_guess::vf05	virtual slot 5 of ConsoleObj_guess
-004396a0	func	Track::SetViewportNode	codex/track high: Ersetzt aktuelle Nodezuordnung und laedt Streaming-Fenster
-004397a0	func	Track::GetViewportMesh	codex/track high: Relative Slots 0 next 1 current 2 previous
-00439810	func	Track::RenderCompartments	codex/track high: Rendert die aktiven Abschnitte des Directors
+004396a0	func	Track::SetViewportNode	codex/track high: Replaces the current node and loads the streaming window
+004397a0	func	Track::GetViewportMesh	codex/track high: Relative slots: 0 next, 1 current, 2 previous
+00439810	func	Track::RenderCompartments	codex/track high: Draws the active sections of the director
 004399a0	func	Track::DrawReflection	codex/catalogue_extra high: world_render: Current-node reflection pass
 004399f0	func	Track::DrawGlows	codex/catalogue_extra high: world_render: Three-node glow submission
 00439a60	func	Track::DrawSunPass	codex/catalogue_extra high: world_render: Invoke the dormant persistent sun pass
-00439aa0	func	Track::UpdateStreamingDirection	codex/track high: Bestimmt Richtung anhand der signierten Pfadgeschwindigkeit
-00439b50	func	Track::GetNextNode	codex/track high: Inkrementiert Node mit Wrap
-00439c00	func	Track::GetPreviousNode	codex/track high: Dekrementiert Node mit Wrap
-00439d50	func	Track::PollPrefetch	codex/track high: Prueft Abschluss des Prefetch-Ladevorgangs
-00439d80	func	Track::RequestPrefetch	codex/track high: Fordert folgenden Streaming-Abschnitt an
-00439f40	func	Track::UpdateStreaming	codex/track high: Prueft Directorposition gegen aktuelles und benachbartes Mesh
-0043a150	func	Track::ApplyReplayStreamingState	codex/track medium: Verarbeitet abweichenden Replay-Streamingzustand
-0043a3f0	func	Track::UpdateReplayStreaming	codex/track high: Alternativer Sim-Step-Pfad bei GameRules+8C ungleich null
-0043a620	func	TrackNode::BuildCompartmentPath	codex/track high: Erzeugt Dateinamen compNN.viv
+00439aa0	func	Track::UpdateStreamingDirection	codex/track high: Direction from the signed path speed
+00439b50	func	Track::GetNextNode	codex/track high: Next node, with wrap-around
+00439c00	func	Track::GetPreviousNode	codex/track high: Previous node, with wrap-around
+00439d50	func	Track::PollPrefetch	codex/track high: Checks whether the prefetch has finished
+00439d80	func	Track::RequestPrefetch	codex/track high: Requests the following streaming section
+00439f40	func	Track::UpdateStreaming	codex/track high: Checks the director position against the current and neighbouring mesh
+0043a150	func	Track::ApplyReplayStreamingState	codex/track medium: Applies a different replay streaming state
+0043a3f0	func	Track::UpdateReplayStreaming	codex/track high: Alternative simulation step path when GameRules+8C is not zero
+0043a620	func	TrackNode::BuildCompartmentPath	codex/track high: Builds the file name compNN.viv
 0043a720	func	Track::UpdateViewportFog	codex/catalogue_extra high: world_render: Select current fog target
 0043a780	func	Track::InitializeFog	codex/catalogue_extra high: world_render: Apply initial node fog
-0043a7f0	func	Track::AdvanceStreamingWindow	codex/track high: Rotiert aktive Buffer und aktualisiert CurrentNode
-0043a910	func	TrackNode::BeginAsyncLoad	codex/track high: Startet asynchronen VIV-Ladevorgang
-0043a970	func	TrackNode::PollAsyncLoad	codex/track high: Prueft asynchronen Ladevorgang und setzt Ready-Flag
-0043abd0	func	GroundCache::Clear	codex/track high: Initialisiert die definierte 54h-Byte-Struktur
-0043ac70	func	GroundCache::ProjectToGround	codex/track high: Berechnet Welt-Y aus Polygonpunkt und Normale
-0043adc0	func	GroundCache::GetHeightAboveGround	codex/track high: Berechnet Abstand der Position zur Bodenebene
-0043ae10	func	GroundMesh::FindGroundFaceInCell	codex/track high: Prueft Polygonkandidaten und fuellt GroundCache
-0043b140	func	GroundCache::ResolveGroundFace	codex/track high: Prueft Cache und durchsucht aktive Viewport-Meshes
-0043b4f0	func	GroundMesh::ContainsPositionXZ	codex/track high: XZ-Polygonpruefung fuer Streaming-Entscheidungen
+0043a7f0	func	Track::AdvanceStreamingWindow	codex/track high: Rotates the active buffers and updates CurrentNode
+0043a910	func	TrackNode::BeginAsyncLoad	codex/track high: Starts loading a VIV asynchronously
+0043a970	func	TrackNode::PollAsyncLoad	codex/track high: Checks the asynchronous load and sets the ready flag
+0043abd0	func	GroundCache::Clear	codex/track high: Initialises the defined 54h-byte structure
+0043ac70	func	GroundCache::ProjectToGround	codex/track high: World Y from a point and the normal of the polygon
+0043adc0	func	GroundCache::GetHeightAboveGround	codex/track high: Distance of the position to the ground plane
+0043ae10	func	GroundMesh::FindGroundFaceInCell	codex/track high: Checks candidate polygons and fills the GroundCache
+0043b140	func	GroundCache::ResolveGroundFace	codex/track high: Checks the cache and searches the active viewport meshes
+0043b4f0	func	GroundMesh::ContainsPositionXZ	codex/track high: XZ polygon test for streaming decisions
 0043b600	func	Track::SampleVehicleBrightness	codex/catalogue_extra high: world_render: Average four surface illumination bytes
-0043b970	func	GroundMesh::GetFaceVertices	codex/track high: Liefert vier Polygonvertices mit Face-Stride 40h
-0043b9b0	func	GroundFace::DecodeNormal	codex/track high: Dekodiert drei vorzeichenbehaftete 16-Bit-Normalen
-0043ba80	func	GroundMesh::GetCellAtPosition	codex/track high: Berechnet Zellindex aus XZ Ursprung und Zellgroesse
-0043c540	func	GroundMesh::BindMeshData	codex/track high: Setzt Pointer in geladenem mesh.sim auf
+0043b970	func	GroundMesh::GetFaceVertices	codex/track high: Returns four polygon vertices, face stride 40h
+0043b9b0	func	GroundFace::DecodeNormal	codex/track high: Decodes three signed 16-bit normals
+0043ba80	func	GroundMesh::GetCellAtPosition	codex/track high: Cell index from XZ, origin and cell size
+0043c540	func	GroundMesh::BindMeshData	codex/track high: Sets the pointers in a loaded mesh.sim
 0043cc20	func	World::FinalRenderPass	codex/catalogue_extra medium: world_render: Final observed world pass before scene end
 0043d0a0	func	Class_0065de3c::Class_0065de3c	writes Class_0065de3c vftable
 0043d100	func	Class_0065de3c::Class_0065de3c	writes Class_0065de3c vftable
@@ -466,7 +466,7 @@
 0043ef80	func	TrackManager::vf05	virtual slot 5 of Invalid_guess_2
 0043ef90	func	TrackManager::vf00	virtual slot 0 of Invalid_guess_2
 0043efc0	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
-0043f000	func	CollisionWorld::TraceSegment	codex/track medium: Prueft Segment gegen Objektgitter und aktive Streckenmeshes
+0043f000	func	CollisionWorld::TraceSegment	codex/track medium: Tests a segment against the object grid and the active track meshes
 00441a10	func	FontsManager::FontsManager	ctor, called right after Memory::Alloc tag "FontsManager" in Game::Game
 00441a60	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 00441c40	func	FontsManager::vf01	virtual slot 1 of Class_0065def0
@@ -478,18 +478,18 @@
 00442040	func	FontsManager::vf05	virtual slot 5 of Class_0065def0
 00442310	func	FontsManager::vf00	virtual slot 0 of Class_0065def0
 00442930	func	Physics::CacheInvGravity	HP2Menu (Claude): caches 1/g at 0x6E9AA0 once
-00442950	func	PhysicsBodyPool::Initialize	codex/vehicle_lifecycle high: Initialisiert 40 Body-Plaetze
-004429a0	func	PhysicsBodyPool::Allocate	codex/vehicle_lifecycle high: Erster freier Body Stride 2E0
-00442a10	func	PhysicsBodyPool::Release	codex/vehicle_lifecycle high: Body-Index aus Byte plus vier
-00442ae0	func	PhysicsWorld::InitializeLevel	codex/vehicle_lifecycle medium: Aufruf vor Subsystem-Levelinitialisierung
-00442b20	func	Body::UpdateGroundAndSafePosition	codex/track high: Speichert erfolgreiche Bodenposition oder aktiviert Fallback
-00442c20	func	Body::ResolveGroundFallback	codex/track high: Korrigiert fehlenden Boden und ungueltige Hoehe
-00442dd0	func	Body::SyncAfterPlacement	codex/track high: Initialisiert GroundCache PreviousPosition und Rotation
-00442f20	func	Body::ResetMotionAndContacts	codex/track high: Loescht Geschwindigkeiten Kontakte und GroundCache
-004439c0	func	PhysicsBody::InitializeVehicle	codex/vehicle_lifecycle high: Masse Abmessungen und Body-Aktivierung
+00442950	func	PhysicsBodyPool::Initialize	codex/vehicle_lifecycle high: Initialises 40 body slots
+004429a0	func	PhysicsBodyPool::Allocate	codex/vehicle_lifecycle high: First free body, stride 2E0
+00442a10	func	PhysicsBodyPool::Release	codex/vehicle_lifecycle high: Body index from byte +4
+00442ae0	func	PhysicsWorld::InitializeLevel	codex/vehicle_lifecycle medium: Called before the level initialisation of the subsystems
+00442b20	func	Body::UpdateGroundAndSafePosition	codex/track high: Stores a good ground position or uses the fallback
+00442c20	func	Body::ResolveGroundFallback	codex/track high: Corrects missing ground and an invalid height
+00442dd0	func	Body::SyncAfterPlacement	codex/track high: Initialises GroundCache, PreviousPosition and rotation
+00442f20	func	Body::ResetMotionAndContacts	codex/track high: Clears speeds, contacts and GroundCache
+004439c0	func	PhysicsBody::InitializeVehicle	codex/vehicle_lifecycle high: Mass, dimensions and body activation
 00444440	func	Body::IntegrateRotation	HP2Menu (Claude): rot = rot * R(w*dt), angular velocity body+0x14 in turns/s, world axes
 00444680	func	Body::IntegrateRotationB	HP2Menu (Claude): second rotation integrator, same convention as 0x444440
-00444d10	func	CollisionGrid::WorldToCell	codex/track high: Rundet und begrenzt XZ auf 64x64-Gitter
+00444d10	func	CollisionGrid::WorldToCell	codex/track high: Rounds XZ and limits it to the 64x64 grid
 004454b0	func	Class_0065d50c::Class_0065d50c	writes Class_0065d50c vftable
 004454f0	func	Class_0065df28::vf02	virtual slot 2 of Class_0065df28
 00445500	func	Class_0065df28::vf03	virtual slot 3 of Class_0065df28
@@ -699,7 +699,7 @@
 0045bfa0	func	SSCameraDirector_guess::vf05	virtual slot 5 of SSCameraDirector_guess
 0045c080	func	RaceInterface::LoadHud	HP2Menu (Claude): loads <HUD> / <HUD2PH> / <HUD2PV>
 0045c4c0	func	FrontEnd::RunLiveRaceInterface	codex/catalogue_extra high: replay: Live race modal and replay sealing
-0045c7e0	func	GameFlow::EnterStartingGrid	codex/track high: Ruft Levelreset auf und initialisiert Starting-Grid-Ablauf
+0045c7e0	func	GameFlow::EnterStartingGrid	codex/track high: Calls the level reset and starts the starting grid sequence
 0045cb00	func	FrontEnd::RunPauseDialog	codex/catalogue_extra high: replay: Nested pause-menu flow
 0045cd10	func	RaceInterface::ShowLetterbox	HP2Menu (Claude): shows <LETTERBOX> (HP2LetterBox) for cutscenes
 0045d030	func	FrontEnd::RunCopVsPerpResults	codex/catalogue_extra high: replay: Cop-versus-perpetrator results
@@ -1166,7 +1166,7 @@
 00485e50	func	OptionsScreen::vf02	virtual slot 2 of OptionsScreen
 00485e80	func	OptionsScreen::GetClassName	virtual slot 1 of OptionsScreen
 00485ea0	func	OptionsScreen::vf00	virtual slot 0 of OptionsScreen
-00486240	func	PauseMenu::OnRestart	codex/track high: Registrierter Callback fuer Pause_Restart
+00486240	func	PauseMenu::OnRestart	codex/track high: Registered callback for Pause_Restart
 00486390	func	Pause_QuitToReplay	codex/catalogue_extra high: replay: Confirm and request result 12
 004864e0	func	Pause_Enable_QuitToReplay	codex/catalogue_extra high: replay: Enable after race-clock threshold
 00486590	func	EndGame_ViewReplay	codex/catalogue_extra high: replay: Request result 12
@@ -1540,9 +1540,9 @@
 004a4b40	func	Class_00661fc0::Class_00661fc0	writes Class_00661fc0 vftable
 004a4d40	func	Class_00662108::Class_00662108	writes Class_00662108 vftable
 004a4e40	func	Class_00661fc0::vf12	virtual slot 12 of Class_00661fc0
-004a4ef0	func	AIEntity::GetCarSlot	codex/track high: Liest Car+6EC ueber Entity+170
-004a4f10	func	AIVehicleEntity::SetAIControl	codex/vehicle_lifecycle high: AI-Flag plus 199 und Aktivierungstick
-004a4f40	func	AIVehicleEntity::BindCarAndDeactivate	codex/vehicle_lifecycle high: Setzt plus 170 und ruft vf06 null auf
+004a4ef0	func	AIEntity::GetCarSlot	codex/track high: Reads Car+6EC through Entity+170
+004a4f10	func	AIVehicleEntity::SetAIControl	codex/vehicle_lifecycle high: AI flag +199 and activation tick
+004a4f40	func	AIVehicleEntity::BindCarAndDeactivate	codex/vehicle_lifecycle high: Sets +170 and calls vf06(0)
 004a4f60	func	Class_00661fc0::vf03	virtual slot 3 of Class_00661fc0
 004a5000	func	Class_00661fc0::vf04	virtual slot 4 of Class_00661fc0
 004a50d0	func	AICar::GetForwardSpeed	codex/catalogue_extra high: ai_control: Read `C+C60`, floating-point result
@@ -1554,9 +1554,9 @@
 004a5dd0	func	AICar::SetStopMode	codex/catalogue_extra high: ai_control: Enable or release special stop mode
 004a5f60	func	AIEntity::UpdateVehicle	runs Car::UpdateDynamics when body+0x2D8 is set, otherwise kinematic path driving via vtable +0x74/+0x40
 004a6060	func	AICar::MoveKinematically	codex/catalogue_extra high: ai_control: Move car and update local forward speed
-004a6090	func	AIEntity::DisableVehiclePhysics	codex/track high: Loescht Body-Aktivierungsflags +2D8 und +2D9
-004a60d0	func	AIEntity::TryActivateVehicleOnRoad	codex/track high: Bodenpruefung und Rueckkehr in aktive Fahrzeugphysik
-004a6380	func	AIEntity::WarpVehicle	codex/track high: Gemeinsamer Warp fuer Backup-Cops Roadblocks und Cop-Verfolgung
+004a6090	func	AIEntity::DisableVehiclePhysics	codex/track high: Clears the body activation flags +2D8 and +2D9
+004a60d0	func	AIEntity::TryActivateVehicleOnRoad	codex/track high: Ground check and return to active vehicle physics
+004a6380	func	AIEntity::WarpVehicle	codex/track high: Shared warp for backup cops, roadblocks and pursuing cops
 004a66e0	func	AICar::EvaluateObstacle	codex/catalogue_extra high: ai_control: Common obstacle-specific evaluation
 004a67c0	func	AICar::AvoidObstacles	codex/catalogue_extra high: ai_control: Adjust target and requested speed
 004a6c40	func	AICar::BeginPullOver	codex/catalogue_extra high: ai_control: Start driving mode 5
@@ -1569,18 +1569,18 @@
 004a7910	func	Class_0066219c::vf00	virtual slot 0 of Class_0066219c
 004a7a20	func	AI::Proto::vf17	virtual slot 17 of AI::Proto
 004a7a80	func	Class_00662108::Class_00662108	writes Class_00662108 vftable
-004a7b40	func	AIEntity::GetAIPosition	codex/track high: Liefert Bodyposition mit negierter Z-Komponente
+004a7b40	func	AIEntity::GetAIPosition	codex/track high: Body position with the Z component negated
 004a7be0	func	AIEntity::ForwardPathDirection	codex/catalogue_extra high: ai_control: Return direction 1
 004a7bf0	func	AICar::GetDrivingTarget	codex/catalogue_extra high: ai_control: Return `E+134
 004a7c00	func	AICar::SetDrivingTarget	codex/catalogue_extra high: ai_control: Copy target into `E+134
 004a7c20	func	Class_00662108::vf05	virtual slot 5 of Class_00662108
 004a7c50	func	AICar::EnterStopMode	codex/catalogue_extra high: ai_control: Write driving mode 4
 004a7ce0	func	AIEntity::GetDefaultGraphIndex	codex/catalogue_extra high: ai_control: Return graph selector zero
-004a7f20	func	AI::ValidateSkinId	codex/vehicle_lifecycle high: Prueft Skin gegen statische Tabelle
+004a7f20	func	AI::ValidateSkinId	codex/vehicle_lifecycle high: Checks a skin against the static table
 004a8070	func	AI::GetModelFolder	codex/vehicle_lifecycle high: Lookup in 00662338
-004a8100	func	AI::ValidateModelId	codex/vehicle_lifecycle high: Modell-ID oder minus eins
-004a8130	func	AI::GetModelMask	codex/vehicle_lifecycle high: Maskenwert fuer unter anderem Funk
-004a8160	func	AI::FindModelIdByMask	codex/vehicle_lifecycle high: Erster passender Maskeneintrag
+004a8100	func	AI::ValidateModelId	codex/vehicle_lifecycle high: Model ID or -1
+004a8130	func	AI::GetModelMask	codex/vehicle_lifecycle high: Mask value, used by the radio among others
+004a8160	func	AI::FindModelIdByMask	codex/vehicle_lifecycle high: First matching mask entry
 004a84b0	func	AIChase::AIChase	writes Class_0066253c vftable
 004a8580	func	AIChase::SetPursuitLevelDuration	(level 1..5, seconds) - level 0 is silently ignored, so pursuitLevel_0_Duration has no effect
 004a85a0	func	AIChase::GetPursuitLevelDuration	cop_ai high: Reads the duration for levels 1 to 5 from the table
@@ -1601,8 +1601,8 @@
 004a8d00	func	AIChase::ReleaseHelicopter	cop_ai high: Detaches the helicopter from the pursuit
 004a8d70	func	AIChase::vf00	virtual slot 0 of Class_0066253c
 004a8da0	func	AIChase::~AIChase	writes Class_0066253c vftable
-004a8e00	func	ChaseParticipant::ChaseParticipant	codex/cop_ai high: Initialisiert gemeinsame Chase-Schnittstelle
-004a8e60	func	ChaseParticipant::Reset	codex/cop_ai high: Loescht Chase-Zeiger Zaehler und Bust-Timer
+004a8e00	func	ChaseParticipant::ChaseParticipant	codex/cop_ai high: Initialises the shared chase interface
+004a8e60	func	ChaseParticipant::Reset	codex/cop_ai high: Clears the chase pointer, counter and bust timer
 004a8e90	func	ChaseParticipant::UpdateBustTimer	cop_ai high: Updates the speed and close contact times
 004a8f20	func	ChaseParticipant::IsBelowBustSpeed	cop_ai high: Compares the speed with Cop.Bust.speed
 004a8f50	func	ChaseParticipant::HasBustTimerExpired	cop_ai high: Compares the elapsed ticks with Cop.Bust.time times 60
@@ -1611,22 +1611,22 @@
 004a9030	func	CopAI::GetStateName	state 0..8 -> name (jump table 0x4A9088)
 004a90b0	func	CopAI::GetEventName	event 0..12 -> name
 004a9160	func	AICop::AICop	writes Class_006625b0 vftable
-004a9300	func	AICop::Reset	codex/cop_ai high: Initialisiert CopState und Verfolgungsfelder
+004a9300	func	AICop::Reset	codex/cop_ai high: Initialises CopState and the pursuit fields
 004a9390	func	AICop::AICop	writes Class_006625b0 vftable
 004a9440	func	AICop::vf03	virtual slot 3 of Class_006625b0
-004a9490	func	AICop::UpdateControls	codex/cop_ai high: Wrapper fuer Fahrzeugsteuerung
+004a9490	func	AICop::UpdateControls	codex/cop_ai high: Wrapper for the vehicle controls
 004a94a0	func	AICop::HandleEvent	cop_ai high: Central event switch, jump table at 004a95a8
-004a95e0	func	AICop::UpdateState	codex/cop_ai high: Switch ueber CopState bei Offset 0x23c
-004a9680	func	AICop::UpdateWaitingControls	codex/cop_ai high: Verarbeitet Wartezeit SpeedTrap und Wiederzuweisung
+004a95e0	func	AICop::UpdateState	codex/cop_ai high: Switch over CopState at offset 0x23c
+004a9680	func	AICop::UpdateWaitingControls	codex/cop_ai high: Waiting time, speed trap and reassignment
 004a9890	func	AICop::IsNearActivePlayer	cop_ai high: Distance test with the spawn radius and freezeCops
 004a98c0	func	AICop::UpdateSpeedTrap	cop_ai high: Watches the location, handles boredom and looks for speeders
-004a9cd0	func	AICop::TryStartPursuit	codex/cop_ai high: ASM Slot E4 prueft Ziel und ruft Dispatcher auf
+004a9cd0	func	AICop::TryStartPursuit	codex/cop_ai high: ASM: slot E4 checks the target and calls the dispatcher
 004a9d10	func	AICop::OnChaseJoined	cop_ai high: Sends event 6 and connects the pursuit object
 004a9d80	func	AICop::OnChaseLeft	cop_ai high: Picks event 7 or 8 from the pursuit result
 004a9e00	func	AICop::vf55	virtual slot 55 of Class_006625b0
-004a9e30	func	AICop::PulloverAndWait	codex/cop_ai high: Sendet Event 12 und setzt Wartezeit
+004a9e30	func	AICop::PulloverAndWait	codex/cop_ai high: Sends event 12 and sets the waiting time
 004a9e50	func	AICop::DrawStateMarker	cop_ai high: Picks a colour from the officer state
-004a9fb0	func	AICop::OnCollision	codex/cop_ai high: Kollisionsverfolgung und Stun-Berechnung
+004a9fb0	func	AICop::OnCollision	codex/cop_ai high: Pursuit after a collision, and stun calculation
 004aa0e0	func	AICop::vf36	virtual slot 36 of Class_006625b0
 004aa160	func	AICop::vf05	virtual slot 5 of Class_006625b0
 004aa2d0	func	AICop::vf38	virtual slot 38 of Class_006625b0
@@ -1636,15 +1636,15 @@
 004aa310	func	AICop::vf28	virtual slot 28 of Class_006625b0
 004aa330	func	AICopBase::AICopBase	writes Class_006626f0 vftable
 004aa440	func	Cop::GetPursuitTarget	cop_ai high: Reads the pursuit target at offset 0x2c
-004aa460	func	Cop::Reset	codex/cop_ai high: Reset von Fahrzeug und Chase-Schnittstelle
-004aa480	func	Cop::GetCopMeterThreshold	codex/cop_ai high: ASM Getter fuer 00699ab8
+004aa460	func	Cop::Reset	codex/cop_ai high: Resets the vehicle and the chase interface
+004aa480	func	Cop::GetCopMeterThreshold	codex/cop_ai high: ASM: getter for 00699ab8
 004aa490	func	Cop::OnChaseResult	cop_ai high: Reacts to an arrest through slot 0x38
 004aa4f0	func	Cop::DetachFromChase	cop_ai high: Clears the pursuit link, siren flag and driving mode
 004aa530	func	Cop::AttachToChase	cop_ai high: Sets the pursuit link and raises the counter
 004aa570	func	AICopBase::vf05	virtual slot 5 of Class_006626f0
 004aa720	func	ChaseManager::ChaseManager	cop_ai high: Sets up the dispatcher and location managers
 004aa7c0	func	ChaseManager::~ChaseManager	cop_ai high: Destroys the embedded managers
-004aa880	func	ChaseManager::LoadSpikestrips	codex/vehicle_lifecycle high: Tailwrapper auf eingebetteten Strip-Manager
+004aa880	func	ChaseManager::LoadSpikestrips	codex/vehicle_lifecycle high: Tail wrapper for the embedded strip manager
 004aa890	func	ChaseManager::Initialize	cop_ai high: Sets up locations and difficulty parameters
 004aa960	func	ChaseManager::Reset	cop_ai high: Resets all pursuit slots, officers and special objects
 004aaa80	func	ChaseManager::Shutdown	cop_ai high: Frees the location data and empties the pools
@@ -1688,15 +1688,15 @@
 004af090	func	RoadblockLocation::PlaceSpikestrip	cop_ai high: Calculates the strip distance and moves the roadblock cars
 004af330	func	copRoadblockLocationManager::copRoadblockLocationManager	writes copRoadblockLocationManager vftable
 004af390	func	Class_00662838::Class_00662838	writes Class_00662838 vftable
-004af450	func	RoadblockManager::SelectLocation	codex/cop_ai high: Waehlt freien vorausliegenden Roadblock-Standort
+004af450	func	RoadblockManager::SelectLocation	codex/cop_ai high: Chooses a free roadblock location ahead
 004af600	func	Class_00662838::Class_00662838	writes Class_00662838 vftable
 004af620	func	RoadblockManager::LoadLocations	cop_ai high: Creates the location array, element size 0x40
 004af720	func	copRoadblockLocationManager::GetClassName	virtual slot 0 of copRoadblockLocationManager
 004af730	func	copSpawnLocationManager::copSpawnLocationManager	writes copSpawnLocationManager vftable
 004af780	func	copSpawnLocationManager::copSpawnLocationManager	writes copSpawnLocationManager vftable
 004af7c0	func	copSpawnLocationManager::vf01	virtual slot 1 of copSpawnLocationManager
-004af800	func	SpeedTrapManager::SelectLocation	codex/cop_ai high: Vergleicht Standortbelegung Spielerdistanz und Streckenindex
-004afac0	func	SpeedTrapManager::ReserveNearestLocation	codex/cop_ai high: Reserviert freien Standort relativ zum Cop
+004af800	func	SpeedTrapManager::SelectLocation	codex/cop_ai high: Compares location use, player distance and track index
+004afac0	func	SpeedTrapManager::ReserveNearestLocation	codex/cop_ai high: Reserves a free location relative to the cop
 004afb60	func	SpeedTrapManager::LoadLocations	cop_ai high: Creates the location array, element size 0x28
 004afc30	func	copSpawnLocationManager::GetClassName	virtual slot 0 of copSpawnLocationManager
 004afc40	func	Class_00662868::Class_00662868	writes Class_00662868 vftable
@@ -1707,7 +1707,7 @@
 004afd70	func	AI::Proto::vf37	virtual slot 37 of AI::Proto
 004afd90	func	AI::Proto::vf36	virtual slot 36 of AI::Proto
 004aff80	func	AIEntity::DistanceTo	cop_ai high: Reads the symmetric distance matrix of the entities
-004b04c0	func	AIEntityList::DestroyAll	codex/vehicle_lifecycle high: Virtueller Destruktor fuer alle Entities
+004b04c0	func	AIEntityList::DestroyAll	codex/vehicle_lifecycle high: Virtual destructor for all entities
 004b08b0	func	Class_006628ac::Class_006628ac	writes Class_006628ac vftable
 004b08d0	func	Class_006628ac::Class_006628ac	writes Class_006628ac vftable
 004b08f0	func	Class_006628ac::vf00	virtual slot 0 of Class_006628ac
@@ -1716,12 +1716,12 @@
 004b12a0	func	AIHelicopter::AIHelicopter	writes Class_00662918 vftable
 004b1550	func	Class_00662108::Class_00662108	writes Class_00662108 vftable
 004b16a0	func	AIHelicopter::vf12	virtual slot 12 of Class_00662918
-004b1a60	func	AIHelicopter::UpdateEntity	codex/cop_ai high: Zielnaehe und Projektilabwurf
+004b1a60	func	AIHelicopter::UpdateEntity	codex/cop_ai high: Target distance and projectile drop
 004b1c60	func	AIHelicopter::vf06	virtual slot 6 of Class_00662918
 004b1d50	func	AIHelicopter::vf24	virtual slot 24 of Class_00662918
 004b1d80	func	AIHelicopter::vf26	virtual slot 26 of Class_00662918
 004b1da0	func	AIHelicopter::vf25	virtual slot 25 of Class_00662918
-004b2550	func	AIHelicopter::UpdateFlight	codex/cop_ai high: Dispatcher der Flugzustaende
+004b2550	func	AIHelicopter::UpdateFlight	codex/cop_ai high: Dispatcher of the flight states
 004b2b60	func	AIHelicopter::vf33	virtual slot 33 of Class_00662918
 004b2ed0	func	AIHelicopter::vf27	virtual slot 27 of Class_00662918
 004b36d0	func	AIHelicopter::UpdateDeparture	cop_ai high: Flies away and deactivates outside the player radius
@@ -1811,27 +1811,27 @@
 004ba3b0	func	Class_00662c90::vf62	virtual slot 62 of Class_00662c90
 004ba3c0	func	Class_00663020::Class_00663020	writes Class_00663020 vftable
 004ba4a0	func	Class_00663020::~Class_00663020	writes Class_00663020 vftable
-004bb570	func	PathGraph::FindNearestPath	codex/track high: Lokale Trackersuche und globale Kantensuche
-004bbd50	func	PathGraph::ComputeRemainingDistance	codex/track high: Interpoliert Restdistanz aus Knoten und Kantenposition
+004bb570	func	PathGraph::FindNearestPath	codex/track high: Local tracker search and global edge search
+004bbd50	func	PathGraph::ComputeRemainingDistance	codex/track high: Interpolates the remaining distance from node and edge position
 004bd670	func	Class_00663020::vf00	virtual slot 0 of Class_00663020
 004bd740	func	AI::Proto::vf57	virtual slot 57 of AI::Proto
-004bd7d0	func	PathTracker::Initialize	codex/track high: Initialisiert drei Cursor und Pfadkontext
-004bd930	func	PathTracker::FindNearbyEdge	codex/track medium: Lokaler Suchpfad vor globaler Kantensuche
-004bdd60	func	PathTracker::SelectNextEdge	codex/track high: Bestimmt folgenden Pfadcursor
-004bdef0	func	PathTracker::CommitEdge	codex/track high: Uebernimmt Sample Richtung und Kantenzeiger
-004bdf60	func	PathTracker::ClearCursors	codex/track high: Loescht drei eingebettete Pfadcursor
-004bdf90	func	PathTracker::UpdateCurrentSample	codex/track high: Aktualisiert Sample der bestehenden Kante
-004be050	func	PathTracker::GetRelativeSample	codex/track high: Navigiert ueber Sample- und Kantengrenzen
+004bd7d0	func	PathTracker::Initialize	codex/track high: Initialises three cursors and the path context
+004bd930	func	PathTracker::FindNearbyEdge	codex/track medium: Local search before the global edge search
+004bdd60	func	PathTracker::SelectNextEdge	codex/track high: Determines the following path cursor
+004bdef0	func	PathTracker::CommitEdge	codex/track high: Takes over sample, direction and edge pointer
+004bdf60	func	PathTracker::ClearCursors	codex/track high: Clears three embedded path cursors
+004bdf90	func	PathTracker::UpdateCurrentSample	codex/track high: Updates the sample on the existing edge
+004be050	func	PathTracker::GetRelativeSample	codex/track high: Moves across sample and edge borders
 004be170	func	PathCursor::GetRoadFrame	codex/catalogue_extra high: ai_control: Expand a relative sample
 004be1e0	func	PathCursor::Reverse	codex/catalogue_extra high: ai_control: Swap adjacent references and directions
 004be320	func	PathCursor::CountSamplesAhead	codex/catalogue_extra high: ai_control: Determine available path preview
-004be800	func	PathCursor::GetSampleIndex	codex/track high: Liefert erstes DWORD
-004be810	func	PathCursor::GetEdge	codex/track high: Liefert Pointer bei +8
+004be800	func	PathCursor::GetSampleIndex	codex/track high: Returns the first DWORD
+004be810	func	PathCursor::GetEdge	codex/track high: Returns the pointer at +8
 004be990	func	PathCursor::SampleAhead	codex/catalogue_extra high: ai_control: Interpolate road target, speed and frame
 004bf290	func	Class_00663024::Class_00663024	writes Class_00663024 vftable
-004bf440	func	PathEdge::FindNearestSample	codex/track high: Bestimmt Sample und Distanz fuer Kantensuche
+004bf440	func	PathEdge::FindNearestSample	codex/track high: Sample and distance for the edge search
 004bf880	func	AIEdge::BuildRoadFrame	codex/catalogue_extra high: ai_control: Expand sample geometry
-004bf9e0	func	PathEdge::GetWorldPose	codex/track high: Erzeugt Weltposition und 3x3-Rotation
+004bf9e0	func	PathEdge::GetWorldPose	codex/track high: Builds the world position and a 3x3 rotation
 004bfb30	func	Class_00663024::Class_00663024	writes Class_00663024 vftable
 004bfb70	func	Perp::Perp	writes Class_00663080 vftable
 004bfcd0	func	Perp::Perp	writes Class_00663080 vftable
@@ -1845,7 +1845,7 @@
 004c0100	func	Perp::vf44	virtual slot 44 of Class_00663080
 004c0160	func	Perp::OnChaseJoined	cop_ai high: Rolls the roadblock evasion and resets the damage
 004c01e0	func	Perp::AddBustDamage	cop_ai high: Adds damage and sets the arrest result at 1
-004c0270	func	Perp::OnCollision	codex/cop_ai high: Berechnet Schaden einer Kollision mit fuehrendem Cop
+004c0270	func	Perp::OnCollision	codex/cop_ai high: Damage from a collision with the leading cop
 004c0380	func	Perp::vf56	virtual slot 56 of Class_00663080
 004c0a90	func	Perp::vf58	virtual slot 58 of Class_00663080
 004c0cc0	func	Perp::vf59	virtual slot 59 of Class_00663080
@@ -1871,8 +1871,8 @@
 004c1b90	func	PlayerCop::vf12	virtual slot 12 of Class_006632d0
 004c1be0	func	PlayerCop::vf04	virtual slot 4 of Class_006632d0
 004c1c80	func	PlayerCop::vf56	virtual slot 56 of Class_006632d0
-004c1c90	func	PlayerCop::StartPursuit	codex/cop_ai high: Startet manuelle Verfolgung
-004c1e00	func	PlayerCop::ProcessTacticInput	codex/cop_ai high: Verarbeitet Zielwahl und drei Unterstuetzungsaktionen
+004c1c90	func	PlayerCop::StartPursuit	codex/cop_ai high: Starts a pursuit manually
+004c1e00	func	PlayerCop::ProcessTacticInput	codex/cop_ai high: Target choice and three support actions
 004c2050	func	PlayerCop::vf43	virtual slot 43 of Class_006632d0
 004c2070	func	PlayerCop::vf44	virtual slot 44 of Class_006632d0
 004c2090	func	PlayerCop::SelectPursuitTarget	cop_ai high: Filters targets by distance and viewing angle
@@ -1882,10 +1882,10 @@
 004c2900	func	AI::Proto::vf14	virtual slot 14 of AI::Proto
 004c2960	func	Class_00662f00::Class_00662f00	writes Class_00662f00 vftable
 004c2a90	func	Class_00662f00::vf12	virtual slot 12 of Class_00662f00
-004c2b10	func	Racer::GetRaceProgress	codex/track high: Berechnet Fortschritt aus Rundenzahl und Restdistanz
+004c2b10	func	Racer::GetRaceProgress	codex/track high: Progress from lap count and remaining distance
 004c2b80	func	Racer::UpdateControls	codex/catalogue_extra high: ai_control: Update progress before driving
 004c2bb0	func	Class_00662f00::vf37	virtual slot 37 of Class_00662f00
-004c2c20	func	Racer::UpdateRaceProgress	codex/track high: Erkennt Linienueberquerungen und meldet Runden an Race
+004c2c20	func	Racer::UpdateRaceProgress	codex/track high: Detects line crossings and reports laps to the race
 004c2f10	func	Racer::HasPursuitImmunity	cop_ai high: Checks GracePeriod and the collision immunity
 004c2fc0	func	Racer::CheckSpikestripContact	cop_ai high: Handles wheel hits and tyre states
 004c3160	func	Racer::ClassifyCopThreat	cop_ai high: Checks the position-dependent threat radius
@@ -1926,45 +1926,45 @@
 004c6640	func	AI::CarProto::CarProto	base ctor (writes vt_00663208)
 004c67c0	func	RacerAttributes::Copy	codex/catalogue_extra high: ai_control: Copy skill, color, attitude and style
 004c6940	func	AIRacerProto::ReadAttributes	codex/catalogue_extra high: ai_control: Parse AIRacers.ini attributes
-004c6bd0	func	AIUpdateScheduler::RebuildTypeCounts	codex/vehicle_lifecycle high: Zehn Typdatensaetze und Updateanteile
+004c6bd0	func	AIUpdateScheduler::RebuildTypeCounts	codex/vehicle_lifecycle high: Ten type records and update shares
 004c6fe0	func	RoadSample::Deserialize	codex/catalogue_extra high: ai_control: Load sample and clamp boundaries
 004c7050	func	Spikestrip::Spikestrip	writes Class_00663638 vftable
 004c71c0	func	Spikestrip::vf06	virtual slot 6 of Class_00663638
 004c71f0	func	Spikestrip::vf01	virtual slot 1 of Class_00663638
 004c7210	func	Spikestrip::vf02	virtual slot 2 of Class_00663638
-004c7230	func	Spikestrip::UpdateCorners	codex/vehicle_lifecycle high: Kontaktgeometrie berechnen
+004c7230	func	Spikestrip::UpdateCorners	codex/vehicle_lifecycle high: Calculates the contact geometry
 004c7330	func	Spikestrip::Deactivate	cop_ai high: Clears the active flag and the roadblock link
-004c7390	func	Spikestrip::Place	codex/vehicle_lifecycle high: Transformation und Bodenanpassung
+004c7390	func	Spikestrip::Place	codex/vehicle_lifecycle high: Transformation and ground alignment
 004c7430	func	Spikestrip::TestWheelContacts	cop_ai high: Geometric contact test with four tyre bits
 004c7760	func	Spikestrip::vf03	virtual slot 3 of Class_00663638
 004c77c0	func	SpikestripManager::Load	cop_ai high: Creates up to two strip controllers
-004c7920	func	SpikestripManager::Reset	codex/vehicle_lifecycle high: Body-Verbindung und Parkzustand
+004c7920	func	SpikestripManager::Reset	codex/vehicle_lifecycle high: Body link and parked state
 004c7a50	func	SpikestripManager::HasFreeStrip	cop_ai high: Checks for a free spike strip
 004c7a80	func	SpikestripManager::AcquireStrip	cop_ai high: Reserves and activates a free spike strip
-004c7b00	func	Spikestrip::TryAlignToGround	codex/vehicle_lifecycle high: Boden und Orientierung anpassen
+004c7b00	func	Spikestrip::TryAlignToGround	codex/vehicle_lifecycle high: Fits ground and orientation
 004c7d00	func	Spikestrip::vf05	virtual slot 5 of Class_00663638
-004c7ef0	func	AISystem::UpdateRacerRanking	codex/track high: Sortiert Fortschrittswerte und schreibt Rang nach +240
-004c7fc0	func	AISystem::AssignPerpsToPlayers	codex/vehicle_lifecycle high: Zielzuordnung im PlayerCop-Modus
+004c7ef0	func	AISystem::UpdateRacerRanking	codex/track high: Sorts the progress values and writes the rank to +240
+004c7fc0	func	AISystem::AssignPerpsToPlayers	codex/vehicle_lifecycle high: Target assignment in PlayerCop mode
 004c8110	func	AISystem::AISystem	ctor of AI::System (0x14A9C bytes, g_Game+0x4C)
 004c81e0	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 004c8270	func	AISystem::Initialize	loads AIChaseDefs.ini, creates AI::EntityList, AI::RegisterProtos, handles -aicopswin/-aicarsnochase/-car/-skin
 004c84f0	func	AISystem::LoadRaceTuning	cop_ai high: Reads racetune.ini including all CopMode values
 004c8b10	func	AISystem::vf02	virtual slot 2 of AI_AINetCarProto_guess
-004c8bd0	func	AISystem::InitializeRace	codex/cop_ai high: Erzeugt Rennteilnehmer und initialisiert Dispatcher
-004c91a0	func	AISystem::ShutdownRace	codex/cop_ai high: ASM Dispatcher-Shutdown und Entity-Destruktion
-004c9690	func	AISystem::LoadPlayerCar	codex/vehicle_lifecycle high: Viewport Mapping Spielerphysik und Fahrzeug
-004c97d0	func	AISystem::LoadOfflineRacerCar	codex/vehicle_lifecycle high: Rangliste und LoadCar mit iniType zwei
-004c98f0	func	AISystem::CreateAIPlayer	codex/vehicle_lifecycle high: Lokaler Spieler-Creator
-004c9ae0	func	AISystem::CreateNetCar	codex/vehicle_lifecycle high: Netzwerkpfad aus GameRules Slot plus vier
-004c9db0	func	AISystem::CreateOfflineRacerOrPerp	codex/vehicle_lifecycle high: Tatsaechlicher lokaler AI-Racer-Creator
+004c8bd0	func	AISystem::InitializeRace	codex/cop_ai high: Creates the race participants and initialises the dispatcher
+004c91a0	func	AISystem::ShutdownRace	codex/cop_ai high: ASM: shuts down the dispatcher and destroys the entities
+004c9690	func	AISystem::LoadPlayerCar	codex/vehicle_lifecycle high: Viewport mapping, player physics and vehicle
+004c97d0	func	AISystem::LoadOfflineRacerCar	codex/vehicle_lifecycle high: Ranking list and LoadCar with iniType 2
+004c98f0	func	AISystem::CreateAIPlayer	codex/vehicle_lifecycle high: Creator of the local player
+004c9ae0	func	AISystem::CreateNetCar	codex/vehicle_lifecycle high: Network path from GameRules slot +4
+004c9db0	func	AISystem::CreateOfflineRacerOrPerp	codex/vehicle_lifecycle high: The creator really used for local AI racers
 004ca0e0	func	AISystem::CreateCop	cop_ai high: Creates a PlayerCop or AICop and registers it
-004ca410	func	AISystem::CreateTrafficFromPrototypes	codex/vehicle_lifecycle medium: Alternativer Traffic-Creator ohne direkten Aufrufer
-004ca580	func	AISystem::ResetRace	codex/cop_ai high: Setzt Entities Dispatcher und Update-Scheduler zurueck
+004ca410	func	AISystem::CreateTrafficFromPrototypes	codex/vehicle_lifecycle medium: Alternative traffic creator without a direct caller
+004ca580	func	AISystem::ResetRace	codex/cop_ai high: Resets entities, dispatcher and update scheduler
 004ca610	func	AISystem::IsNearActivePlayer	cop_ai high: Checks the distance to at most two active players
 004ca7f0	func	AISystem::GetPrimaryPlayerCar	codex/catalogue_extra high: replay: Resolve primary AI-selected player car
-004ca860	func	AISystem::RenderVehicles	codex/vehicle_lifecycle high: Aktive Fahrzeug-Entities pro Viewport
-004ca9a0	func	AISystem::RenderVehicleSecondaryPass	codex/vehicle_lifecycle high: Zweiter Renderdurchlauf
-004cabf0	func	AISystem::FindRoadPose	codex/track high: Sucht Strassenpunkt mit optionalem PathTracker
+004ca860	func	AISystem::RenderVehicles	codex/vehicle_lifecycle high: Active vehicle entities per viewport
+004ca9a0	func	AISystem::RenderVehicleSecondaryPass	codex/vehicle_lifecycle high: Second render pass
+004cabf0	func	AISystem::FindRoadPose	codex/track high: Finds a road point, with an optional PathTracker
 004caf10	func	AISystem::vf00	virtual slot 0 of AI_AINetCarProto_guess
 004cb060	func	AIPlayer::vf13	virtual slot 13 of Class_00663730
 004cb080	func	AIPlayer::vf05	virtual slot 5 of Class_00663730
@@ -1987,15 +1987,15 @@
 004cb7f0	func	Class_00663870::vf55	virtual slot 55 of Class_00663870
 004cb8c0	func	Class_00663870::vf37	virtual slot 37 of Class_00663870
 004cba30	func	TrafficCar::vf40	codex/catalogue_extra high: ai_control: Traffic path following and avoidance
-004cbed0	func	TrafficCar::TrySpawnNearPlayer	codex/vehicle_lifecycle high: Pfadbasierter Spawn aus Traffic-Pool
+004cbed0	func	TrafficCar::TrySpawnNearPlayer	codex/vehicle_lifecycle high: Path-based spawn from the traffic pool
 004cc260	func	Class_00663870::vf27	virtual slot 27 of Class_00663870
 004cc370	func	Class_00663964::Class_00663964	writes Class_00663964 vftable
 004cc3a0	func	Class_00663964::Class_00663964	writes Class_00663964 vftable
-004cc3b0	func	TrafficManager::RegisterCar	codex/vehicle_lifecycle high: Tatsaechlicher Pointerbereich nur acht Eintraege
-004cc3d0	func	TrafficManager::Initialize	codex/vehicle_lifecycle high: Initialisiert Pointer und Spawnintervall
-004cc450	func	TrafficManager::Clear	codex/vehicle_lifecycle high: Traffic-Registrierungen loeschen
-004cc470	func	TrafficManager::ResetTimer	codex/vehicle_lifecycle high: Spawnzeitpunkt zuruecksetzen
-004cc480	func	TrafficManager::UpdateSpawning	codex/vehicle_lifecycle high: Zeitgesteuertes Recycling
+004cc3b0	func	TrafficManager::RegisterCar	codex/vehicle_lifecycle high: The real pointer area has only eight entries
+004cc3d0	func	TrafficManager::Initialize	codex/vehicle_lifecycle high: Initialises pointers and spawn interval
+004cc450	func	TrafficManager::Clear	codex/vehicle_lifecycle high: Clears the traffic registrations
+004cc470	func	TrafficManager::ResetTimer	codex/vehicle_lifecycle high: Resets the spawn time
+004cc480	func	TrafficManager::UpdateSpawning	codex/vehicle_lifecycle high: Timed recycling
 004cc570	func	Class_00663870::vf07	virtual slot 7 of Class_00663870
 004cc580	func	Class_00663870::vf28	virtual slot 28 of Class_00663870
 004cc590	func	Class_00663870::vf05	virtual slot 5 of Class_00663870
@@ -2008,15 +2008,15 @@
 004cc650	func	Class_00663838::vf03	virtual slot 3 of Class_00663838
 004cc660	func	Class_00663838::vf05	virtual slot 5 of Class_00663838
 004cc780	func	Class_00662108::Class_00662108	writes Class_00662108 vftable
-004cc920	func	AIVehicleEntity::SetActive	codex/vehicle_lifecycle high: Setzt Body plus 2D8 und Entity-Aktivitaet
+004cc920	func	AIVehicleEntity::SetActive	codex/vehicle_lifecycle high: Sets Body+2D8 and the entity activity
 004cc960	func	AIEntity::KinematicMove	codex/catalogue_extra high: ai_control: Advance position along target direction
 004cca80	func	AIEntity::ChooseRouteEdge	codex/catalogue_extra high: ai_control: Default forward branch selection
-004ccbc0	func	AIEntity::RefreshCurrentSample	codex/track high: Aktualisiert Sample anhand aktueller AI-Position
+004ccbc0	func	AIEntity::RefreshCurrentSample	codex/track high: Updates the sample from the current AI position
 004ccc30	func	AIEntity::SharesPathNeighborhood	codex/catalogue_extra high: ai_control: Check adjacent road edges
-004ccc90	func	AIEntity::RefreshPathTracker	codex/track high: Sucht und uebernimmt passende PathEdge
+004ccc90	func	AIEntity::RefreshPathTracker	codex/track high: Finds and takes over a suitable PathEdge
 004cce60	func	AIEntity::GetLateralPosition	codex/catalogue_extra high: ai_control: Calculate normalized road displacement
 004ccf60	func	AIEntity::GetRoadAlignment	codex/catalogue_extra high: ai_control: Calculate heading alignment
-004ccfe0	func	AIEntity::GetSignedPathSpeed	codex/track high: Projiziert Geschwindigkeit auf Pfadtangente
+004ccfe0	func	AIEntity::GetSignedPathSpeed	codex/track high: Projects the speed onto the path tangent
 004cd060	func	AICar::ApplyStopControls	cop_ai high: Brakes and steadies a stopped car
 004cd1b0	func	AIEntity::FindSpawnPointAlongPath	cop_ai high: Finds a path point by path and player distance
 004cd380	func	Class_00663974::Class_00663974	writes Class_00663974 vftable
@@ -2051,18 +2051,18 @@
 004cf5c0	func	Class_006639b8::Class_006639b8	writes Class_006639b8 vftable
 004cf5d0	func	Class_006639b8::Class_006639b8	writes Class_006639b8 vftable
 004cf610	func	Class_006639b8::Class_006639b8	writes Class_006639b8 vftable
-004cf650	func	Sim::ResetLevel	codex/track high: Ruft Game-Reset und Simulationszeitreset auf
+004cf650	func	Sim::ResetLevel	codex/track high: Calls the game reset and the simulation clock reset
 004cf7a0	func	Game::Run	top-level loop: stats.ini, intro movies, frontend <-> race blocks
 004cfce0	func	AIRandom::NextFloat	cop_ai high: Pseudo-random value from the lower 16 bits
 004cfdb0	func	AIRandom::NextUInt	cop_ai high: Shared random generator of the pursuit strategies
 004cfe60	func	AIRandom::Seed	codex/catalogue_extra high: replay: Initialize six AI RNG words
-004cff50	func	Sim::ResetClocks	codex/track high: Setzt SimTick RaceClock und RaceStarted zurueck
+004cff50	func	Sim::ResetClocks	codex/track high: Resets SimTick, RaceClock and RaceStarted
 004cffd0	func	Sim::Pause	codex/catalogue_extra high: replay: Set simulation paused
 004cffe0	func	Sim::Resume	codex/catalogue_extra high: replay: Clear pause and update audio state
 004d00a0	func	Sim::Step	one 60 Hz tick: countdown, physics every tick, several subsystems on odd ticks only (30 Hz)
 004d02f0	func	Sim::FrameUpdate	fixed 60 Hz timestep, max 15 catch-up ticks per frame, pause handling
-004d5340	func	Physics::StepBodies	codex/track high: Integriert Bodies und verarbeitet Kollisionen
-004d5700	func	Physics::UpdateActiveBodies	codex/track high: Iteriert ueber physikalisch aktive Bodies
+004d5340	func	Physics::StepBodies	codex/track high: Integrates the bodies and processes collisions
+004d5700	func	Physics::UpdateActiveBodies	codex/track high: Iterates over the physically active bodies
 004d75f0	func	Class_006639dc::Class_006639dc	writes Class_006639dc vftable
 004d7600	func	Class_006639dc::Class_006639dc	writes Class_006639dc vftable
 004d7660	func	Class_006639dc::Class_006639dc	writes Class_006639dc vftable
@@ -2074,10 +2074,10 @@
 004d7f90	func	Track::BuildLevelFilename	codex/catalogue_extra high: world_render: Resolve selected environment and level path
 004d8080	func	LevelManager::ParseLevelTables	codex/catalogue_extra high: world_render: Parse level records
 004d8790	func	World::DrawSpatialObjects	codex/catalogue_extra high: world_render: Submit global and nearby object lists
-004d88a0	func	GOBManager::UpdateActiveObjectCells	codex/track high: Aktiviert Objektzellen um Viewport-Fahrzeuge
-004d8aa0	func	GOBManager::FindNearestDrivePathIndex	codex/track high: Vollsuche nach geringster quadratischer XZ-Distanz
-004d8b30	func	GOBManager::UpdateDrivePathIndex	codex/track high: Lokale Nachbarsuche mit Vollsuche als Fallback
-004d8cb0	func	GOBManager::GetDrivePathPose	codex/track high: Erzeugt Weltposition und Rotation aus DrivePath-Index
+004d88a0	func	GOBManager::UpdateActiveObjectCells	codex/track high: Activates object cells around the viewport vehicles
+004d8aa0	func	GOBManager::FindNearestDrivePathIndex	codex/track high: Full search for the smallest squared XZ distance
+004d8b30	func	GOBManager::UpdateDrivePathIndex	codex/track high: Local neighbour search with a full search as fallback
+004d8cb0	func	GOBManager::GetDrivePathPose	codex/track high: World position and rotation from the DrivePath index
 004d8f80	func	Class_0065dd34::vf01	virtual slot 1 of Class_0065dd34
 004d8fe0	func	LevelManager::LevelManager	ctor, called right after Memory::Alloc tag "LevelManager" in Game::Game
 004d90d0	func	LevelManager::vf06	virtual slot 6 of GOBDefs_guess
@@ -2371,55 +2371,55 @@
 004fb710	func	Class_006648e8::Class_006648e8	writes Class_006648e8 vftable
 004fb890	func	Class_006648e8::Class_006648e8	writes Class_006648e8 vftable
 004fbb90	func	Class_006648e8::vf34	virtual slot 34 of Class_006648e8
-004fbc20	func	Race::GetParticipant	codex/track high: Berechnet Race+248h+slot*3DCh
-004fbc40	func	Race::Reset	codex/track high: Initialisiert Platzierungsmatrix und Teilnehmerdaten
+004fbc20	func	Race::GetParticipant	codex/track high: Calculates Race+248h+slot*3DCh
+004fbc40	func	Race::Reset	codex/track high: Initialises the placement matrix and participant data
 004fbd10	func	Race::ResetForLevel	codex/catalogue_extra medium: replay: Replay-aware race reset wrapper
 004fbd90	func	Race::CountParticipants	HP2Menu (Claude): virtual (FreeRunRace slots 7/55): computes racer/cop counts
 004fce00	func	Race::BuildCopSlots	HP2Menu (Claude): builds the cop participant slots (from 0x504147, 0x50463E, 0x504811)
-004fd1e0	func	Race::ScheduleEnd	codex/track high: Setzt Endtick auf SimTick plus Sekunden mal 60
-004fd2d0	func	Race::IsEndDue	codex/track high: Vergleicht geplanten Endtick mit SimTick
-004fd2f0	func	Race::CollectParticipantStats	codex/track high: Uebernimmt Fahrzeugstatistiken und beendet Racer
-004fd440	func	Race::Finalize	codex/track high: Erzeugt Ergebnisobjekt und fordert Ergebnisbildschirm an
-004fd560	func	Race::BuildResults	codex/track high: Extrapoliert Zeiten wertet Raenge aus und aktualisiert Statistiken
-004fda80	func	Race::RankRacers	codex/track high: Sortiert Rennteilnehmer und schreibt Ergebnisraenge
-004fdb40	func	Race::RankCops	codex/track high: Sortiert Cop-Teilnehmer nach Festnahmen
-004fe270	func	Race::ComputeResults	codex/track high: Modusabhaengige Ergebnisberechnung
+004fd1e0	func	Race::ScheduleEnd	codex/track high: Sets the end tick to SimTick plus seconds times 60
+004fd2d0	func	Race::IsEndDue	codex/track high: Compares the planned end tick with SimTick
+004fd2f0	func	Race::CollectParticipantStats	codex/track high: Takes over the vehicle statistics and finishes racers
+004fd440	func	Race::Finalize	codex/track high: Creates the result object and requests the results screen
+004fd560	func	Race::BuildResults	codex/track high: Extrapolates times, works out ranks and updates statistics
+004fda80	func	Race::RankRacers	codex/track high: Sorts the race participants and writes the final ranks
+004fdb40	func	Race::RankCops	codex/track high: Sorts cop participants by arrests
+004fe270	func	Race::ComputeResults	codex/track high: Result calculation by game mode
 004fe4b0	func	Class_006648e8::vf04	virtual slot 4 of Class_006648e8
-004fe670	func	Race::IsParticipantRacing	codex/track high: Prueft Ausschlussstatus und abgeschlossene Runden
-004fe850	func	Race::RegisterParticipant	codex/vehicle_lifecycle high: Teilnehmerarray Stride 3DC ohne gueltigen minus-eins-Slot
-004feb10	func	Race::ConsumeTacticQuota	codex/vehicle_lifecycle medium: Taktikkontingente fuer Backup Helicopter und Roadblock
-004feba0	func	Race::RefundTacticQuota	codex/vehicle_lifecycle medium: Rueckgabe nicht verwendeter Taktik
+004fe670	func	Race::IsParticipantRacing	codex/track high: Checks for exclusion and completed laps
+004fe850	func	Race::RegisterParticipant	codex/vehicle_lifecycle high: Participant array, stride 3DC, without a valid slot -1
+004feb10	func	Race::ConsumeTacticQuota	codex/vehicle_lifecycle medium: Tactic quotas for backup, helicopter and roadblock
+004feba0	func	Race::RefundTacticQuota	codex/vehicle_lifecycle medium: Gives back a tactic that was not used
 004febc0	func	Class_006648e8::vf30	virtual slot 30 of Class_006648e8
 004fee00	func	Race::RegisterArrest	HP2Menu: counts an arrest and ends the race for the participant above the limit GameRules+0x8D8
-004fefc0	func	Race::GetLiveRank	codex/track high: Vergleicht kontinuierlichen Rennfortschritt
-004ff340	func	Race::HasPendingHumanRacer	codex/track high: Prueft finale Platzierungsmatrix aktiver Spieler
+004fefc0	func	Race::GetLiveRank	codex/track high: Compares the continuous race progress
+004ff340	func	Race::HasPendingHumanRacer	codex/track high: Checks the final placement matrix of active players
 004ff5c0	func	Race::ApplyProfileRewards	codex/catalogue_extra medium: replay: Apply applicable profile rewards
-004fff70	func	Race::EstimateRemainingTimes	codex/track high: Extrapoliert fehlende KI-Zielzeiten und Rundenplaetze
-005003e0	func	Race::GetDisplayPosition	codex/track high: Ermittelt angezeigte einsbasierte Platzierung
-005005b0	func	Race::GetRaceTime	codex/track high: Liefert g_raceClockTicks
-005006c0	func	Race::FinishParticipant	codex/track high: Setzt Finishstatus und erfasst Teilnehmerzeit
+004fff70	func	Race::EstimateRemainingTimes	codex/track high: Extrapolates missing AI finish times and lap positions
+005003e0	func	Race::GetDisplayPosition	codex/track high: Displayed position, starting at one
+005005b0	func	Race::GetRaceTime	codex/track high: Returns g_raceClockTicks
+005006c0	func	Race::FinishParticipant	codex/track high: Sets the finished state and records the time of the participant
 005008c0	func	Class_006648e8::vf40	virtual slot 40 of Class_006648e8
 00500900	func	Class_006648e8::vf43	virtual slot 43 of Class_006648e8
 005011e0	func	Race::InitializeForStart	codex/catalogue_extra high: replay: Clear finalized state and invoke reset
 005011f0	func	Class_006648e8::vf33	virtual slot 33 of Class_006648e8
-00501240	func	RaceFactory::CreateRace	codex/track high: Waehlt Race-Klasse anhand der Spielregeln
+00501240	func	RaceFactory::CreateRace	codex/track high: Chooses the race class from the game rules
 005029f0	func	TournamentRace::vf33	virtual slot 33 of Class_006649b0
 00502a20	func	TournamentRace::TournamentRace	writes Class_006649b0 vftable
-00502a90	func	RaceManager::InitializeRace	codex/track high: Erzeugt aktives Rennen und Ergebnisobjekt
+00502a90	func	RaceManager::InitializeRace	codex/track high: Creates the active race and the result object
 00502b20	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 00502b90	func	RaceManager::vf03	virtual slot 3 of Class_00664a70
 00502bc0	func	RaceManager::vf04	virtual slot 4 of Class_00664a70
 00502c20	func	RaceManager::vf05	virtual slot 5 of Class_00664a70
-00502d30	func	RaceManager::CloneRaceForResults	codex/track high: Ersetzt Ergebnisobjekt durch Klon des aktiven Rennens
+00502d30	func	RaceManager::CloneRaceForResults	codex/track high: Replaces the result object with a clone of the active race
 00502d80	func	RaceManager::vf01	virtual slot 1 of Class_00664a70
 00502d90	func	RaceManager::vf02	virtual slot 2 of Class_00664a70
 00502da0	func	RaceManager::vf00	virtual slot 0 of Class_00664a70
 00502dd0	func	Class_00664a94::Class_00664a94	writes Class_00664a94 vftable
 00502ed0	func	Class_00664a94::Class_00664a94	writes Class_00664a94 vftable
-005031d0	func	RaceParticipant::Reset	codex/track high: Initialisiert Rundenzeiten Platzierungen und Ausschlussstatus
+005031d0	func	RaceParticipant::Reset	codex/track high: Initialises lap times, positions and exclusion state
 00503530	func	Class_00664a94::~Class_00664a94	writes Class_00664a94 vftable
-00503720	func	RaceParticipant::RegisterLap	codex/track high: Speichert kumulierte Zeit Rundenindex und Platzierung
-00503790	func	RaceParticipant::HasFasterFinishTime	codex/track high: Vergleicht kumulierte Zielzeiten
+00503720	func	RaceParticipant::RegisterLap	codex/track high: Stores accumulated time, lap index and position
+00503790	func	RaceParticipant::HasFasterFinishTime	codex/track high: Compares accumulated finish times
 00503d90	func	Class_00664a94::vf00	virtual slot 0 of Class_00664a94
 00503dc0	func	SingleRace::SingleRace	writes Class_00664a98 vftable
 00503e40	func	SingleRace::vf34	virtual slot 34 of Class_00664a98
@@ -2445,7 +2445,7 @@
 00504580	func	TournamentRace::vf20	virtual slot 20 of Class_006649b0
 005045a0	func	TournamentRace::vf14	virtual slot 14 of Class_006649b0
 005049c0	func	TournamentRace::vf31	virtual slot 31 of Class_006649b0
-00513ee0	func	VehicleAudio::LoadConfiguration	codex/vehicle_lifecycle high: Engine- und Horndaten aus audio sfx car.ini
+00513ee0	func	VehicleAudio::LoadConfiguration	codex/vehicle_lifecycle high: Engine and horn data from audio sfx car.ini
 00514430	func	SSCameraDirector_guess::vf37	virtual slot 37 of SSCameraDirector_guess
 00514440	func	SSCameraDirector_guess::vf39	virtual slot 39 of SSCameraDirector_guess
 00514450	func	SSCameraDirector_guess::vf40	virtual slot 40 of SSCameraDirector_guess
@@ -2461,18 +2461,18 @@
 005146f0	func	SSCameraDirector_guess::vf48	virtual slot 48 of SSCameraDirector_guess
 00514760	func	SSCameraDirector_guess::vf47	virtual slot 47 of SSCameraDirector_guess
 00519020	func	Sound::Play3D	HP2Menu (Claude): cdecl 12 dwords (id, 0, 4, 0x19, 0x7F, 0x7F, localvel[3], pos[3]); spike-strip pop = 0xA04
-005195b0	func	VehicleAudio::ClearNearbyCandidates	codex/vehicle_lifecycle high: Zehn Kandidaten pro Viewport
-005195f0	func	VehicleAudio::SubmitNearbyCar	codex/vehicle_lifecycle high: Distanzselektion und maximal zehn Kandidaten
-00519f00	func	VehicleAudio::UpdateViewports	codex/vehicle_lifecycle high: Lokaler Car-Lookup und vier Gegnerkanaele
+005195b0	func	VehicleAudio::ClearNearbyCandidates	codex/vehicle_lifecycle high: Ten candidates per viewport
+005195f0	func	VehicleAudio::SubmitNearbyCar	codex/vehicle_lifecycle high: Selects by distance, at most ten candidates
+00519f00	func	VehicleAudio::UpdateViewports	codex/vehicle_lifecycle high: Local car lookup and four opponent channels
 0051a2f0	func	VehicleAudio::GetListenerVelocity	codex/catalogue_extra high: replay: Calculate replay listener velocity
-0051a670	func	VehicleAudio::UpdatePlayerSounds	codex/vehicle_lifecycle high: Lokale Sirene aus Car plus 62B
-0051acf0	func	VehicleAudio::SelectNearestCars	codex/vehicle_lifecycle high: Vier gleichzeitig verarbeitete Fremdfahrzeuge
-0051af70	func	VehicleAudio::UpdateOpponentSound	codex/vehicle_lifecycle high: Gegner-Engine und Sirenenverarbeitung
-0051b830	func	VehicleAudio::LoadCommonBanks	codex/vehicle_lifecycle high: Unter anderem SIREN Bank fuenf
-0051b960	func	VehicleAudio::LoadRaceCarsIfReady	codex/vehicle_lifecycle high: Moduspruefung vor Soundbankaufbau
-0051b990	func	VehicleAudio::LoadRaceCarBanks	codex/vehicle_lifecycle high: Engine und Horn anhand CarManager
-0051c2e0	func	VehicleAudio::ReleaseRaceCarSounds	codex/vehicle_lifecycle high: Stoppt Sounds und lokale Engines
-0051c440	func	VehicleAudio::Shutdown	codex/vehicle_lifecycle high: Bank- und Audioressourcen abbauen
+0051a670	func	VehicleAudio::UpdatePlayerSounds	codex/vehicle_lifecycle high: Local siren from Car+62B
+0051acf0	func	VehicleAudio::SelectNearestCars	codex/vehicle_lifecycle high: Four other vehicles processed at the same time
+0051af70	func	VehicleAudio::UpdateOpponentSound	codex/vehicle_lifecycle high: Engine and siren of an opponent
+0051b830	func	VehicleAudio::LoadCommonBanks	codex/vehicle_lifecycle high: SIREN bank 5, among others
+0051b960	func	VehicleAudio::LoadRaceCarsIfReady	codex/vehicle_lifecycle high: Mode check before the sound banks are built
+0051b990	func	VehicleAudio::LoadRaceCarBanks	codex/vehicle_lifecycle high: Engine and horn from the CarManager
+0051c2e0	func	VehicleAudio::ReleaseRaceCarSounds	codex/vehicle_lifecycle high: Stops sounds and local engines
+0051c440	func	VehicleAudio::Shutdown	codex/vehicle_lifecycle high: Releases bank and audio resources
 0051dd00	func	Audio::StopForInterfaceTransition	codex/catalogue_extra medium: replay: Stop relevant audio during GUI transitions
 0051de10	func	Audio::Pause	codex/catalogue_extra medium: replay: Pause replay audio
 00522d70	func	Speech::Speech	ctor, called right after Memory::Alloc tag "Speech" in Game::Game
@@ -2509,8 +2509,8 @@
 00528e40	func	SSCameraDirector_guess::vf30	virtual slot 30 of SSCameraDirector_guess
 00528e50	func	SSCameraDirector_guess::vf31	virtual slot 31 of SSCameraDirector_guess
 00528e60	func	SSCameraDirector_guess::vf32	virtual slot 32 of SSCameraDirector_guess
-00528e70	func	Archive::LoadEntry	codex/vehicle_lifecycle high: VIV-Eintrag mit Speicherklasse laden
-0052ca90	func	TextureManager::LoadFshFromArchive	codex/vehicle_lifecycle high: TRACK-Speicher und FSH-Konvertierung
+00528e70	func	Archive::LoadEntry	codex/vehicle_lifecycle high: Loads a VIV entry with a memory class
+0052ca90	func	TextureManager::LoadFshFromArchive	codex/vehicle_lifecycle high: TRACK memory and FSH conversion
 0052d090	func	Class_00664ecc::Class_00664ecc	writes Class_00664ecc vftable
 0052d0f0	func	Class_00664ecc::~Class_00664ecc	writes Class_00664ecc vftable
 0052d160	func	VehicleInput::Dispatch	codex/catalogue_extra high: ai_control: Dispatch command for entity
@@ -2656,7 +2656,7 @@
 005350d0	func	GameRules::vf05	virtual slot 5 of Class_0066522c
 005350e0	func	GameRules::GameRules	ctor, called right after Memory::Alloc tag "GameRules" in Game::Game
 005361e0	func	GameRules::IsSplitScreenStub	codex/catalogue_extra medium: replay: PC implementation returns false
-00536260	func	GameRules::GetFinalLapIndex	codex/track high: Liefert Rundenzahl minus eins mit Sonderfall null
+00536260	func	GameRules::GetFinalLapIndex	codex/track high: Lap count minus one, with a special case for zero
 00536270	func	GameRules::GetOption	codex/catalogue_extra high: replay: Retrieve mapped option value
 00536710	func	SaveGame::~SaveGame	HP2Menu (Claude): destroys the save object
 00536750	func	SaveGame::SaveGame	HP2Menu (Claude): 0xC460-byte save object
@@ -2677,9 +2677,9 @@
 00538df0	func	PlatformSystem::vf05	virtual slot 5 of Class_006652a8
 005391c0	func	PlatformSystem::vf00	virtual slot 0 of Class_006652a8
 005398f0	func	Game::Game	ctor of the root object g_Game: allocates all ~36 subsystems (see subsystems.tsv / ARCHITEKTUR.md)
-0053a350	func	Game::InitializeLevel	codex/vehicle_lifecycle high: Aufsteigender Subsystem-vf03-Durchlauf
-0053a420	func	Game::ShutdownLevel	codex/vehicle_lifecycle high: Umgekehrter Subsystem-vf04-Durchlauf
-0053a470	func	Game::ResetLevel	codex/track high: Debugstrings start level reset und end level reset
+0053a350	func	Game::InitializeLevel	codex/vehicle_lifecycle high: Subsystem vf03 in ascending order
+0053a420	func	Game::ShutdownLevel	codex/vehicle_lifecycle high: Subsystem vf04 in reverse order
+0053a470	func	Game::ResetLevel	codex/track high: Debug strings: start level reset, end level reset
 0053a5f0	func	Profile::ChdirToProfileDir	HP2Menu (Claude): changes to Documents\EA Games\Need For Speed Hot Pursuit 2
 0053a810	func	SSCameraDirector_guess::vf00	virtual slot 0 of SSCameraDirector_guess
 0053a840	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
@@ -2706,11 +2706,11 @@
 0053acd0	func	ConsoleObj_guess::vf14	virtual slot 14 of ConsoleObj_guess
 0053b9e0	func	Memory::InitClasses	creates the CLASS_* memory pools
 0053bb30	func	Memory::CreateClass	(size, name, int* handle, align16); fills pool with 0xBEEFBEEF
-0053bc50	func	Memory::EaglNew	codex/vehicle_lifecycle high: Allokation aus RENDER
-0053bc90	func	Memory::FreeObject	codex/vehicle_lifecycle high: Einzelobjekt freigeben
-0053bcf0	func	Memory::FreeArray	codex/vehicle_lifecycle high: Array-Speicher freigeben
+0053bc50	func	Memory::EaglNew	codex/vehicle_lifecycle high: Allocation from RENDER
+0053bc90	func	Memory::FreeObject	codex/vehicle_lifecycle high: Frees a single object
+0053bcf0	func	Memory::FreeArray	codex/vehicle_lifecycle high: Frees array memory
 0053bd70	func	Memory::Alloc	(size, tag, class)
-0053bdd0	func	Memory::AllocArray	codex/vehicle_lifecycle high: Pool-Array-Allokation
+0053bdd0	func	Memory::AllocArray	codex/vehicle_lifecycle high: Array allocation from a pool
 0053de90	func	EnviroReflection::vf01	virtual slot 1 of Class_00665480
 0053dea0	func	EnviroReflection::vf02	virtual slot 2 of Class_00665480
 0053deb0	func	EnviroReflection::EnviroReflection	ctor, called right after Memory::Alloc tag "EnviroReflection" in Game::Game
@@ -2808,9 +2808,9 @@
 0054b810	func	Class_006689c8::vf04	virtual slot 4 of Class_006689c8
 0054b830	func	Class_006689c8::vf01	virtual slot 1 of Class_006689c8
 0054b850	func	Class_006689c8::vf02	virtual slot 2 of Class_006689c8
-0054e0f0	func	EAGLObject::BindFshTextures	codex/vehicle_lifecycle high: Texturzuordnung im Fahrzeug-Renderaufbau
+0054e0f0	func	EAGLObject::BindFshTextures	codex/vehicle_lifecycle high: Assigns textures while a vehicle model is built
 0054e170	func	FSH::FindTextureByName	codex/catalogue_extra high: world_render: Resolve matching image entry
-0054e260	func	EAGLObject::BindNamedTexture	codex/vehicle_lifecycle high: Gezielte Texture-Bindung unter anderem wl00 und wlod
+0054e260	func	EAGLObject::BindNamedTexture	codex/vehicle_lifecycle high: Binds a named texture, among them wl00 and wlod
 0054e390	func	EAGLObject::Draw	codex/catalogue_extra high: world_render: Generic object drawing entry
 0054fd80	func	EAGL::BuildProjection	HP2Menu (Claude): projection from fov/aspect/near/far
 00550060	func	ViewPort::BeginScene	codex/catalogue_extra high: world_render: Begin viewport and install matrices
@@ -3620,7 +3620,7 @@
 005c5b23	func	Class_0066c6c0::~Class_0066c6c0	writes Class_0066c6c0 vftable
 005c5b4c	func	Class_0066c6c0::vf00	virtual slot 0 of Class_0066c6c0
 005e6e30	func	FSH::FindInfoChunk	HP2Menu: finds the chunk of type i (0x69) with flag 0x10 in a texture entry
-005fcb30	func	Memory::GetFreeClassBytes	codex/vehicle_lifecycle high: Freier Speicher einer Speicherklasse
+005fcb30	func	Memory::GetFreeClassBytes	codex/vehicle_lifecycle high: Free memory of a memory class
 005ff310	func	Vector3::Distance	codex/catalogue_extra high: replay: Euclidean distance in ST0
 005ff3d0	func	Math::SinTurns	HP2Menu (Claude): sin(2*pi*x): the game's angles are in turns
 005ff3e0	func	Math::CosTurns	HP2Menu (Claude): cos(2*pi*x)
@@ -3929,8 +3929,8 @@
 0065d7e4	data	Class_0065d7e4::vftable	recovered vtable, 1 slots
 0065d7e8	data	Class_0065d7e8::vftable	recovered vtable, 1 slots
 0065d7ec	data	Class_0065d7ec::vftable	recovered vtable, 6 slots
-0065d808	data	g_vftable_VehicleRenderObject	codex/vehicle_lifecycle high: Eingebettetes Renderobjekt bei VM plus 3EC
-0065d844	data	g_vftable_Car	codex/vehicle_lifecycle high: Car-Vtable
+0065d808	data	g_vftable_VehicleRenderObject	codex/vehicle_lifecycle high: Embedded render object at VM+3EC
+0065d844	data	g_vftable_Car	codex/vehicle_lifecycle high: Car vtable
 0065d848	data	Class_0065d848::vftable	recovered vtable, 1 slots
 0065d93c	data	CarManager::vftable	recovered vtable, 9 slots
 0065d978	data	g_vehicleEmitterList	HP2Menu: 19 rows of 0x10 bytes plus an empty one; emitter_snow is not in it
@@ -4067,7 +4067,7 @@
 006620c8	data	Class_006620c8::vftable	recovered vtable, 1 slots
 00662108	data	Class_00662108::vftable	recovered vtable, 34 slots, parent Class_00662868
 0066219c	data	Class_0066219c::vftable	recovered vtable, 1 slots
-006621c0	data	g_aiSkinIdTable	codex/vehicle_lifecycle high: Skin-Validierungstabelle
+006621c0	data	g_aiSkinIdTable	codex/vehicle_lifecycle high: Table for the skin check
 00662338	data	g_carIdFolderTable	HP2Menu (Claude): {int id; int mask; char* folder} stride 12, -1 ends; HP2Menu cut content swaps folders of models 30-32
 0066253c	data	AIChase::vftable	recovered vtable, 1 slots
 0066255c	data	Class_0066255c::vftable	recovered vtable, 4 slots
@@ -4082,15 +4082,15 @@
 0066283c	data	copSpawnLocationManager::vftable	recovered vtable, 11 slots, parent copLocation
 00662868	data	Class_00662868::vftable	recovered vtable, 14 slots
 006628ac	data	Class_006628ac::vftable	recovered vtable, 2 slots
-00662918	data	g_vftable_AIHelicopter	codex/vehicle_lifecycle high: Helicopter-Vtable
+00662918	data	g_vftable_AIHelicopter	codex/vehicle_lifecycle high: Helicopter vtable
 006629d0	data	Class_006629d0::vftable	recovered vtable, 38 slots
 00662af0	data	AI::Proto::vftable	recovered (virtual inheritance), 65 slots
 00662b58	data	HelicopterProjectile::vftable	recovered vtable, 25 slots, parent Class_00662868
 00662bbc	data	Class_00662bbc::vftable	recovered vtable, 14 slots
 00662c10	data	Class_00662c10::vftable	recovered vtable, 16 slots
 00662c50	data	Class_00662c50::vftable	recovered vtable, 16 slots
-00662c90	data	g_vftable_AINetCar	codex/vehicle_lifecycle high: Netzwerkfahrzeug
-00662db8	data	g_vftable_AIRacer	codex/vehicle_lifecycle high: Offline-Racer
+00662c90	data	g_vftable_AINetCar	codex/vehicle_lifecycle high: Network vehicle
+00662db8	data	g_vftable_AIRacer	codex/vehicle_lifecycle high: Offline racer
 00662f00	data	Class_00662f00::vftable	recovered vtable, 57 slots, parent Class_00662108
 00663020	data	Class_00663020::vftable	recovered vtable, 1 slots
 00663024	data	Class_00663024::vftable	recovered vtable, 1 slots
@@ -4110,9 +4110,9 @@
 00663570	data	AI::AIPlayerProto::vftable	recovered (virtual inheritance), 15 slots, base AI::CarProto
 006635ac	data	AI::AIPlayerProto::vbtable	virtual base table
 006635b4	data	AI::AIRacerProto::vbtable	virtual base table
-00663638	data	g_vftable_Spikestrip	codex/vehicle_lifecycle high: Spikestrip-Controller
+00663638	data	g_vftable_Spikestrip	codex/vehicle_lifecycle high: Spike strip controller
 00663688	data	AISystem::vftable	recovered vtable, 24 slots
-00663730	data	g_vftable_AIPlayer	codex/vehicle_lifecycle high: Lokaler AIPlayer
+00663730	data	g_vftable_AIPlayer	codex/vehicle_lifecycle high: Local AIPlayer
 00663830	data	Class_00663830::vftable	recovered vtable, 2 slots
 00663838	data	Class_00663838::vftable	recovered vtable, 13 slots
 00663870	data	g_vftable_TrafficCar	codex/vehicle_lifecycle high: TrafficCar
@@ -4421,32 +4421,32 @@
 00695be8	data	s_LETTERBOX	HP2Menu (Claude): "<LETTERBOX>"
 006972b4	data	g_ini_Settings	auto: IniFile read key 'Settings'
 00697a30	data	g_quitToReplayMinimumSeconds	codex/catalogue_extra high: replay: Float 30.0
-006998ec	data	g_chase_countdownHoldFraction	codex/cop_ai high: Float 0.2 multipliziert mit Gesamtdauer
-006998f0	data	g_chase_levelDurationSeconds	codex/cop_ai high: Erster Eintrag der fuenf Leveldauern
+006998ec	data	g_chase_countdownHoldFraction	codex/cop_ai high: Float 0.2, multiplied by the total duration
+006998f0	data	g_chase_levelDurationSeconds	codex/cop_ai high: First entry of the five level durations
 00699904	data	g_chase_minRadarRadius	codex/cop_ai high: Float 40 in 004a9b00
 0069990c	data	g_chase_forwardSpeedLimitMph	codex/cop_ai high: Float 60 in 004a9b00
-00699910	data	g_chase_reverseSpeedLimitMph	codex/cop_ai high: Float minus 15 in 004a9b00
-00699914	data	g_chase_minCopStunTicks	codex/cop_ai high: INI-Wert und Getter 004aa2f0
-00699918	data	g_chase_copStunRadius	codex/cop_ai high: INI-Ziel fuer copStunRadius
+00699910	data	g_chase_reverseSpeedLimitMph	codex/cop_ai high: Float -15 in 004a9b00
+00699914	data	g_chase_minCopStunTicks	codex/cop_ai high: INI value and getter 004aa2f0
+00699918	data	g_chase_copStunRadius	codex/cop_ai high: INI target of copStunRadius
 00699928	data	g_chase_copSpawnDistanceThreshold	default 350.0
-0069992c	data	g_chase_copCanBeStunned	codex/cop_ai high: INI-Freigabe in 004a9fb0
+0069992c	data	g_chase_copCanBeStunned	codex/cop_ai high: INI switch used in 004a9fb0
 00699930	data	g_chase_SecondsImmunityBeforeFinish	default 20
-00699934	data	g_chase_autoDetectionEnabled	codex/cop_ai high: Abhaengig von PlayerCop-Modus in 004c8bd0
+00699934	data	g_chase_autoDetectionEnabled	codex/cop_ai high: Depends on the PlayerCop mode in 004c8bd0
 00699ab8	data	g_chase_copMeterThreshold	easy/medium/hard variant by difficulty
 00699abc	data	g_chase_perpMinChaseSpeed	
 00699ac0	data	g_chase_startPursuitLevel	[roadblock] startPursuitLevel (hidden), default -1
 00699ac4	data	g_chase_startPursuitStrategy	[roadblock] startPursuitStrategy (hidden), default -1
-00699ac8	data	g_chase_minDifficultyLevel	codex/cop_ai medium: Werte 1 2 3 je nach Schwierigkeit
-00699acc	data	g_chase_maxDifficultyLevel	codex/cop_ai medium: Werte 3 4 5 je nach Schwierigkeit
-00699fd0	data	g_chase_speedTrapReuseDelayTicks	codex/cop_ai high: 300 Ticks Wiederverwendungssperre in 004ad690
+00699ac8	data	g_chase_minDifficultyLevel	codex/cop_ai medium: Values 1, 2, 3 by difficulty
+00699acc	data	g_chase_maxDifficultyLevel	codex/cop_ai medium: Values 3, 4, 5 by difficulty
+00699fd0	data	g_chase_speedTrapReuseDelayTicks	codex/cop_ai high: 300 ticks before reuse, in 004ad690
 00699fe0	data	g_chase_spikestripSize	default 1.0
 00699fe4	data	g_chase_fudgeSpacing	default 0.2
-0069a044	data	g_heli_bladeRotationIncrement	codex/cop_ai high: INI-Ziel und Rotorupdate 004b2210
-0069a048	data	g_heli_attackEnableDistance	codex/cop_ai high: 100 Einheiten Aktivierungsgrenze in 004b1a60
-0069a04c	data	g_heli_projectileDropHeight	codex/cop_ai high: INI-Ziel und Hoehenpruefung in 004b3ac0
-0069a050	data	g_heli_projectileDropBack	codex/cop_ai high: INI-Ziel fuer helicopterProjectileDropBack
-0069a108	data	g_heli_projectileMass	codex/cop_ai high: INI-Ziel und Projektilinitialisierung
-0069a10c	data	g_heli_projectileElasticity	codex/cop_ai high: INI-Ziel fuer Projektil-Elastizitaet
+0069a044	data	g_heli_bladeRotationIncrement	codex/cop_ai high: INI target, used by the rotor update 004b2210
+0069a048	data	g_heli_attackEnableDistance	codex/cop_ai high: Activation limit of 100 units in 004b1a60
+0069a04c	data	g_heli_projectileDropHeight	codex/cop_ai high: INI target, height check in 004b3ac0
+0069a050	data	g_heli_projectileDropBack	codex/cop_ai high: INI target of helicopterProjectileDropBack
+0069a108	data	g_heli_projectileMass	codex/cop_ai high: INI target, used when a projectile is initialised
+0069a10c	data	g_heli_projectileElasticity	codex/cop_ai high: INI target of the projectile elasticity
 0069a130	data	g_chase_perpEvadeRoadblock	percent * 0.01, by difficulty
 0069a134	data	g_chase_playerBustResetCopDist	default 10.0
 0069a138	data	g_chase_playerBustResetSpikeDist	default 30.0
@@ -4499,53 +4499,53 @@
 006d2134	data	g_ini_vortex	auto: IniFile read key 'vortex'
 006d2148	data	g_ini_variance	auto: IniFile read key 'variance'
 006d2160	data	g_ini_renderDist	auto: IniFile read key 'renderDist'
-006e2014	data	g_vehicleSkinCacheFullSentinel	codex/vehicle_lifecycle high: Rueckgabe bei vollem Skin-Cache
-006e22b0	data	g_vehicleArchivePathBuffer	codex/vehicle_lifecycle high: Gemeinsamer Fahrzeugarchiv-Pfadpuffer
-006e23c0	data	g_playerEnginePatchTable	codex/vehicle_lifecycle high: Zwei Gruppen mit 24 Datensaetzen
-006e26e8	data	g_playerEngineObjects	codex/vehicle_lifecycle high: Lokale Engine-Objekte
-006e2778	data	g_physicsBodyFreeFlags	codex/vehicle_lifecycle high: 40 Bytes eins bedeutet frei
-006e27a0	data	g_physicsBodyPool	codex/vehicle_lifecycle high: 40 Bodies Stride 2E0
+006e2014	data	g_vehicleSkinCacheFullSentinel	codex/vehicle_lifecycle high: Returned when the skin cache is full
+006e22b0	data	g_vehicleArchivePathBuffer	codex/vehicle_lifecycle high: Shared path buffer for vehicle archives
+006e23c0	data	g_playerEnginePatchTable	codex/vehicle_lifecycle high: Two groups of 24 records
+006e26e8	data	g_playerEngineObjects	codex/vehicle_lifecycle high: Local engine objects
+006e2778	data	g_physicsBodyFreeFlags	codex/vehicle_lifecycle high: 40 bytes, 1 means free
+006e27a0	data	g_physicsBodyPool	codex/vehicle_lifecycle high: 40 bodies, stride 2E0
 006e9aa0	data	g_invGravity	HP2Menu (Claude): float 1/g, cached once by 0x442930
-006e9aa8	data	g_physicsBodyHighIndex	codex/vehicle_lifecycle high: Hoechster belegter Body-Index
-00703050	data	g_chase_threatGraceTicks	codex/cop_ai high: 120 Ticks Countdown-Haltetoleranz
-00703054	data	g_heli_activationDelayTicks	codex/vehicle_lifecycle high: Frist nach Helicopter-Zuweisung
-00703058	data	g_chase_startPhaseTicks	codex/cop_ai high: 180 Ticks Startphase in 004a8600
-0070305c	data	g_chase_forceCopsWin	codex/cop_ai high: Durch aicopswin gesetzt und in 004a8a70 ausgewertet
-00703060	data	g_chase_bustContactGraceTicks	codex/cop_ai high: 15 Ticks Nahkontakttoleranz
+006e9aa8	data	g_physicsBodyHighIndex	codex/vehicle_lifecycle high: Highest body index in use
+00703050	data	g_chase_threatGraceTicks	codex/cop_ai high: 120 ticks that hold the countdown
+00703054	data	g_heli_activationDelayTicks	codex/vehicle_lifecycle high: Delay after a helicopter is assigned
+00703058	data	g_chase_startPhaseTicks	codex/cop_ai high: 180 ticks of starting phase in 004a8600
+0070305c	data	g_chase_forceCopsWin	codex/cop_ai high: Set by aicopswin, evaluated in 004a8a70
+00703060	data	g_chase_bustContactGraceTicks	codex/cop_ai high: 15 ticks of close contact tolerance
 00703064	data	g_chase_copBoredomTicks	copBoredomThreshold * 60
-00703068	data	g_chase_accelerationUpdateCount	codex/cop_ai high: Schwelle 180 fuer CopState 4
-00703070	data	g_chase_maxCopStunTicks	codex/cop_ai high: Maximale Stun-Dauer aus cop stun
-00703074	data	g_chase_stunByBoomObject	codex/cop_ai high: INI-Ziel fuer copCanBeStunnedByBoomObject
-00703078	data	g_chase_copStunThreshold	codex/cop_ai high: INI-Ziel fuer copStunThreshold
-0070307c	data	g_chase_nextCopId	codex/cop_ai high: Fortlaufende Kennung in 004ab860
-00703080	data	g_chaseManagerPtr	codex/cop_ai high: ASM Initialisierer 004aa320 setzt Zeiger auf 00703348
-00703090	data	g_chase_initialSpawnDelayTicks	codex/vehicle_lifecycle high: Erster automatischer Cop-Einsatz
-00703094	data	g_chase_maxBackupWaitTicks	codex/vehicle_lifecycle high: Maximale Backup-Wartezeit
-00703098	data	g_chase_minBackupWaitTicks	codex/vehicle_lifecycle high: Minimale Backup-Wartezeit
-007030b0	data	g_chases	codex/cop_ai high: Zwei Chase-Objekte mit jeweils 0x74 Bytes
-00703198	data	g_chaseManagerInitialized	codex/cop_ai high: Initialisierungsflag fuer Bust-Callback
-00703199	data	g_chase_forceRoadblockStrategy	codex/cop_ai medium: Erzwingt Roadblock-Auswahl in Level 3 bis 5
-0070319a	data	g_chase_aiRacerPursuitActive	codex/cop_ai high: Sperrt parallele Verfolgung weiterer AI-Racer
+00703068	data	g_chase_accelerationUpdateCount	codex/cop_ai high: Threshold 180 for CopState 4
+00703070	data	g_chase_maxCopStunTicks	codex/cop_ai high: Maximum stun duration from [cop stun]
+00703074	data	g_chase_stunByBoomObject	codex/cop_ai high: INI target of copCanBeStunnedByBoomObject
+00703078	data	g_chase_copStunThreshold	codex/cop_ai high: INI target of copStunThreshold
+0070307c	data	g_chase_nextCopId	codex/cop_ai high: Running ID in 004ab860
+00703080	data	g_chaseManagerPtr	codex/cop_ai high: ASM: initialiser 004aa320 sets the pointer to 00703348
+00703090	data	g_chase_initialSpawnDelayTicks	codex/vehicle_lifecycle high: First automatic police deployment
+00703094	data	g_chase_maxBackupWaitTicks	codex/vehicle_lifecycle high: Maximum waiting time for backup
+00703098	data	g_chase_minBackupWaitTicks	codex/vehicle_lifecycle high: Minimum waiting time for backup
+007030b0	data	g_chases	codex/cop_ai high: Two chase objects of 0x74 bytes each
+00703198	data	g_chaseManagerInitialized	codex/cop_ai high: Initialisation flag for the bust callback
+00703199	data	g_chase_forceRoadblockStrategy	codex/cop_ai medium: Forces the roadblock choice in levels 3 to 5
+0070319a	data	g_chase_aiRacerPursuitActive	codex/cop_ai high: Blocks a second pursuit of an AI racer at the same time
 0070319c	data	g_chase_freezeCops	[roadblock] freezeCops (hidden): cops never detect player, idle
 007031a0	data	g_chase_disablePerpPenalties	
-007031a4	data	g_chase_nextChaseId	codex/cop_ai high: Fortlaufende Chase-ID in 004aac10
-007031a8	data	g_aiEntityListPtr	codex/cop_ai high: Gemeinsamer Zugriff auf Entity-Liste und Distanzmatrix
-007031ac	data	g_helicopterManager	codex/cop_ai high: Statische Instanz in 004b40c0
-007031f4	data	g_heli_patternWaitMaxTicks	codex/cop_ai high: INI-Ziel und Abwurfplanung
-007031f8	data	g_heli_patternWaitMinTicks	codex/cop_ai high: INI-Ziel und Abwurfplanung
-007031fc	data	g_heli_dropIntervalMaxTicks	codex/cop_ai high: INI-Ziel und Abwurfplanung
-00703200	data	g_heli_dropIntervalMinTicks	codex/cop_ai high: INI-Ziel und Abwurfplanung
+007031a4	data	g_chase_nextChaseId	codex/cop_ai high: Running chase ID in 004aac10
+007031a8	data	g_aiEntityListPtr	codex/cop_ai high: Shared access to the entity list and distance matrix
+007031ac	data	g_helicopterManager	codex/cop_ai high: Static instance in 004b40c0
+007031f4	data	g_heli_patternWaitMaxTicks	codex/cop_ai high: INI target, used when a drop is planned
+007031f8	data	g_heli_patternWaitMinTicks	codex/cop_ai high: INI target, used when a drop is planned
+007031fc	data	g_heli_dropIntervalMaxTicks	codex/cop_ai high: INI target, used when a drop is planned
+00703200	data	g_heli_dropIntervalMinTicks	codex/cop_ai high: INI target, used when a drop is planned
 00703204	data	g_heli_maxFlightTimeTicks	helicopterMaxFlightTime * 60
-00703220	data	g_heli_projectileLifetimeTicks	codex/cop_ai high: Lebensdauerpruefung in 004b5030
+00703220	data	g_heli_projectileLifetimeTicks	codex/cop_ai high: Lifetime check in 004b5030
 00703270	data	g_chase_copSecondsBetweenTacticCalls	
-00703278	data	g_chase_allowAIRacerPursuits	codex/cop_ai high: Freigabe in 004c3460
-00703288	data	g_aiPrototypes	codex/cop_ai high: Prototype-Array aus 004c5b50
-0070333c	data	g_aiPrototypeCount	codex/cop_ai high: Anzahl registrierter Prototypen
-00703348	data	g_chaseManager	codex/cop_ai high: Statische Dispatcher-Instanz aus 004c7e10
-007033cc	data	g_roadblockLocations	codex/cop_ai high: Dispatcher plus 0x84 und Zugriff in 004c1770
-007033dc	data	g_roadblockOwnerChase	codex/cop_ai high: Gemeinsame Roadblock-Reservierung
-007033e0	data	g_aiEntityList	codex/cop_ai high: Globale Entity-Liste aus 004c8270
-007033e4	data	g_bustSequenceActive	codex/cop_ai high: Gesetzt in 004ac370 und geloescht in 004ac630
+00703278	data	g_chase_allowAIRacerPursuits	codex/cop_ai high: Permission checked in 004c3460
+00703288	data	g_aiPrototypes	codex/cop_ai high: Prototype array from 004c5b50
+0070333c	data	g_aiPrototypeCount	codex/cop_ai high: Number of registered prototypes
+00703348	data	g_chaseManager	codex/cop_ai high: Static dispatcher instance from 004c7e10
+007033cc	data	g_roadblockLocations	codex/cop_ai high: Dispatcher +0x84, read in 004c1770
+007033dc	data	g_roadblockOwnerChase	codex/cop_ai high: Shared roadblock reservation
+007033e0	data	g_aiEntityList	codex/cop_ai high: Global entity list from 004c8270
+007033e4	data	g_bustSequenceActive	codex/cop_ai high: Set in 004ac370 and cleared in 004ac630
 007033f0	data	g_primaryAIPlayerCarSlot	codex/catalogue_extra high: replay: Car slot used by primary AI player lookup
 00722038	data	g_countdownLength	HP2Menu (Claude): int ticks, default 300
 007221d0	data	g_simAbort	breaks the catch-up loop
@@ -4557,11 +4557,11 @@
 007221ee	data	g_raceClockRunning	
 007221f0	data	g_simClock	HP2Menu (Claude): float seconds, target of the tick loop
 007221f4	data	g_timeScale	HP2Menu (Claude): float, clock += scale/60 per 120 Hz timer pair (HP2Menu slow motion)
-007221f8	data	g_simulationOrResetInProgress	codex/vehicle_lifecycle high: Wird auch beim Levelreset gesetzt
+007221f8	data	g_simulationOrResetInProgress	codex/vehicle_lifecycle high: Also set during a level reset
 007221fc	data	g_aiRandomCallCount	codex/catalogue_extra high: replay: AI random call counter
 00722b80	data	eagl_gpPositionalLightSources	auto: EAGL::RegisterSymbol('gpPositionalLightSources')
 00722c30	data	eagl_gTimeFactor	auto: EAGL::RegisterSymbol('gTimeFactor')
-00722f88	data	g_GOBManager	codex/track high: Globale Instanz fuer DrivePath und Objektverwaltung
+00722f88	data	g_GOBManager	codex/track high: Global instance for DrivePath and objects
 0072c378	data	g_ini_guiMode	auto: IniFile write key 'guiMode'
 0072c380	data	g_ini_showFps	auto: IniFile write key 'showFps'
 0072c381	data	g_ini_showDiagnostics	auto: IniFile write key 'showDiagnostics'
@@ -4571,8 +4571,8 @@
 0072ce28	data	g_ini_localTCPPort	auto: IniFile write key 'localTCPPort'
 0072ce2a	data	g_ini_localUDPPort	auto: IniFile write key 'localUDPPort'
 0072ce95	data	g_ini_showFEDiags	auto: IniFile write key 'showFEDiags'
-007930e4	data	g_vehicleEngineConfigs	codex/vehicle_lifecycle high: Engine-Konfiguration Stride 34
-007935f8	data	g_vehicleHornConfigs	codex/vehicle_lifecycle high: 16 Hupenkonfigurationen
+007930e4	data	g_vehicleEngineConfigs	codex/vehicle_lifecycle high: Engine configuration, stride 34
+007935f8	data	g_vehicleHornConfigs	codex/vehicle_lifecycle high: 16 horn configurations
 007936f8	data	g_ini_player	auto: IniFile read key 'player'
 00793700	data	g_ini_opponent	auto: IniFile read key 'opponent'
 00793704	data	g_ini_track	auto: IniFile read key 'track'
@@ -4589,16 +4589,16 @@
 0079d710	data	g_ini_numvocaltunes	auto: IniFile read key 'numvocaltunes'
 0079d714	data	g_ini_firstinst	auto: IniFile read key 'firstinst'
 007a0c6c	data	g_ini_enginetype	auto: IniFile read key 'enginetype'
-007eed10	data	g_audioActiveSoundFlags	codex/vehicle_lifecycle high: Stride 7C pro Viewport
+007eed10	data	g_audioActiveSoundFlags	codex/vehicle_lifecycle high: Stride 7C per viewport
 007eee08	data	g_vehicleAudioViewportContexts	codex/vehicle_lifecycle high: Stride AC8
-007eee74	data	g_vehicleAudioSelectedCars	codex/vehicle_lifecycle high: Vier Eintraege je Viewport Stride 1C
-007eeee4	data	g_vehicleAudioCandidateCount	codex/vehicle_lifecycle high: Anzahl naher Kandidaten
-007eeee8	data	g_vehicleAudioCandidates	codex/vehicle_lifecycle high: Zehn Kandidaten je Viewport Stride 10
-007ef8f0	data	g_vehicleAudioCurrentPlayerCar	codex/vehicle_lifecycle high: Spielerfahrzeug im Audiokontext
+007eee74	data	g_vehicleAudioSelectedCars	codex/vehicle_lifecycle high: Four entries per viewport, stride 1C
+007eeee4	data	g_vehicleAudioCandidateCount	codex/vehicle_lifecycle high: Number of nearby candidates
+007eeee8	data	g_vehicleAudioCandidates	codex/vehicle_lifecycle high: Ten candidates per viewport, stride 10
+007ef8f0	data	g_vehicleAudioCurrentPlayerCar	codex/vehicle_lifecycle high: Player vehicle in the audio context
 007f07f4	data	g_ini_numgroups	auto: IniFile read key 'numgroups'
-007f0818	data	g_audioBankDescriptors	codex/vehicle_lifecycle high: Bankdeskriptoren Stride 10
-007f0a18	data	g_opponentEngineBankDescriptors	codex/vehicle_lifecycle high: Fahrzeugbanks ab ID 20 hex
-00839aa0	data	g_textureManager	codex/vehicle_lifecycle medium: ECX fuer Fahrzeug-FSH-Ladevorgaenge
+007f0818	data	g_audioBankDescriptors	codex/vehicle_lifecycle high: Bank descriptors, stride 10
+007f0a18	data	g_opponentEngineBankDescriptors	codex/vehicle_lifecycle high: Vehicle banks from ID 20h
+00839aa0	data	g_textureManager	codex/vehicle_lifecycle medium: ECX for loading vehicle FSH files
 0083a5c0	data	g_Args	Args object: int flag[77] @+0, char value[77][24] @+0x134
 0083a5c4	data	g_arg_accrecord	dev switch -accrecord (id 0x01)
 0083a5c8	data	g_arg_nosnd	dev switch -nosnd (id 0x02)
@@ -4754,16 +4754,16 @@
 0083adfc	data	g_argval_patchwork	value string of -patchwork
 0083ae14	data	g_argval_nowin2khook	value string of -nowin2khook
 0083c024	data	g_Game	root object; sub-objects at +0x04 paths, +0x48 settings, +0x5c, +0x60, +0x68, +0x6c, +0x70
-0083c1a4	data	g_memclass_RENDER	codex/vehicle_lifecycle high: EAGL und AI-Entity-Allokationen
-0083c1a8	data	g_memclass_TRACK	codex/vehicle_lifecycle high: Track und FSH-Verarbeitung
-0083c1ac	data	g_memclass_LEVEL	codex/vehicle_lifecycle high: Race und Levelressourcen
-0083c1b0	data	g_memclass_CARS	codex/vehicle_lifecycle high: Car und VehicleModel
-0083c1b4	data	g_memclass_AUDIO	codex/vehicle_lifecycle high: Audioressourcen
+0083c1a4	data	g_memclass_RENDER	codex/vehicle_lifecycle high: EAGL and AI entity allocations
+0083c1a8	data	g_memclass_TRACK	codex/vehicle_lifecycle high: Track and FSH processing
+0083c1ac	data	g_memclass_LEVEL	codex/vehicle_lifecycle high: Race and level resources
+0083c1b0	data	g_memclass_CARS	codex/vehicle_lifecycle high: Car and VehicleModel
+0083c1b4	data	g_memclass_AUDIO	codex/vehicle_lifecycle high: Audio resources
 0083c1b8	data	g_memclass_DEBUG	0
-0083c1bc	data	g_memclass_CHARACTER	codex/vehicle_lifecycle high: Fahrer und Animationen
-0083c1c0	data	g_memclass_REPLAY	codex/vehicle_lifecycle high: Replay-Speicher
+0083c1bc	data	g_memclass_CHARACTER	codex/vehicle_lifecycle high: Drivers and animations
+0083c1c0	data	g_memclass_REPLAY	codex/vehicle_lifecycle high: Replay memory
 0083c1c4	data	g_memclass_UI	4 MB (10 MB Korean)
-0083c1c8	data	g_memclass_INIFILE	codex/vehicle_lifecycle high: INI-Verarbeitung
+0083c1c8	data	g_memclass_INIFILE	codex/vehicle_lifecycle high: INI processing
 0083c1cc	data	g_memclass_SCREENSHOT	0
 0083c1d0	data	g_memclass_SAVELOAD	0
 0083ef98	data	g_ini_GlowDistScale	auto: IniFile read key 'GlowDistScale'
@@ -5124,3 +5124,8 @@
 006ccba8	data	g_mtCommands	29 x 12 bytes: next model, code length, pulse
 0069992d	data	g_chase_stunByAITraffic	copCanBeStunnedByAITraffic, loaded but never read
 0069992e	data	g_chase_stunByAIRacers	copCanBeStunnedByAIRacers, loaded but never read
+0040d5e0	func	CameraDirector::GetEyePosition	position of the active camera, one output vector
+0053e7c0	func	EnviroReflection::GetFaceTexture	texture of one face; the rear-view mirror asks for face 2
+0053ebf0	func	EnviroReflection::DrawFace	face 2 = rear-view mirror, 0/5/1/3 = reflections on the cars
+004d58b0	func	InitPositionalLightSources	fills gpPositionalLightSources once at startup; no model uses the symbol
+006a6658	data	g_glowOpacity	per viewport, used by Glow::DrawWorld; set to 0 for the sun at 0x540919

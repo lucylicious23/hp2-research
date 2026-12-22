@@ -263,6 +263,12 @@ The initial acceleration phase can continue for 360 simulation ticks after the s
 
 The controller also adjusts speed for steering demand.
 
+### Opponents and the police
+
+Opponents follow simpler police rules than the player. Their pursuits always stay at level 1, spike strips never damage their tyres, and after an arrest they drive on without a penalty.
+
+See [arresting an AI racer](08-police-and-pursuits.md#arresting-an-ai-racer) and [which cars are tested against spike strips](08-police-and-pursuits.md#which-cars-are-tested).
+
 ## Skill and attitude
 
 `AIRacerProto::ReadAttributes` at `0x4C6940` reads `skill`, `style`, `attitude` and `color`.

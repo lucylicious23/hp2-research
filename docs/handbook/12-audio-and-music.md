@@ -343,7 +343,17 @@ Each record begins with the event ID. Bank IDs follow as 16-bit values. They mat
 | `0xBB` | `19TermPursuit` and the other units | Radio event 9 |
 | `0x2C`, `0x2D`, `0x3C` | `19Crash`, `19CrashTow`, `19SusCrashTow` | Audio missing on PC |
 
-Bank names can mislead. `CopUpReck` contains remarks about reckless driving, not about a wrecked police car.
+Bank names can mislead. The content below was checked with the decoded recordings.
+
+| Bank | Content |
+|---|---|
+| `CopUpReck` | Remarks about reckless driving, not about a wrecked police car |
+| `SusCrash` | A car has crashed or rolled over. Some lines name the suspect, others fit any car |
+| `BPbCopHR` | An officer reports that another car has hit them |
+| `DispCopHitRunB` | The dispatcher reports a pursuit after a hit-and-run on a patrol car |
+| `BackupReq` | An officer asks for more units |
+
+The available audio has no line for a police car that is out of action. The banks for tow trucks and ambulances exist only in the index.
 
 `AIChase::OnSpeederEscaped` at `0x4A8970` chooses radio event 8 when the nearest officer is more than 200 metres away, otherwise 9.
 

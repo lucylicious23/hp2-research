@@ -354,6 +354,8 @@ Each occupies `0x128` bytes. `C+0x7E4` lies inside the first wheel.
 | `+0x8C` | Second resulting friction value |
 | `+0xDC` | Steering enabled |
 | `+0xDD` | Drive enabled |
+| `+0xE4` | Side force of the current step |
+| `+0xE8` | Wheel load |
 | `+0x10C` | Current grip or scale factor |
 | `+0x110` | Copied peak force factor |
 | `+0x120` | Tyre class |
@@ -516,11 +518,32 @@ Water and wet asphalt use spray. `DIRT` and `CombedDirt` use emitter 1 for dust.
 
 The wet asphalt material appears to receive little or no use in the examined tracks.
 
-**Tested in the game.** [HP2Menu's weather system](https://github.com/lucylicious23/HP2Menu) borrows spray from material 14 for hard surfaces with a friction value of at least 0.85 and no existing spray. Its wet-road setting in version 0.35 also lowers the two friction values, by about 8% in rain and 11% in a storm. In the game this is hardly noticeable.
+**Tested in the game.** [HP2Menu's weather system](https://github.com/lucylicious23/HP2Menu) borrows spray from material 14 for hard surfaces with a friction value of at least 0.85 and no existing spray.
 
-**Derived from the code.** The friction value only sets the upper limit of the tyre force (`Wheel::LimitCombinedForce`, `0x427C50`). `TyreSpec::CalculateLateralForce` at `0x423F30` grows more slowly than the wheel load, and downforce adds load with speed. At speed the tyre therefore rarely reaches the limit. A recalculation with the Ferrari 360's values gives 1 to 2% less cornering grip for the 8% lower friction. Surfaces with much lower friction, such as ice at 0.10, are clearly felt because their limit lies below the tyre curve.
+### Less grip in rain and snow
 
-A noticeable loss therefore has to be set relative to the tyre's own peak at the current load, not to the surface table. `Car::ApplyDownforce` at `0x424530`, called from `0x42665C`, is the last step that changes the wheel loads before the forces are calculated. HP2Menu 0.36 sets each wheel's limit right after it, to a share of that peak. This has not been tested in the game yet.
+Lower friction values in the surface table are the wrong tool for this. The friction value only sets the upper limit of the tyre force (`Wheel::LimitCombinedForce`, `0x427C50`). `TyreSpec::CalculateLateralForce` at `0x423F30` grows more slowly than the wheel load, and downforce adds load with speed. At speed the tyre rarely reaches the limit. With the values of the Ferrari 360, 8% less friction gives only 1 to 2% less cornering grip. Surfaces with much lower friction, such as ice at 0.10, are clearly felt because their limit lies below the tyre curve.
+
+The limit has to follow what the tyre can do at its current load. `Car::UpdateGroundDynamics` at `0x426600` offers two places for this, right after the first call and right before the last.
+
+| Order | Call | Function |
+|---:|---|---|
+| 1 | `0x42665C` | `Car::ApplyDownforce`, `0x424530`. Last change of the wheel loads |
+| 2 | `0x42666A` | `Car::UpdateDrivetrain`, `0x4290C0` |
+| 3 | `0x426674` | `Car::UpdateTyreForces`, `0x4279F0`. Side forces |
+| 4 | `0x42667A` | `Car::ApplyWheelBrakes`, `0x424DB0` |
+
+| Direction | Limit at wheel `+0x88` |
+|---|---|
+| Sideways | Share × peak of the force curve × force scale × load scale × wheel factor ÷ wheel load |
+| Along the car | Dry limit × (1 − loss) |
+| Braking in a corner | The rest of the ellipse between the two, after the side force at `+0xE4` |
+
+In the calculation with the original formulas, a share of `1 − loss ÷ 0.6` gives the wanted loss of side force, for example 15% less at 0.15.
+
+The two directions need separate limits. Along the car the tyre has no force curve, and the brakes work right up to the limit. With the sideways limit alone, the car also lost about half of its braking force.
+
+**Tested in the game.** HP2Menu limits the tyres this way. By default they lose 15% in rain, 1.4 times as much in a storm and 20% on snow. AI cars get half of it, because they plan their corners for a dry road. In rain it is also half off the road. Cornering and braking both work.
 
 ## Brakes and ABS
 

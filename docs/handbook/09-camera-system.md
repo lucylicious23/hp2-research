@@ -223,7 +223,9 @@ The camera can examine points 12, 30 and 55 metres ahead and use acoustic inform
 
 **Partly tested.** The cinema camera works, but it can still enter rocks and tunnel ceilings that lack suitable collision geometry.
 
-**Not confirmed.** User-defined camera positions per track and a view from the actual police helicopter remain untested.
+**Tested in the game.** A view from the actual police helicopter works. The camera takes its position from the [body of the helicopter](08-police-and-pursuits.md#helicopter-layout).
+
+**Not confirmed.** User-defined camera positions per track remain untested.
 
 ## The HUD and letterbox
 

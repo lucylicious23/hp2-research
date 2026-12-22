@@ -28,6 +28,8 @@ All absolute addresses refer to this build. Other versions have different addres
 
 Unless a passage says otherwise, technical descriptions, addresses and structure layouts are derived from the code. A successful test of a feature establishes the observed behaviour. It does not establish every interpretation of the underlying code.
 
+The test results are up to date with HP2Menu 0.39.
+
 The installation used for the research contains some modified data. Measurements of individual configuration files describe the examined installation. They may differ from other installations.
 
 ## Contents

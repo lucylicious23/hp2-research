@@ -63,7 +63,7 @@ The approximate drawing order is:
 16. Run the sun pass.
 17. Complete the remaining world passes.
 18. End the world viewport.
-19. Update mirror or reflection data.
+19. Update the rear-view mirror and the [reflections](#environment-reflections).
 20. Draw screen particle effects.
 21. Complete rendering.
 
@@ -98,6 +98,8 @@ The active PC race fog comes from the level's `drvpath.ini`.
 | `0x4389B0` | `Track::ReadDrivePathConfig` |
 | `0x43A780` | `Track::InitializeFog` |
 | `0x43A720` | `Track::UpdateViewportFog` |
+| `0x436230` | `FogSystem::BeginPhase` |
+| `0x436240` | `FogSystem::EndPhase` |
 | `0x436340` | `FogSystem::SetImmediate` |
 | `0x436390` | `FogSystem::SetAndRamp` |
 | `0x436490` | `FogSystem::RampFloat` |
@@ -133,7 +135,10 @@ The object is `[G+0x80]`.
 | `+0x60` | Sky fog multiplier |
 | `+0x64` | Table fog mode |
 | `+0x68` | Vertex fog mode |
+| `+0x70` | Fog phase of the frame is running |
 | `+0x71` | Quality-dependent enable flag |
+
+`FogSystem::Apply` switches the fog on only when its second argument, `+0x70` and `+0x71` are all set. `BeginPhase` sets `+0x70`. `EndPhase` clears it and switches the fog off. Whatever is drawn after the end of the phase has no fog.
 
 World fog uses density multiplied by 0.01. Sky fog uses density multiplied by the sky multiplier and 0.04.
 
@@ -212,6 +217,14 @@ The sun position at `W+0x24` and vehicle lighting direction at `W+0x40` can diff
 
 The track lighting is [baked into the vertex colours](10-tracks-and-streaming.md#baked-light) and into a few shadow pictures. A bright patch on a building therefore remains visible during a dark lighting setting, unless the vertex colours are changed too.
 
+### Positional lights
+
+The EAGL symbol `gpPositionalLightSources` stands for an array of 28 values at `0x722B80`. The function at `0x4D58B0` fills it once at startup, and `0x4D66F0` registers the symbol. None of the extracted model files refers to it.
+
+The PC version therefore has no light that comes from a lamp. Its lamps are pictures only. Neither the road nor the cars get any light from them.
+
+**Derived from the code.** HP2Menu lights the road by [drawing the lit parts again](10-tracks-and-streaming.md#the-four-main-materials).
+
 ## Vehicle shadows
 
 The renderer supports projected vehicle shadows and a simpler textured ground shadow.
@@ -280,7 +293,22 @@ The latter returns without drawing the sun glow.
 
 No active ordinary direct caller of `SunGlow::Draw` has been identified.
 
-**Not confirmed.** The experimental [sun glow option](https://github.com/lucylicious23/HP2Menu) calls the existing drawing method after the normal sun pass. It uses the 3×3 constant at `0x66EAE0`, also found in the track light path. Its visibility, positioning and resource validity across tracks remain untested.
+Calling it is not enough. `Glow::DrawWorld` treats the sun in a special way.
+
+| Offset in the sun object | Meaning |
+|---|---|
+| `+0x00` | Position, 2,000 units from the camera |
+| `+0x18` | The glow that is handed to `Glow::DrawWorld` |
+| `+0xEC` | Colour |
+| `+0x105` | Set for the sun: the glow stands relative to the camera |
+
+For a glow with this flag, the code at `0x540919` writes zero to the opacity of the current viewport at `0x6A6658` and reads it back at once. The sun is always drawn fully transparent.
+
+The size and colour come from `[SunGlow]` in `lighting.ini`. The Mediterranean tracks use a size of 1,500, for example. The picture `sung` in `sun.fsh` exists in all four areas.
+
+**Tested in the game.** With the original method called after the normal sun pass, nothing was visible. This fits the code.
+
+**Not confirmed.** How the sun looks when it is drawn as an ordinary glow in the direction of the light has not been tested. The 3×3 constant at `0x66EAE0`, which the track lights use, suits this call.
 
 ## Environment reflections
 
@@ -295,6 +323,29 @@ No active ordinary direct caller of `SunGlow::Draw` has been identified.
 The active selection is stored at `VM+0x13D78`.
 
 The rendering path calls `EnviroReflection::Update` at `0x53E7E0` from `0x4D7985`.
+
+### Faces and the rear-view mirror
+
+The same object draws the reflections on the paint and the rear-view mirror. Each picture is one face with a record of `0x6C` bytes. The function at `0x53EBF0` draws a face, `0x53E7C0` returns its texture.
+
+| Face | Use | Drawn |
+|---:|---|---|
+| 2 | Rear-view mirror, fetched by `HudRearView::vf19` at `0x476A00` | Every second frame |
+| 0, 5, 1 and 3 | Reflections on the cars | In the frames between, only in mode 2 |
+
+The mirror contains the track, the world objects, the vehicles and their second pass. The other faces contain only the current track section, through `Track::DrawReflection` at `0x4399A0`.
+
+| Call | Draws |
+|---|---|
+| `0x53EC99` | Track sections in the mirror |
+| `0x53ECDD` | Second vehicle pass in the mirror |
+| `0x53EC85` | Track section in the reflections |
+
+`Race::RenderFrame` calls all this after `FogSystem::EndPhase`. The mirror and the reflections therefore never have fog, and at night the sky in them stays bright. Changed textures, such as snow, do appear in them.
+
+**Tested in the game.** The missing fog and the bright night sky are visible in the rear-view mirror.
+
+**Derived from the code.** Starting the fog phase again around these calls should give the mirror the fog of the scene.
 
 ### Sphere mapping
 
@@ -372,11 +423,11 @@ The F50's `lightglow4` has a size of about 0.2 metres and alpha 128. This makes 
 | `+0xE3` | Alpha byte |
 | `+0xE8` | Floating-point alpha |
 
-**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) enables the headlights, increases their size and brightness, and supports all ten identified models. The additional Porsche 911 Turbo setup was tested directly.
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can enable the original light groups on the ten identified models and increase their size and brightness.
 
 The horn bit `0x200` can briefly enable or brighten the headlight group.
 
-Other models have no headlight bones, so the original light groups alone cannot provide universal support.
+Other models have no headlight bones, so the original light groups alone cannot provide universal support. The lamp function itself can, see the next section.
 
 ### Lamps for every car
 
@@ -405,7 +456,7 @@ More fields of a definition:
 
 `VehicleGlow::Draw` is called from one place only, `0x42C02B`, and runs for every visible car.
 
-**Derived from the code.** The places of the tail lamps were read from the skeleton files and checked on pictures of all models. HP2Menu 0.38 draws headlights, tail lights and brake lights for all cars this way.
+**Derived from the code.** The places of the tail lamps were read from the skeleton files and checked on pictures of all models. For the headlights of the other models, the places were measured on the models. HP2Menu draws headlights, tail lights and brake lights for all cars this way.
 
 **Tested in the game.** The lamps sit in the right places on player, traffic and police cars, and the brake lights of the traffic work.
 
@@ -503,7 +554,7 @@ The loader can also use `carfx.ini`. For example, the MPB includes `emitter_spar
 
 Subtracting 19 from 36 would therefore give an unreliable count of working unused effects.
 
-The list ends with an empty entry. Only two instructions refer to it, at `0x41EDC7` and `0x41EDD0`. Pointing them to a longer copy of the list loads further effects from the MPB file. HP2Menu 0.35 loads `emitter_snow` this way, with the ID `0x41`.
+The list ends with an empty entry. Only two instructions refer to it, at `0x41EDC7` and `0x41EDD0`. Pointing them to a longer copy of the list loads further effects from the MPB file. HP2Menu loads `emitter_snow` this way, with the ID `0x41`.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can trigger the 19 vehicle effects on a selected car, once or continuously.
 
@@ -713,18 +764,19 @@ The game contains no snow textures. None of the 5,566 examined resource files ho
 
 What does exist is the snow surface, the `emitter_snow` record and the weather option with the value *Snowing*. See [rain tyres and snow](15-cut-content.md#rain-tyres-and-snow).
 
-HP2Menu 0.35 combines these parts:
+HP2Menu combines these parts:
 
 - Flakes are vehicle particles of the square type, placed like the rain. Fast passing flakes become short streaks.
-- The [loaded track textures](10-tracks-and-streaming.md#track-textures-in-memory) turn white step by step.
-- Grip moves towards the values of the `SNOW` surface.
+- The [loaded track textures](10-tracks-and-streaming.md#track-textures-in-memory) turn white step by step and thaw again.
+- The [baked track light](10-tracks-and-streaming.md#baked-light) loses its colour and its sunny patches, and the painted shadows fade. Without this step it would tint the white textures.
+- The tyres lose a fixed share of their grip at every speed, 20% by default. See [less grip in rain and snow](05-driving-physics.md#less-grip-in-rain-and-snow).
 - The wheels emit `emitter_snow`.
 
-**Tested in the game.** All four parts work. The grip change is hardly noticeable at speed, and the baked track light tints the white textures.
+**Tested in the game.** All parts work together. A grip loss of 30% was too much in the test.
 
 ### Time of day and storms
 
-The time-of-day implementation changes fog, ambient light, sun direction and vehicle lighting.
+The time-of-day implementation changes fog, ambient light, sun direction, vehicle lighting and the [baked track light](10-tracks-and-streaming.md#baked-light). Without the last one, the tracks stay sunny at night.
 
 A complete day can take between one and 120 minutes of game time. The sun moves from east to west. A moon provides the night direction. Headlights can switch automatically.
 
@@ -732,13 +784,11 @@ Storms use darker lighting, grey sky and dense fog. Lightning changes the vehicl
 
 ### Wet roads
 
-The wet-road effect uses spray from the existing `WetPaved` surface. The grip adjustment uses the same surface data as a reference.
+The spray comes from the existing `WetPaved` surface, see [wet asphalt](05-driving-physics.md#wet-asphalt). The lower grip does not use the surface table, see [less grip in rain and snow](05-driving-physics.md#less-grip-in-rain-and-snow).
 
-See [wet asphalt](05-driving-physics.md#wet-asphalt).
+**Tested in the game.** Time of day with matching track light, thunderstorms, lightning, rain, tunnel suppression, lens droplets, road spray, reduced grip in corners and under braking and the larger particle pool work.
 
-**Tested in the game.** Time of day, thunderstorms, lightning, rain, tunnel suppression, lens droplets, road spray, reduced grip and the larger particle pool work.
-
-HP2Menu 0.35 leaves the baked track light unchanged. An original automatic weather controller, water film or weather-driven tyre selection has not been established.
+An original automatic weather controller, water film or weather-driven tyre selection has not been established.
 
 **Partly tested.** Replay playback applies the recorded wet grip, but a replay with rain still stopped early. The cause remains open.
 

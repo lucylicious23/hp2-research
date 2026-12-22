@@ -62,6 +62,7 @@ The decompiler output itself is not published. With the symbol tables here, you 
 - **Fixed 60 Hz simulation.** Every frame, the game catches up the simulation in fixed steps of 1/60 second, at most 15 per frame.
 - **Console heritage.** Models and animations are MIPS ELF object files, the object format of the PlayStation 2 toolchain. The PC executable links them itself at runtime.
 - **Replays re-simulate the race.** The game records each player's driving command 30 times a second, with one coordinate for a sync check, and plays a replay back by simulating the race again.
+- **Painted light.** Sun and shade of the tracks are stored in their geometry, and no lamp in the game casts any light. That is why the tracks stay sunny when the light changes.
 - **Developer switches.** 77 command-line switches; 36 still have code behind them, and the names of the other 41 hint at removed features such as split screen and playing as a cop.
 - **Hidden settings.** INI keys that the game reads but no shipped file sets, for example `freezeCops`.
 - **Cut content.** Three emergency vehicles, about 209 minutes of indexed speech without audio, a hidden replay button in the pause menu, an unused wet asphalt surface, a complete snow effect that the game never loads and a screen droplet effect that no shipped effect uses.

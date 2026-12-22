@@ -129,6 +129,10 @@ A low vehicle light can create a convincing sunset while an equally low shadow d
 
 Controlling the shadow direction separately preserves the lighting effect and limits the shadow length.
 
+None of these values changes the track. Its sun and shade are [stored in the vertex colours](10-tracks-and-streaming.md#baked-light). A convincing night therefore needs four things together: fog, vehicle lighting, recoloured track light and lamps.
+
+The rear-view mirror and the reflections are drawn after the fog has been switched off. They do not follow a change of the fog.
+
 See [vehicle shadows](11-rendering-and-effects.md#vehicle-shadows).
 
 ## Particles and screen effects
@@ -164,9 +168,16 @@ The following examples show how [HP2Menu](https://github.com/lucylicious23/HP2Me
 | Autopilot | Driving commands, road sampling and steering |
 | Free camera | Camera director and camera block |
 | Cinema camera | AI paths, jump camera and ground projection |
-| Night | Fog, ambient light and headlights |
-| Rain | Vehicle particles, streaks, splatters and acoustic zones |
+| Night | Fog, ambient light, baked track light and headlights |
+| Rain | Vehicle particles, streaks, splatters, acoustic zones and tyre limits |
+| Snow | Vehicle particles, loaded track textures, baked track light and tyre limits |
+| Lamps on every car | Skeleton bones and the lamp function |
+| Light on the road | Draw calls of the track, drawn a second time |
 | Police backup | Prepared police pool and `ChaseManager` |
+| Police in Free Run | Participant count of the race classes |
+| Wreckable police cars | Impact record of the body and release from a pursuit |
+| Free spike strips | Strip manager with a substitute location |
+| Helicopter without police | Helicopter manager with a substitute pursuit |
 | Individual ghost mode | Temporary collision suspension |
 | Long-distance teleport | Streaming, `GroundCache` and native vehicle placement |
 | Replay | Input recording, level reset and playback |

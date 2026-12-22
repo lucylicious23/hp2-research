@@ -54,7 +54,7 @@ A successful feature can confirm several connected functions. For example, long-
 
 The [feature list](https://github.com/lucylicious23/HP2Menu/blob/main/docs/FEATURES.md) distinguishes tested, partly tested and untested implementations.
 
-The handbook also identifies observations from individual documented game tests. No new running-game tests were performed as part of preparing this edition.
+The handbook also identifies observations from individual documented game tests. Results are added when a new version of HP2Menu confirms or refutes them.
 
 ## Limits
 

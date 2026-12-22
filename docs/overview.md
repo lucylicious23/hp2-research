@@ -50,6 +50,8 @@ The [handbook](handbook/README.md) has the detail, chapter by chapter.
 
 **Track streaming.** Three track sections form the active window, and a fourth buffer loads the next one ahead. Streaming follows the camera director's tracked position and target car, not the drawn camera eye. Distant opponents can switch from full physics to plain movement along the AI path when no collision geometry is loaded for them; distance is one of several conditions.
 
+**Light.** Sun and shade of the tracks are stored in the vertex colours, so changing the light of the level changes only the cars. The PC version has no light that comes from lamps. HP2Menu recolours the vertex colours in memory and draws lit parts of the track a second time.
+
 **Particles.** The car particle effects (sparks, smoke, spray and others) share one fixed array of 450 entries at `0x6D42B0`. In busy races with traffic and police, it runs full. HP2Menu moves it to a larger block by rewriting the 19 constants that describe it. World particles have their own system.
 
 **Replays.** The game does not record car positions. Each 16-byte record holds the 8-byte driving command of a player, streaming data and one reference coordinate, the X position of the watched car. Records are written 30 times a second. The game plays a replay back by resetting the track and simulating the race again. When the car's X position no longer matches the recorded one exactly, the game stops the replay; it also stops when the recording ends or streaming fails. Traffic and AI decisions use their own random number generator, whose seed the replay restores. A second, general generator is also used by radio chatter, sounds and particles; whether replays stay repeatable across all its users is not confirmed.
@@ -116,8 +118,8 @@ The effects are derived from the code and have not been tested key by key.
 - **Screen droplets.** The particle engine can draw drops on the camera lens. No effect in the shipped data uses it.
 - **Wet asphalt.** The surface table has an entry for wet asphalt with its own spray and lower grip. No use of it was found in the tracks.
 - **Snow.** `particle.mpb` holds a complete snow effect, `emitter_snow`. Its name is missing from the list of effects the game loads, so it never appears. The surface table has ice and snow with about a tenth of the normal grip, and the lobby menu lists *Snowing*. No file contains a snow texture.
-- **Sun glow.** A drawing function for a sun glow exists, but no caller of it was found.
-- **Lobby options.** The multiplayer lobby menu has finished option lists for time of day and weather.
+- **Sun glow.** A drawing function, a picture and settings for a sun exist, but nothing calls the function. Even when it is called, the code makes the sun fully transparent.
+- **Lobby options.** The multiplayer lobby menu has finished option lists for time of day and weather. No code was found that reads the chosen values.
 
 ## Bugs in the original
 
@@ -125,6 +127,8 @@ The effects are derived from the code and have not been tested key by key.
 - **Crown Victoria (latent).** The AI picks an opponent's paint job in `VehicleInfoManager::SelectRacerSkin` (`0x430650`) from the paint entries of the car's model. The Crown Victoria has no racer paint entry, so the function returns a random paint of another car, and an opponent in a Crown Victoria crashes the game. HP2Menu never assigns it to opponents.
 - **Car shadows at a low sun.** Car shadows are projected along the level's sun position. When the sun is near the horizon, they stretch across the map.
 - **Headlights.** The PC version switches the headlight glows off in code (`0x42C08A`). Eight models have headlight bones but do not use them. All 41 models have bones for the tail lights, but the 17 traffic models have no light data, so traffic never shows brake lights.
+- **Rear-view mirror.** The mirror and the reflections on the cars are drawn after the fog has been switched off. They show no fog, and with a dark sky they stay bright.
+- **Opponents and spike strips.** The code of the opponents contains a reaction to flat tyres, but nothing ever tests them against spike strips.
 - **Engine sound.** The engine computes its volume in integers several times. At low volume settings (from about a quarter, depending on the car), quiet layers round down to zero and the game stops them.
 
 ## Limits

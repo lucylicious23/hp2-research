@@ -91,26 +91,23 @@ A general rewind system would need to restore substantially more state than the 
 
 ## Weather and rendering
 
-### Is there an active original weather consumer?
+### Does the sun look right?
 
-`GameRules+0xEC` and `GameRules+0xF0` hold the night and weather options.
-
-A complete examination of their readers could establish whether they survive solely as race options or also affect an overlooked level or graphics path.
-
-No working historical `Tr.ini` weather controller has been identified.
-
-### Does the original sun glow work?
-
-The game retains an object, initialisation code and a drawing function.
+The [sun glow](11-rendering-and-effects.md#sun-glow) is always transparent in the original code. The cause is known.
 
 The remaining questions concern:
 
-- Resource availability across levels
-- The intended sun position
-- Matrix conventions
-- Visibility checks
-- Behaviour with the sky disabled
-- Dependencies on the original LOD settings
+- Its size and colour when it is drawn as an ordinary glow
+- Its position compared with the sun in the sky picture
+- Whether hills and buildings cover it correctly
+
+### Can the mirror show the fog of the scene?
+
+The rear-view mirror and the reflections are drawn after the [fog phase](11-rendering-and-effects.md#faces-and-the-rear-view-mirror) of the frame. Starting the phase again around these calls has not been tested.
+
+### Can lamps light the cars?
+
+The PC version has [no light from lamps](11-rendering-and-effects.md#positional-lights). Lighting the road by drawing it again works. Doing the same with the car models has not been tried.
 
 ### Which track lights respond to the surviving controls?
 
@@ -124,17 +121,11 @@ The sphere map scale affects sampling coordinates. A separate reliable control f
 
 The experimental reflection freeze also needs a test with dynamic environment mapping active.
 
-### Can the snow and GameCube fog resources be reused?
+### Can the GameCube fog settings be reused?
 
-`emitter_snow` is a complete record that only needs an entry in the loader's list. In the game it works, but with the settings of HP2Menu 0.35 it looked more like steam than snow.
-
-The game also loads some `Ngc` settings. Whether they can supply a complete alternative fog configuration remains open.
+The game loads some `Ngc` settings. Whether they can supply a complete alternative fog configuration remains open.
 
 ## Track streaming
-
-### What do the remaining draw calls look like?
-
-About 40% of the draw calls in the `comp*.o` files do not match the [known layout](10-tracks-and-streaming.md#visible-geometry).
 
 ### Can the active window be enlarged?
 
@@ -159,7 +150,7 @@ Selecting the appropriate node during long-distance placement remains a problem 
 
 Some visible rock and tunnel geometry has no matching collision surface.
 
-The improved acoustic and road-based placement logic still needs wider testing across different tracks. Custom camera positions and views from the police helicopter remain untested.
+The improved acoustic and road-based placement logic still needs wider testing across different tracks. Custom camera positions remain untested.
 
 ## Vehicle loading
 
@@ -195,7 +186,7 @@ A general expansion remains an extensive engineering problem.
 
 ### Can paint jobs be changed reliably during a race?
 
-A complete implementation needs to manage skin references, shared materials, graphical state and the separate colour metadata used by other systems.
+A complete implementation needs to manage skin references, shared materials, graphical state and the separate colour metadata used by other systems. [Recolouring the loaded picture](04-vehicles.md#free-paint-colours) may be a simpler way.
 
 ## Career progress
 
@@ -223,9 +214,9 @@ Restoring a profile backup through the game's own loading path also requires a p
 
 The game contains names for nine officer states. Complete ordinary entry paths for `pursuitAcceleration` and `AwaitingReassignment` remain unclear.
 
-### Can a wrecked officer leave a pursuit?
+### How do AI racers behave under the rules of the player?
 
-The game measures every impact of a police car and has a damage calculation for AI fugitives. It has no function for removing one officer. The steps for doing it from a mod are known now, see [Taking one officer out of a pursuit](08-police-and-pursuits.md#taking-one-officer-out-of-a-pursuit). HP2Menu 0.37 uses them, and they work in the game.
+The original [always gives them level 1](08-police-and-pursuits.md#arresting-an-ai-racer) and never tests them against spike strips. The places that decide this are known. How a race plays when opponents face backup, roadblocks and strips has not been tested.
 
 ### How exactly is the threat radius reduced?
 
@@ -238,10 +229,6 @@ The check uses `C+0x740`, remaining route distance and `SecondsImmunityBeforeFin
 ### Can support be controlled independently in every pursuit state?
 
 Backup, roadblocks and helicopters can be requested successfully. The remaining questions concern resource conflicts, persistent parameter overrides and the complete suppression of helicopter attacks and spike strip effects.
-
-### Can arbitrary spike strips use the original hit logic?
-
-The original strips rely on a roadblock location reference. The contact test only checks that the reference is set, so a small substitute object may be enough. HP2Menu 0.37 places strips this way, and they work.
 
 ### Can AI speed be controlled independently?
 
@@ -260,18 +247,15 @@ The following [HP2Menu features](https://github.com/lucylicious23/HP2Menu) still
 | Extended replay | Complete playback beyond the original limit |
 | Controller replay | Exact reproduction of a controller-only drive |
 | Wet replay | First cause of divergence |
-| Helicopter camera | Stability throughout a deployment |
-| Helicopter without a pursuit | Flight, attack and departure in Free Run |
-| Police in Free Run | Complete police force after the race start |
-| Snow | Appearance, grip, snow spray and frame rate |
 | Custom cinema camera locations | Selection and visibility across tracks |
 | Individual AI settings | Measurable behaviour per driver |
 | Persistent police parameters | Effect and reset behaviour |
 | Track lights | Visible result in sections with actual data |
 | Sun glow | Visible, correctly placed sun |
+| Mirror and reflections | Fog and dark sky at night |
+| Full field of 24 vehicles | Memory, geometry cache and frame rate |
 | Reflection freeze | Behaviour with dynamic reflections |
 | Victory fireworks | Final appearance and repeated race behaviour |
-| Time stop | Restoration of previous vehicle movement |
 | Automatic slow motion | Trigger timing and recovery |
 | Rain audio | Suitability of track water sounds |
 | Missing speech browser | Correct bank counts and estimates |

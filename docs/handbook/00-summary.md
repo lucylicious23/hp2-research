@@ -49,9 +49,9 @@ The following figures describe the analysis on which this handbook is based.
 | Blocks with a generic `FUN_…` name | 7,467 |
 | Blocks with another name | 10,971 |
 | Proportion with another name | 59.5% |
-| Published entries in `names_merged.tsv` | 5,002 |
-| Published function names | 4,017 |
-| Published data names | 985 |
+| Published entries in `names_merged.tsv` | 5,131 |
+| Published function names | 4,139 |
+| Published data names | 992 |
 | Recovered virtual function tables | 464 |
 | Files examined from game archives | 3,881 |
 | Distinct INI keys identified | 1,332 |
@@ -97,7 +97,7 @@ The vehicle renderer has a working light group for headlights. The normal update
 
 Two cars already have suitable headlight definitions. Another eight have the necessary attachment points. The rear light points exist on all 41 car models, but traffic has no light definitions, so it never shows brake lights.
 
-**Tested in the game.** The original glows can serve as headlights and can flash when the horn sounds.
+**Tested in the game.** The original glows can serve as headlights and can flash when the horn sounds. The lamp function also works without light definitions, so all 41 models can have headlights, tail lights and brake lights.
 
 See [vehicle lights](11-rendering-and-effects.md#vehicle-lights).
 
@@ -145,11 +145,11 @@ See [chapter 10](10-tracks-and-streaming.md).
 
 ### 10. Several unused weather systems survive
 
-The game contains weather settings, rain tyres, wet asphalt, a snow emitter, a sun glow and a screen-droplet renderer.
+The game contains weather settings, lists for time of day and weather, rain tyres, wet asphalt, a snow emitter, a sun glow and a screen-droplet renderer.
 
-Their presence does not establish that the released PC game has a complete weather controller.
+No code was found that reads the weather options. The sun glow is drawn fully transparent.
 
-**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) combines existing lighting, fog, particle, surface and acoustic systems to produce changing weather.
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) combines existing lighting, fog, particle, surface and acoustic systems to produce rain, thunderstorms, snow and a changing time of day. For this, it also recolours the light that is painted into the tracks.
 
 See [weather](11-rendering-and-effects.md#weather) and [unused weather settings](15-cut-content.md#unused-weather-settings).
 

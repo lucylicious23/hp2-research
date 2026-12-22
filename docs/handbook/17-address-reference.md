@@ -282,6 +282,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x425A80` | `Car::ResetDynamics` | `C(4)` | Reset movement. Used |
 | `0x425C30` | `Car::CalculateSupportedWheelLoads` | `C(4)` | Wheel loads |
 | `0x426600` | `Car::UpdateGroundDynamics` | Function | Ground dynamics |
+| `0x42665C` | Downforce call | Call | Last change of the wheel loads. Used |
+| `0x42667A` | Wheel brake call | Call | Brakes after the side forces. Used |
 | `0x426E60` | `Car::ApplyAccelerationLoadTransfer` | `C(4)` | Load transfer |
 | `0x4271A0` | `Car::ApplySprungLoadTransfer` | `C(4)` | Sprung body |
 | `0x427460` | `Car::Substep` | `T(4)` | Steering angle for one wheel |
@@ -379,6 +381,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A7731` | Input read call | Call | Autopilot and controller. Used |
 | `0x4A7744` | Recording call | Call | Store command |
 | `0x4C14C0` | `AIPlayer::vf40` | `T(4)` | Human driver control. Used |
+| `0x4C14D2` | Spike strip test of the player | Call | Protect the tyres. Used |
 | `0x4C2B10` | `Racer::GetRaceProgress` | Method | Route progress |
 | `0x4C2B80` | `Racer::UpdateControls` | Method | Progress and controls |
 | `0x4C3570` | `AIRacer::vf03` | Method | AI activation |
@@ -392,6 +395,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4C4330` | `AIRacer::DriveRaceRoute` | Method | Normal racing |
 | `0x4C4BB0` | `AIRacer::ComputeDesiredSpeed` | `T(4)`, `ST0` | Glue and skill |
 | `0x4C5650` | `AIRacer::vf28` | Method | Forward driving |
+| `0x4C51F0` | `AIRacer::vf55` | Method | React to obstacles, steer around spike strips |
 | `0x4C5A40` | `AIRacer::vf36` | Method | Restore full physics |
 | `0x4BBD50` | `PathGraph::ComputeRemainingDistance` | `T(16)` | Remaining route length |
 | `0x4BDD60` | `PathTracker::SelectNextEdge` | Method | Graph navigation |
@@ -446,6 +450,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A9FB0` | `AICop::OnCollision` | Method | Pursuit entry and stun |
 | `0x4AA960` | Speed trap count | Method | Desired deployments |
 | `0x4AAC10` | `ChaseManager::BeginPursuit` | Method | Level and strategy |
+| `0x4AAD15` | Human target branch | Branch | Level 1 for AI racers |
 | `0x4AB090` | Roadblock availability | `T(4)` | Deployment check. Used |
 | `0x4AB230` | Level 3 strategy | Method | Select support |
 | `0x4AB3B0` | Level 4 strategy | Method | Select support |
@@ -459,6 +464,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4AC2E4` | Arrest branch | Branch | Suppress arrest. Used |
 | `0x4AC370` | `ChaseManager::ProcessBust` | Method | Arrest sequence |
 | `0x4AC630` | Arrest completion | Method | Clear sequence state |
+| `0x4AC6E0` | `ChaseManager::EndChase` | Method | End a pursuit |
+| `0x4AC73A` | Human target branch | Branch | Report an arrest to the race |
 | `0x4AC9A0` | `ChaseManager::CheckRoadblockResult` | Method | Radio and outcome |
 | `0x4ACB10` | `ChaseManager::UpdateHelicopterRequest` | Method | Reserve and activate helicopter |
 | `0x4ACBE0` | `AIChase::LoadChaseDefs` | Method | Police configuration |
@@ -472,6 +479,9 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4AF620` | Roadblock locations | Method | Build list |
 | `0x4AF800` | `SpeedTrapManager::SelectLocation` | Method | Select speed trap |
 | `0x4AFB60` | Speed trap locations | Method | Build list |
+| `0x4BA1F0` | `AIRacer::OnChaseLeft` | `T(4)` | Release a racer, fresh tyres after an arrest |
+| `0x4BFF70` | `Perp::vf55` | Method | Avoid strips and roadblocks or not |
+| `0x4C0076` | Spike strip test of a fugitive | Call | Only besides the player |
 | `0x4C01E0` | Fugitive projectile damage | Method | Additional damage |
 | `0x4C0270` | `Perp::OnCollision` | Method | Arrest damage |
 | `0x4C1E00` | `PlayerCop::ProcessTacticInput` | Method | Police controls |
@@ -479,19 +489,22 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4C22F0` | Player helicopter request | Method | Request helicopter |
 | `0x4C2440` | Player roadblock request | Method | Request roadblock |
 | `0x4C25F0` | `PlayerCop::RequestBackup` | Method | Request backup |
+| `0x4C2EC0` | `AIRacer::OnChaseJoined` | `T(4)` | Store and count the pursuit |
+| `0x4C2EF0` | `AIRacer::OnChaseResult` | Method | Pull over after an arrest |
 | `0x4C2F10` | Immunity check | Method | Restrict repeated pursuits |
-| `0x4C2FC0` | Spike strip hit | Method | Process wheel mask |
+| `0x4C2FC0` | `Racer::CheckSpikestripContact` | `T(0)` | Test the wheels and burst tyres |
 | `0x4C3160` | Police threat classification | Method | Threat radius. Used |
 | `0x4C7050` | `Spikestrip::Spikestrip` | Constructor | Create strip |
-| `0x4C7390` | `Spikestrip::Place` | Method | Assign location |
-| `0x4C7430` | Wheel contact check | Method | Generate tyre mask |
+| `0x4C7330` | `Spikestrip::Deactivate` | `T(0)` | Remove a strip. Used |
+| `0x4C7390` | `Spikestrip::Place` | `T(8)` | Position and rotation. Used |
+| `0x4C7430` | Wheel contact check | `T(4)` | Generate tyre mask. Used |
 | `0x4C77C0` | Spike strip search | Method | Register loaded objects |
 | `0x4C7A50` | Strip availability | Method | Check pool |
-| `0x4C7A80` | Strip reservation | Method | Reserve free strip |
+| `0x4C7A80` | Strip reservation | `T(0)` | Reserve free strip. Used |
 | `0x4B12A0` | `AIHelicopter::AIHelicopter` | Constructor | Create helicopter |
 | `0x4B1860` | `AIHelicopter::Activate` | Method | Activate helicopter. Used |
 | `0x4B1A60` | `AIHelicopter::UpdateEntity` | Method | Check target proximity |
-| `0x4B1AE2` | Barrel drop call | Call | Projectile attack |
+| `0x4B1AE2` | Barrel drop call | Call | Projectile attack. Used |
 | `0x4B1CD0` | `AIHelicopter::EndPursuit` | Method | Withdraw helicopter |
 | `0x4B2210` | `AIHelicopter::UpdateTransform` | Method | Rotor movement |
 | `0x4B2550` | `AIHelicopter::UpdateFlight` | Method | Flight states |
@@ -536,6 +549,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x7030B0` | `g_chases` | `AIChase[2]` | Shared pursuits. Used |
 | `0x703199` | `g_chase_forceRoadblockStrategy` | `byte` | Force roadblock strategy. Used |
 | `0x70319C` | `g_chase_freezeCops` | `int` | Freeze police. Used |
+| `0x70319A` | `g_chase_aiRacerPursuitActive` | `byte` | One pursuit of an AI racer at a time |
 | `0x7031AC` | `g_helicopterManager` | Manager | Helicopter pool. Used |
 | `0x703204` | `g_heli_maxFlightTimeTicks` | `int` | Maximum flight time |
 | `0x703220` | `g_heli_projectileLifetimeTicks` | `int` | Projectile lifetime |
@@ -562,6 +576,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x40D4C0` | `CameraDirector::PushController` | `T(4)` | Temporary camera |
 | `0x40D530` | `CameraDirector::PopController` | `T(0)` | Previous camera |
 | `0x40D590` | `CameraDirector::GetActiveControllerId` | `T(0)` | Current camera ID |
+| `0x40D5E0` | `CameraDirector::GetEyePosition` | `T(4)` | Position of the active camera |
 | `0x40D620` | `CameraDirector::ApplyToViewport` | `T(12)` | Camera and projection. Used |
 | `0x40D644` | View construction call | Call | Free camera. Used |
 | `0x40D690` | `CameraDirector::CycleDrivingCamera` | `T(0)` | Change driving camera |
@@ -580,6 +595,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4396A0` | `Track::SetViewportNode` | `T(8)` | Reload section. Used |
 | `0x4397A0` | `Track::GetViewportMesh` | `T(8)` | Obtain active mesh. Used |
 | `0x439810` | `Track::RenderCompartments` | `T(4)` | Draw sections |
+| `0x4399A0` | `Track::DrawReflection` | `T(4)` | Current section for the reflections |
 | `0x4399F0` | `Track::DrawGlows` | `T(4)` | Track lights |
 | `0x439A60` | `Track::DrawSunPass` | `T(4)` | Original sun pass |
 | `0x439AA0` | `Track::UpdateStreamingDirection` | Method | Streaming direction |
@@ -618,14 +634,20 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4D788D` | Track light call | Call | Lamps and glows |
 | `0x4D78FE` | Sun call | Call | Experimental sun glow |
 | `0x4D7922` | Main scene ending | Call | 3D overlay. Used |
-| `0x4D7985` | Reflection update | Call | Dynamic reflections |
+| `0x4D7985` | Reflection update | Call | Rear-view mirror and reflections |
 | `0x54FD80` | `EAGL::BuildProjection` | `T(16)` | Projection and viewing volume |
 | `0x550060` | `ViewPort::BeginScene` | `T(0)` | Install matrices |
 | `0x550260` | `ViewPort::EndScene` | `T(0)` | End scene |
 | `0x550310` | `ViewPort::TestSphere` | `T(8)` | Visibility |
 | `0x562030` | `ViewPort::RegisterSymbols` | `C(0)` | Matrix symbols |
-| `0x53E7E0` | `EnviroReflection::Update` | `T(8)` | Reflection data |
-| `0x54E390` | `EAGLObject::Draw` | Method | Sky geometry |
+| `0x53E7C0` | `EnviroReflection::GetFaceTexture` | `T(4)` | Texture of one face |
+| `0x53E7E0` | `EnviroReflection::Update` | `T(8)` | Choose the faces of the frame |
+| `0x53EBF0` | `EnviroReflection::DrawFace` | `T(8)` | Draw one face |
+| `0x53EC85` | Reflection track call | Call | Current section |
+| `0x53EC99` | Mirror track call | Call | Track sections in the mirror |
+| `0x53ECDD` | Mirror vehicle call | Call | Second vehicle pass in the mirror |
+| `0x54E390` | `EAGLObject::Draw` | Method | Draw a model |
+| `0x55E550` | `EAGL::DrawPart` | `T(4)` | Draw one part of a model. Used |
 | `0x8465B8` | Projection matrix | `float[16]` | Projection |
 | `0x846638` | `eagl_EAGL__ViewPort__gpViewProjection` | `float[16]` | Combined matrix |
 | `0x846678` | `eagl_EAGL__ViewPort__gpViewMatrix` | `float[16]` | Camera transformation |
@@ -651,6 +673,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x43E4C0` | `TrackGlowManager::Initialize` | `T(8)` | Prepare glows |
 | `0x43E940` | `TrackGlowManager::Draw` | `T(4)` | Iterate instances |
 | `0x540660` | `Glow::DrawWorld` | `T(16)` | World glow |
+| `0x540919` | Sun opacity | Instruction | Makes the sun transparent |
 | `0x540AC0` | `Glow::DrawVehicle` | `T(16)` | Vehicle glow |
 | `0x542540` | `ShadowManager::DrawVehicleShadow` | Method | Select shadow path |
 | `0x5427D0` | `ShadowManager::DrawProjected` | `T(20)` | Projected shadow |
@@ -659,6 +682,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x542F90` | `WorldLightManager::SetDefaults` | Method | Default lighting |
 | `0x5430F0` | `WorldLightManager::ReadLighting` | `T(0)` | Read lighting |
 | `0x543570` | `WorldLightManager::GetLight` | `T(4)` | Light record |
+| `0x4D58B0` | `InitPositionalLightSources` | Function | Fills the unused array once |
+| `0x722B80` | `eagl_gpPositionalLightSources` | Table | Positional lights without a user |
 | `0x412F00` | `VehicleRenderer::UpdateConstants` | `T(0)` | Material, damage and light |
 | `0x413890` | `VehicleRenderer::DrawBody` | `T(4)` | Model and shadow |
 | `0x432080` | `VehicleRenderer::DrawShadow` | Method | Shadow quality and ground |

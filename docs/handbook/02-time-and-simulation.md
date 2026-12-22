@@ -166,6 +166,8 @@ A separate time-stop implementation records and holds the position and movement 
 
 This does not create an independent simulation clock. Helicopters and particles can continue to move.
 
-**Not confirmed.** The complete time-stop feature and automatic slow motion on crashes and jumps have not been tested. Independently slowing the AI while preserving normal player physics remains an open question.
+**Tested in the game.** With the time stop of HP2Menu, only the car of the player moves.
+
+**Not confirmed.** Automatic slow motion on crashes and jumps has not been tested. Independently slowing the AI while preserving normal player physics remains an open question.
 
 [Handbook](README.md) · [Previous: Engine structure](01-engine-structure.md) · [Next: Race flow and profiles](03-race-flow-and-profiles.md)

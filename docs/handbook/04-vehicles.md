@@ -229,9 +229,9 @@ The pool is allocated dynamically, with its element count in front of it. The po
 
 The byte count is `count×0xFE0+4`, so 24 models need `0x17D04` bytes. The models lie in the memory class `CLASS_CARS`, which `Memory::InitClasses` creates with 7 MiB (`push 0x700000` at `0x53BA58`).
 
-**Derived from the code.** With these nine values changed, 24 vehicles fit the slots, the participant records, the physics bodies and the AI entities. HP2Menu 0.36 contains this change for its large police force.
+**Derived from the code.** With these nine values changed, 24 vehicles fit the slots, the participant records, the physics bodies and the AI entities.
 
-**Tested in the game.** Twelve police cars work in a free run. A full field of 24 vehicles has not been tried.
+**Tested in the game.** HP2Menu enlarges the pool this way for its large police force. Twelve police cars work. A full field of 24 vehicles has not been tried.
 
 ### More than 24 vehicles
 

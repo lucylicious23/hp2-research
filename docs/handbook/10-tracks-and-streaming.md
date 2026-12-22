@@ -82,19 +82,29 @@ Visible geometry and collision surfaces can differ substantially.
 
 ### Visible geometry
 
-The `comp*.o` files in the track folders are [ELF objects](01-engine-structure.md#eagl-object-files). Their render methods contain lists of parameters for each draw call:
+The `.o` files in the track folders are [ELF objects](01-engine-structure.md#eagl-object-files). Symbols that begin with `__Model` mark the models. The pointer at model `+0xCC` leads to a list of 32-bit words.
 
-1. The textures, as references to `EAGL::TAR` symbols at intervals of eight bytes. The symbol names contain the texture name.
-2. The vertex count and the position of the vertex data.
-3. The index count and the position of the index data.
+| Word | Length | Meaning |
+|---|---:|---|
+| Upper half `0xA000` | 3 words | Changes a drawing state |
+| Lower half `0xFFFF` | 2 words | Draw call. The second word points to a draw block. |
+| Anything else | | End of the list |
 
-The indices have 16 bits and form triangle strips. Repeated indices join separate strips. Each vertex begins with its position as three `float` values. Colour and texture coordinates follow. Track vertices contain no normals.
+A draw block begins with a pointer to its render method. The symbol at render method `+0x08` begins with the name of the material. The first pointer of the render method leads to a stream of commands. The first word of each command holds its number in the upper half and its length in words in the lower half. A zero ends the stream, while zeros at its start are padding.
 
-Common vertex sizes are 24, 32 and 40 bytes.
+After the first pointer, the draw block has a pair of count and pointer for every command except the first.
+
+| Command | Meaning |
+|---|---|
+| 4 | Vertices: bytes per vertex at `+0x08`, vertex format at `+0x0C`, data at `+0x18`, count at `+0x1C` |
+| 7, 8, 9, `0x0A`, `0x22` | Indices. Count and pointer are in the draw block. |
+| Others with a pointer to an `EAGL::TAR` symbol | Picture. The symbol name contains the name of the texture. |
+
+The indices have 16 bits and form triangle strips. Repeated indices join separate strips. Each vertex begins with its position as three `float` values, followed by the colour in four bytes and the texture coordinates. Track vertices contain no normals. A vertex takes between 16 and 48 bytes.
 
 This makes it possible to measure on which slopes each texture lies, and so to separate ground, road and rock without looking at the pictures.
 
-**Derived from the code.** A reader based on this description understands about 60% of the draw calls in the four areas. The remaining ones use a layout that has not been worked out.
+**Derived from the files.** A reader based on this description understands all 106,009 draw calls in the 141 `.o` files of the four areas.
 
 ### Baked light
 
@@ -112,13 +122,26 @@ Sun and shade are stored in the vertex colours of the track. The renderer multip
 
 Because the source stays in memory, a mod can rewrite the colours of a buffer right before it is drawn and restore them exactly later.
 
-**Derived from the code.** HP2Menu 0.36 uses this to let the track light follow the time of day and the weather.
-
-**Tested in the game.** The track light follows the time of day, rain and snow in HP2Menu 0.36.
+**Tested in the game.** HP2Menu lets the track light follow the time of day and the weather this way. The tracks are dark and bluish at night, warm at sunrise and sunset, and have no sunny patches in rain and snow.
 
 ### The four main materials
 
-The track uses seven materials. Four of them cover almost everything. The vertex format tells them apart.
+The track uses eight materials.
+
+| Material | Vertex format | Draw calls |
+|---|---|---:|
+| `NamedTexture` | `0x142` | 95,216 |
+| `Mirror` | `0x142` | 9,498 |
+| `BlendedOverlay` | `0x342` | 482 |
+| `ShadowTexture` | `0x242` | 397 |
+| `BlendedWithShadow` | `0x442` | 341 |
+| `ScrollTexture` | `0x142` | 41 |
+| `NamedGouraud` | `0x42` | 32 |
+| `TwoShadows` | `0x342` | 2 |
+
+The number of draw calls says little about the area. `BlendedOverlay` has fewer than 500 of them. It still covers about 74% of the flat ground in the Alpine area, 39% in the Mediterranean and 28% in Parkland. In the Tropics it is almost absent.
+
+For drawing a part again, four kinds are enough. The vertex format tells them apart. `Mirror` and `ScrollTexture` have the format of `NamedTexture`.
 
 | Vertex format | Material | Picture |
 |---|---|---|
@@ -153,7 +176,7 @@ After a part has been drawn, these globals still describe it.
 
 **Derived from the code.** The mixes were read from the shader programs in `EAGL\eaglrm.o` and checked in a separate Direct3D 8 program with four tracks of the game. HP2Menu draws lit parts a second time from this information.
 
-**Tested in the game.** HP2Menu 0.39 lights the tracks this way at night, with headlights and police light bars.
+**Tested in the game.** HP2Menu lights the tracks this way at night, with headlights and police light bars.
 
 Where a part with a shade picture meets a part without one, the baked vertex colours match only if the shade counts as white. This was measured on about 19,000 vertex pairs on the tracks of all four areas. A mod that fades the painted shade out has to fade it to white. Fading it to the average of the picture leaves dark patches with straight edges.
 
@@ -257,7 +280,7 @@ The examined track textures are DXT1 (`0x60`) or DXT3 (`0x61`) and contain one m
 
 The textures are in the managed pool, so a plugin can lock and change them.
 
-**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35 uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. In the game the snow keeps a tint, because the light baked into the vertex colours still multiplies the white textures.
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. The light baked into the vertex colours multiplies these textures, so it has to lose its colour as well. Otherwise the snow keeps a tint.
 
 ## The streaming window
 

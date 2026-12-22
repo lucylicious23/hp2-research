@@ -278,7 +278,7 @@ The option tables include `0x697C68` and `0x698170`.
 
 **Tested in the game.** The original time-of-day and weather controls were absent from the examined LAN host menu.
 
-**Not confirmed.** An active race or rendering path that uses `kNight` or `kWeather` to control the original environment has not been established.
+**Derived from the code.** No code was found that reads `GameRules+0xEC` or `GameRules+0xF0`. The two options have a name, a list and a place in the rules, but no effect. A random time of day or weather for a race has to come from a mod.
 
 ## Rain tyres and snow
 
@@ -310,7 +310,7 @@ The names suggest more specialised vehicle and surface effects.
 
 The surface table also includes ice and snow, both with a friction value of 0.10. No examined file contains a snow texture, so the snow never got as far as a track.
 
-[HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35 loads the emitter through an extended list. See [snow](11-rendering-and-effects.md#snow).
+[HP2Menu](https://github.com/lucylicious23/HP2Menu) loads the emitter through an extended list. See [snow](11-rendering-and-effects.md#snow).
 
 **Not confirmed.** An original snowfall controller has not been established.
 
@@ -547,19 +547,21 @@ The following table summarises the available evidence for the original systems a
 | Replay behind open results | Suitable supporting systems | Not confirmed |
 | Replay theatre | GUI and test entries | Not confirmed |
 | Headlights on ten models | Light groups and bones | Tested in the game |
+| Lamps on all 41 models | Tail light bones and a working lamp function | Tested in the game |
 | Headlight flash | Horn input and glows | Tested in the game |
 | Ambulance | Model and vehicle files | Tested in the game |
 | Fire truck and school bus | Model and vehicle files | Tested as part of the combined feature |
 | Civilian Crown Victoria paint | Ordinary skin still has police paint | Absent from examined resources |
 | Tow truck model | Speech references | Not confirmed |
 | Rain tyres | Complete tyre templates | Tested in the game |
-| Night lighting | Fog, light and headlights | Tested in the game |
+| Night lighting | Fog, light, baked track light and headlights | Tested in the game |
 | Time of day | Combined lighting and fog changes | Tested in the game |
 | Storms and lightning | Existing light parameters | Tested in the game |
 | Rain and lens drops | Particle and splatter systems | Tested in the game |
 | Wet road spray | `WetPaved` effects | Tested in the game |
-| Sun glow | Drawing function and resource references | Untested |
-| Snow spray | Complete MPB definition, missing from the loader's list | Untested |
+| Sun glow | Drawing function, picture and settings | [Always transparent](11-rendering-and-effects.md#sun-glow) in the original code |
+| Snow spray | Complete MPB definition, missing from the loader's list | Tested in the game |
+| Time of day and weather options | Lists and fields in the race rules | No reader found |
 | Victory fireworks | Existing particle effects | Partly tested |
 | GameCube fog | Data and some readers | Not confirmed |
 | Developer switch controls | 77 identified flags | Untested as a complete feature |
