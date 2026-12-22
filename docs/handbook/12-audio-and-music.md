@@ -9,6 +9,8 @@
 - [Low-volume engine cut-outs](#low-volume-engine-cut-outs)
 - [Music](#music)
 - [Speech banks](#speech-banks)
+- [Speech events](#speech-events)
+- [MicroTalk recordings](#microtalk-recordings)
 - [Police radio](#police-radio)
 - [Sirens and horns](#sirens-and-horns)
 - [Acoustic zones](#acoustic-zones)
@@ -321,6 +323,48 @@ A speech browser should use the registered entries.
 **Tested in the game.** The [speech jukebox](https://github.com/lucylicious23/HP2Menu) uses the original playback system to select available recordings. It can also count which lines the game chooses and filter the list to those that have not been heard.
 
 The index also describes [6,243 missing recordings](15-cut-content.md#unused-speech).
+
+## Speech events
+
+`audio\speech\english\Events.evt` connects speech events with banks.
+
+| Offset | Meaning |
+|---|---|
+| `+0x10` | Number of events, 205 |
+| `+0x18` | One 16-bit offset per event, in units of four bytes |
+
+Each record begins with the event ID. Bank IDs follow as 16-bit values. They match the first 16-bit value of the bank headers in `speechdr.viv`.
+
+| Event | Banks | Sent for |
+|---|---|---|
+| `0x32` | `19CopUpReck` and the other units | Radio event 10 |
+| `0x3A` | `19SusCrash` and the other units | Radio event `0x0B`, when the car has tipped over |
+| `0x3F` | `19SusLost` and the other units | Radio event 8 |
+| `0xBB` | `19TermPursuit` and the other units | Radio event 9 |
+| `0x2C`, `0x2D`, `0x3C` | `19Crash`, `19CrashTow`, `19SusCrashTow` | Audio missing on PC |
+
+Bank names can mislead. `CopUpReck` contains remarks about reckless driving, not about a wrecked police car.
+
+`AIChase::OnSpeederEscaped` at `0x4A8970` chooses radio event 8 when the nearest officer is more than 200 metres away, otherwise 9.
+
+## MicroTalk recordings
+
+The recordings use EA MicroTalk at 24 kHz, mono. FFmpeg could not decode them. The description below was used for a separate decoder, which turned all 2,984 recordings of `radio.viv` into intelligible speech.
+
+| Address | Purpose |
+|---|---|
+| `0x5F8BC0` | Read the stream header and reset the state |
+| `0x5F8C80` | Decode one frame of 432 samples |
+| `0x5F8A00` | Read the excitation |
+| `0x5F8F60` | Synthesis filter with 12 coefficients |
+| `0x6CC8A8` | 64 reflection coefficients |
+| `0x6CC9A8` | Two code books of 256 bytes |
+| `0x6CCBA8` | 29 commands of 12 bytes: next model, code length, pulse |
+
+* Each `SCDl` block holds its sample count at `+8`. One flag byte at `+0x10` precedes the bit stream. A value other than zero means that a stream header follows.
+* Bits are read from the lowest bit upwards. Frames continue across block boundaries, while the bit reader starts again with each block.
+* The header holds one ignored bit, 4 bits for the multipulse threshold, 4 bits for the lowest gain and 6 bits for the gain step.
+* Each frame holds 12 reflection coefficients and four subframes of 108 samples with lag, pitch gain, gain and excitation. The coefficients are interpolated in four steps.
 
 ## Police radio
 

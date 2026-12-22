@@ -220,6 +220,12 @@ The signed speed means that reversing uses the minimum radius even when the reve
 
 A collision with a police car can initiate a chase independently of normal radar detection. This path also processes collision consequences during a pursuit and police stun.
 
+`CarManager::UpdateActiveCars` at `0x41C430` calls virtual slot `+0x94` of the driver for every physically active car that has registered an impact. The argument describes the impact: element 0 is the other body, or zero for a wall or the track, element 1 the impulse, element 12 the type of the other object (2 for a car) and element 14 the mass. Element 1 divided by element 14 gives the change of speed.
+
+`AICop::OnCollision` ignores walls and every vehicle other than its own target. The measurement itself is still available for them.
+
+**Derived from the code.**
+
 ## Immunity
 
 ### After a pursuit
@@ -288,6 +294,14 @@ The start function at `0x4A8660` initialises the pursuit. The transition at `0x4
 An officer can already follow the player with flashing lights while the shared pursuit remains in phase 1.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can initiate a pursuit and call all available forms of support. The combined maximum deployment waits for an active pursuit before requesting resources that require phase 2.
+
+### Leaving a pursuit
+
+`AIChase` keeps up to three officers at `+0x1C` and their number at `+0x28`. No function removes a single officer. `AIChase::Finish` at `0x4A8780` releases all of them together.
+
+Without any officers the countdown simply keeps running. An empty pursuit does not end by itself.
+
+**Derived from the code.**
 
 ## Pursuit levels
 
@@ -433,6 +447,23 @@ The contact grace period at `0x703060` is normally 15 ticks, or 0.25 seconds.
 The timer separately tracks the start of low speed, the last close officer contact, the current contact state and the speed condition. Brief contact loss and sustained separation can therefore have different effects.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supports normal arrests, a filling arrest bar without an arrest, and complete arrest prevention.
+
+### Arresting an AI racer
+
+The complete arrest path also exists for AI racers.
+
+| Step | Address |
+|---|---|
+| The result is set to 1 | `0x4A8C20` |
+| The racer receives it and selects driving mode 5 | `0x4C2EF0`, `0x4A7C60` |
+| The car pulls over | `0x4A5A20` |
+| Below about 0.22 m/s it changes to mode 4, stopped | `0x4A7C50` |
+| The arrest is accepted | `0x4A85C0` |
+| The arrest is processed | `0x4AC370` |
+
+It is rarely seen because AI racers do not slow down enough. `ChaseManager::BeginPursuit` at `0x4AAC10` also always gives them level 1, without backup, roadblocks or a helicopter, and allows only one pursuit of an AI racer at a time.
+
+**Derived from the code.** What the racer does after the arrest still needs a test.
 
 ## Damage to AI fugitives
 
@@ -601,13 +632,15 @@ The driver logic processes newly affected wheels, records the time, plays the pu
 
 This allows a vehicle to cross a strip with only some of its wheels.
 
-A strip needs a valid roadblock location reference. A visible strip placed independently of that relationship may have no physical effect.
+The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object. A strip placed without the reference is visible but has no effect.
+
+For the human racer, `0x4C2FC0` checks strips only during a pursuit.
 
 The examined configuration contains `fudgeSpace`, while the loader requests `fudgeSpacing`. The latter string is at `0x699DE4`.
 
 **Tested in the game.** Individual punctures through the native damage path work. Suppression of existing strip effects has been observed, although the combined strip and helicopter attack suppression feature remains partly tested.
 
-**Not confirmed.** Freely placing a fully functional spike strip remains open.
+**Not confirmed.** A small substitute object at `+0x11C` should make a freely placed strip work. This has not been tested.
 
 ## Helicopters
 
@@ -726,7 +759,23 @@ The examined `AIChaseDefs.ini` contains similarly named values in `[chase]` and 
 | `copCanBeStunnedByAIRacers` | 1 |
 | `copStunRadius` | 50.0 |
 
-The actual effect depends on the loader and collision path. Similar names in different sections do not establish that both sets of values are active.
+Only `copCanBeStunned` and the two durations have readers. The following values are loaded but never read.
+
+| Key | Address |
+|---|---|
+| `copStunThreshold` | `0x703078` |
+| `copCanBeStunnedByBoomObject` | `0x703074` |
+| `copCanBeStunnedByAITraffic` | `0x69992D` |
+| `copCanBeStunnedByAIRacers` | `0x69992E` |
+| `copStunRadius` | `0x699918` |
+
+The names suggest that traffic, AI racers and exploding objects were meant to put officers out of action. In the finished PC version only the pursued car can do it.
+
+While stunned, an officer steers blindly for part of the time in `AICop::UpdatePursuit` at `0x4ADF90`.
+
+State 8, `AwaitingReassignment`, is never entered and does nothing in `UpdateState` at `0x4A95E0`.
+
+**Derived from the code.**
 
 ## Playing as a police officer
 

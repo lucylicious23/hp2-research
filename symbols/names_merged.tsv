@@ -5107,3 +5107,20 @@
 0055e550	func	EAGL::DrawPart	runs the command stream of one model part; called from 0x54E52F, 0x54E773, 0x54F287
 004fc3e0	func	Race::SelectCopModels	chooses the police models for a race and splits patrol and roadblock cars
 004fcd90	func	Race::TakeCopModel	gives the next chosen police model to a participant slot
+004a7c60	func	AICar::EnterPullOverMode	Sets driving mode 5
+004a7cc0	func	AICar::IsStopped	Driving mode is 4
+004a7cd0	func	AICar::IsPullingOver	Driving mode is 5
+004ba1f0	func	AIRacer::OnChaseLeft	Clears the pursuit, repairs the tyres after an arrest
+004c2ec0	func	AIRacer::OnChaseJoined	Stores the pursuit and counts it
+004c2ef0	func	AIRacer::OnChaseResult	Result 1 makes the racer pull over
+005035e0	func	RaceParticipant::CountArrest	Counts arrests, stores the race time above the limit
+00526240	func	PoliceRadio::UpdatePursuitCommentary	Remarks during a pursuit, event 0x0B when the car has tipped over
+005f8a00	func	MicroTalk::ReadExcitation	RELP or multipulse excitation of one subframe
+005f8bc0	func	MicroTalk::Initialise	Reads the stream header and resets the decoder
+005f8c80	func	MicroTalk::DecodeFrame	432 samples
+005f8f60	func	MicroTalk::Synthesise	All-pole filter with 12 coefficients
+006cc8a8	data	g_mtReflectionTable	64 floats
+006cc9a8	data	g_mtCodebooks	2 x 256 bytes
+006ccba8	data	g_mtCommands	29 x 12 bytes: next model, code length, pulse
+0069992d	data	g_chase_stunByAITraffic	copCanBeStunnedByAITraffic, loaded but never read
+0069992e	data	g_chase_stunByAIRacers	copCanBeStunnedByAIRacers, loaded but never read

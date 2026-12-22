@@ -223,6 +223,10 @@ Restoring a profile backup through the game's own loading path also requires a p
 
 The game contains names for nine officer states. Complete ordinary entry paths for `pursuitAcceleration` and `AwaitingReassignment` remain unclear.
 
+### Can a wrecked officer leave a pursuit?
+
+The game measures every impact of a police car and has a damage calculation for AI fugitives. It has no function for removing one officer. Whether a mod can shorten the list safely during a pursuit still needs a test.
+
 ### How exactly is the threat radius reduced?
 
 The position factor and base radii are known. The denominator in the position-dependent expression still needs to be tied to the correct race participant count in every mode.
@@ -237,7 +241,7 @@ Backup, roadblocks and helicopters can be requested successfully. The remaining 
 
 ### Can arbitrary spike strips use the original hit logic?
 
-The original strips rely on a roadblock location reference. A free-standing strip needs a valid relationship with the collision and driver systems.
+The original strips rely on a roadblock location reference. The contact test only checks that the reference is set, so a small substitute object may be enough. This needs a test in the game.
 
 ### Can AI speed be controlled independently?
 
