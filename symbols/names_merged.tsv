@@ -5104,3 +5104,6 @@
 0084e4d0	data	g_eaRegisteredBanks	codex/audio high: Low-level bank registry
 0085595c	data	g_speechEventSubmit	codex/audio high: Speech event submission
 0085ca6a	data	g_speechEventSlotStates	codex/audio high: Event scheduling state
+0055e550	func	EAGL::DrawPart	runs the command stream of one model part; called from 0x54E52F, 0x54E773, 0x54F287
+004fc3e0	func	Race::SelectCopModels	chooses the police models for a race and splits patrol and roadblock cars
+004fcd90	func	Race::TakeCopModel	gives the next chosen police model to a participant slot

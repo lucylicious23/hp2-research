@@ -126,7 +126,7 @@ The experimental reflection freeze also needs a test with dynamic environment ma
 
 ### Can the snow and GameCube fog resources be reused?
 
-`emitter_snow` is a complete record that only needs an entry in the loader's list. How the snow spray looks in the running game is still to be tested.
+`emitter_snow` is a complete record that only needs an entry in the loader's list. In the game it works, but with the settings of HP2Menu 0.35 it looked more like steam than snow.
 
 The game also loads some `Ngc` settings. Whether they can supply a complete alternative fog configuration remains open.
 
@@ -178,6 +178,14 @@ The following operations remain unresolved.
 - Preserve correct behaviour during a level reset.
 
 Duplicating a loaded vehicle and loading an arbitrary new model during a race remain open.
+
+### Do 24 vehicles run stably?
+
+The game itself never uses more than 16, because of its [model pool](04-vehicles.md#the-model-pool-is-the-first-limit). Nine values enlarge that pool. Whether geometry cache, memory and frame rate hold up with a full field still needs a test.
+
+### Can a pursuit hold more than three officers?
+
+The list in `AIChase` has room for three. About a dozen functions use it, so moving it to a larger array looks possible.
 
 ### Can the game support more than 24 cars?
 

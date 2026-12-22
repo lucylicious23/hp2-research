@@ -201,7 +201,7 @@ The game has several independent limits.
 | `CarManager` slots | 24 |
 | `GameRules` participant slots | 24 |
 | Race participant records | 24 |
-| `VehicleModel` pool | 16 |
+| `VehicleModel` pool | 16 (12 cars and 4 traffic cars) |
 | Distinct cached geometries | 12 |
 | Skin cache | 68 |
 | Physics bodies | 40 |
@@ -213,7 +213,29 @@ The game has several independent limits.
 
 The AI distance matrix has 1,225 entries. This equals the number of unordered pairs of 50 entities, `50×49/2`.
 
+### The model pool is the first limit
+
+A race never holds more than 16 vehicles, although 24 slots exist. The reason is the pool of car models.
+
+`VehicleManager::AcquireVehicleModel` at `0x4317E0` hands out one `VehicleModel` per vehicle and does not check the capacity. `Race::CountParticipants` keeps racers and police together at 12, which leaves four models for traffic.
+
+The pool is allocated dynamically, with its element count in front of it. The pointer is at `VehicleManager+0x13D74`, the used count at `+0x13D98`. Three functions create it, and each contains the size three times.
+
+| Function | Bytes, `push 0xFE04` | Constructed models, `push 0x10` | Stored count, `mov [eax], 0x10` |
+|---|---|---|---|
+| `0x4313C0` | `0x431422` | `0x431447` | `0x431452` |
+| `0x431530` | `0x43156C` | `0x431592` | `0x43159D` |
+| `0x431690` | `0x431732` | `0x431753` | `0x43175E` |
+
+The byte count is `count×0xFE0+4`, so 24 models need `0x17D04` bytes. The models lie in the memory class `CLASS_CARS`, which `Memory::InitClasses` creates with 7 MiB (`push 0x700000` at `0x53BA58`).
+
+**Derived from the code.** With these nine values changed, 24 vehicles fit the slots, the participant records, the physics bodies and the AI entities. HP2Menu 0.36 contains this change for its large police force. It has not been tested in the game yet.
+
+### More than 24 vehicles
+
 Increasing the car pointer array alone would leave the model pool, neighbour lists, distance matrix, rankings, results, audio and grid allocations unchanged.
+
+About 75 places in the code compare a slot number with 24. The participant records lie inside the race setup object, directly followed by other fields.
 
 **Not confirmed.** A general expansion beyond 24 cars would require substantial changes throughout the engine. A larger memory pool alone cannot provide it.
 
@@ -367,6 +389,14 @@ Twelve geometry entries begin at `Q+0x0C`, each with a stride of `0x28`.
 Both tables have 68 entries with a stride of `0x10`.
 
 **Not confirmed.** A general, reliable paint change during a race remains open. Shared materials, references and vehicle metadata all need to remain consistent.
+
+### Free paint colours
+
+A paint job is one picture in `skin.viv`: 512×512 pixels for drivable cars and 256×256 for traffic cars, always DXT3. The shader takes the base colour from it, and its alpha channel controls reflection and highlights. `gPaintSpecularColour` only changes the highlights.
+
+The paint jobs of one model differ only where there is paint. Comparing them gives a clean mask that leaves out windows, lights, badges, number plates and the interior. The brightness inside the mask contains the painted shading.
+
+**Derived from the files.** Recolouring this area while keeping its brightness gives clean results for the Murciélago and the 911 Turbo. The Carrera GT, CLK-GTR, Cobra R, F1 LM and Crown Victoria have only one ordinary paint job, so they need the Hot Pursuit or police version for the comparison. Doing the same with the loaded skin in memory has not been tried in the game.
 
 ## Damage
 

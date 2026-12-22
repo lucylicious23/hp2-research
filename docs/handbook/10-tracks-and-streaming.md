@@ -96,6 +96,24 @@ This makes it possible to measure on which slopes each texture lies, and so to s
 
 **Derived from the code.** A reader based on this description understands about 60% of the draw calls in the four areas. The remaining ones use a layout that has not been worked out.
 
+### Baked light
+
+Sun and shade are stored in the vertex colours of the track. The renderer multiplies them with the texture. Some shadows are separate pictures that lie on the road like decals.
+
+`EAGLObject::Draw` at `0x54E390` calls one function for every part of a model, `0x55E550`. The calls are at `0x54E52F`, `0x54E773` and `0x54F287`. The function runs a command stream. Command number 4 selects the vertex buffer.
+
+| Offset in the vertex buffer object | Meaning |
+|---|---|
+| `+0x04` | Direct3D buffer |
+| `+0x0C` | Size in bytes |
+| `+0x10` | Bytes per vertex |
+| `+0x14` | Set to zero by the constructor, no reader found |
+| `+0x18` | Source data, which stays in memory |
+
+Because the source stays in memory, a mod can rewrite the colours of a buffer right before it is drawn and restore them exactly later.
+
+**Derived from the code.** HP2Menu 0.36 uses this to let the track light follow the time of day and the weather. The result was checked with a separate renderer and the track files of the game, but not in the game yet.
+
 ## Logical nodes and physical sections
 
 The route through an environment uses logical nodes. Each node selects a physical compartment.

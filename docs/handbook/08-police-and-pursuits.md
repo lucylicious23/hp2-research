@@ -63,7 +63,12 @@ A police force of several cars therefore need not have several officers waiting 
 
 ### Which races get police
 
-`Race::CountParticipants` at `0x4FBD90` is slot 7 of the race class tables. It reads the police option at `GameRules+0xF4`. If the option is set, it provides eight officers. `Race::BuildCopSlots` at `0x4FCE00` makes the last two of them roadblock officers. A field of seven opponents is reduced to five.
+`Race::CountParticipants` at `0x4FBD90` is slot 7 of the race class tables. It reads the police option at `GameRules+0xF4`. If the option is set, the number of officers is `min(8, 12 − humans − opponents)`. `Race::BuildCopSlots` at `0x4FCE00` makes the last two of them roadblock officers. A field of seven opponents is reduced to five.
+
+| Mode | Officers | On patrol | For roadblocks |
+|---|---:|---:|---:|
+| Free Run, no opponents | 8 | 6 | 2 |
+| Race with five opponents | 6 | 4 | 2 |
 
 Free Run never has police because its screen, `FreeRunScreen::vf14` at `0x46C150`, always writes zero to that option.
 
@@ -71,6 +76,12 @@ Free Run never has police because its screen, `FreeRunScreen::vf14` at `0x46C150
 |---|---|
 | Free Run | `0x66447C` |
 | Single race | `0x664AB4` |
+
+The upper limit of 12 comes from the [model pool](04-vehicles.md#the-model-pool-is-the-first-limit). `ChaseManager` itself has more room: `0x4ABAA0` registers up to eight patrol officers and `0x4ABAE0` up to four roadblock officers. The developer switch `-aicops` sets the number directly.
+
+The share of two roadblock officers appears in two places. The model selection at `0x4FC3E0` has it at `0x4FC44A` and `0x4FC44D`, `Race::BuildCopSlots` at `0x4FD062`.
+
+A pursuit accepts at most three officers. The list is `AIChase+0x1C`, its count is at `+0x28`, and about a dozen functions use it.
 
 Setting the option only while this function runs is enough to give these modes the normal police force, without changing the player's own selection.
 

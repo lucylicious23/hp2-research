@@ -520,6 +520,8 @@ The wet asphalt material appears to receive little or no use in the examined tra
 
 **Derived from the code.** The friction value only sets the upper limit of the tyre force (`Wheel::LimitCombinedForce`, `0x427C50`). `TyreSpec::CalculateLateralForce` at `0x423F30` grows more slowly than the wheel load, and downforce adds load with speed. At speed the tyre therefore rarely reaches the limit. A recalculation with the Ferrari 360's values gives 1 to 2% less cornering grip for the 8% lower friction. Surfaces with much lower friction, such as ice at 0.10, are clearly felt because their limit lies below the tyre curve.
 
+A noticeable loss therefore has to be set relative to the tyre's own peak at the current load, not to the surface table. `Car::ApplyDownforce` at `0x424530`, called from `0x42665C`, is the last step that changes the wheel loads before the forces are calculated. HP2Menu 0.36 sets each wheel's limit right after it, to a share of that peak. This has not been tested in the game yet.
+
 ## Brakes and ABS
 
 The active brake records are at `C+0x5B8` for the front and `C+0x5C8` for the rear.

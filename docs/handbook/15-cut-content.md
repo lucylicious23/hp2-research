@@ -306,7 +306,7 @@ The examined `Particle\particle.mpb` contains the following names outside the 19
 
 The names suggest more specialised vehicle and surface effects.
 
-`emitter_snow` has a complete MPB record, but its name is missing from the loader's list. The game therefore never loads it. It uses the texture `0007`, the clods of the mud effect, in grey.
+`emitter_snow` has a complete MPB record, but its name is missing from the loader's list. The game therefore never loads it. It uses the texture `0007`, the clods of the mud effect, in grey. Each call makes two particles with a lifetime of 15 ticks that are thrown up and back from the wheel.
 
 The surface table also includes ice and snow, both with a friction value of 0.10. No examined file contains a snow texture, so the snow never got as far as a track.
 

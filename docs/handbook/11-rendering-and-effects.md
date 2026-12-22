@@ -210,7 +210,7 @@ The sun position at `W+0x24` and vehicle lighting direction at `W+0x40` can diff
 
 **Tested in the game.** Changing these values moves car shadows and changes the highlight on the paint. Vehicle brightness and ambient colour also respond.
 
-Much of the track lighting is baked into textures and prepared model data. A bright patch on a building can remain visible during a dark lighting setting.
+The track lighting is [baked into the vertex colours](10-tracks-and-streaming.md#baked-light) and into a few shadow pictures. A bright patch on a building therefore remains visible during a dark lighting setting, unless the vertex colours are changed too.
 
 ## Vehicle shadows
 
@@ -500,13 +500,17 @@ The list ends with an empty entry. Only two instructions refer to it, at `0x41ED
 | `+0x28` | Rotation speed |
 | `+0x2C` | Rotation |
 | `+0x30` | Rotation variation |
-| `+0x3C` | Inherited movement |
+| `+0x34` | Gravity, in units of 1/30 m/s² |
+| `+0x38` | Initial rotation |
+| `+0x3C` | Share of the car's own speed |
 | `+0x40` | Damping |
+| `+0x44` | Weight towards the bottom |
 | `+0x48` | Initial size |
 | `+0x4C` | Growth |
 | `+0x50` | Size variation |
 | `+0x54` | Initial colour |
 | `+0x58` | Final colour |
+| `+0x5C` | Colour variation |
 | `+0x60` | Material |
 | `+0x64` | Streak setting |
 | `+0x68` | Rendering distance |
@@ -703,7 +707,7 @@ See [wet asphalt](05-driving-physics.md#wet-asphalt).
 
 **Tested in the game.** Time of day, thunderstorms, lightning, rain, tunnel suppression, lens droplets, road spray, reduced grip and the larger particle pool work.
 
-The original track's baked lighting remains a limitation. An original automatic weather controller, water film or weather-driven tyre selection has not been established.
+HP2Menu 0.35 leaves the baked track light unchanged. An original automatic weather controller, water film or weather-driven tyre selection has not been established.
 
 **Partly tested.** Replay playback applies the recorded wet grip, but a replay with rain still stopped early. The cause remains open.
 
