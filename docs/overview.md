@@ -112,7 +112,7 @@ The effects are derived from the code and have not been tested key by key.
 
 - **Vehicles.** Models, textures and data for an ambulance (`tamblnce`), a fire truck (`tfiretrk`) and a school bus (`tschlbus`) ship unused in the `Cars` folder. Their model and physics setup is unfinished: in the game, they float above the road. [HP2Menu](https://github.com/lucylicious23/HP2Menu) puts them into traffic.
 - **Speech.** The speech index `speechdr.viv` lists 1,431 banks in folders named `unused`: 6,243 recordings, about 209 minutes, whose audio is missing from the PC release. They include an easter egg, unlock and course record lines, supervisor radio, tow truck and ambulance calls, weather requests and 215 location callouts such as Prison, Casino and Airport. [`tools/cut_speech.py`](../tools/cut_speech.py) lists them.
-- **Pause menu.** The pause menu contains a finished "Quit To Replay" button with text in every language, hidden and disabled by the developers.
+- **Pause menu.** The game offers replays in the end-of-race menu (*View Replay*). The pause menu contains a second entry, a "Quit To Replay" button with a working function and text in every language. The developers hid and disabled it.
 - **Screen droplets.** The particle engine can draw drops on the camera lens. No effect in the shipped data uses it.
 - **Wet asphalt.** The surface table has an entry for wet asphalt with its own spray and lower grip. No use of it was found in the tracks.
 - **Sun glow.** A drawing function for a sun glow exists, but no caller of it was found.

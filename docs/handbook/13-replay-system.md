@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [What survives](#what-survives)
+- [What the game offers](#what-the-game-offers)
 - [The replay object](#the-replay-object)
 - [Recording format](#recording-format)
 - [Recording capacity](#recording-capacity)
@@ -18,13 +18,13 @@
 - [Replay files and the theatre](#replay-files-and-the-theatre)
 - [Rewind](#rewind)
 
-## What survives
+## What the game offers
 
-The PC executable contains a working replay system.
+The PC version has a working replay. The end-of-race menu offers it as *View Replay* (`kTxtViewReplay2`, callback `EndGame_ViewReplay`), with pause and six playback speeds.
 
 It has a dedicated subsystem, reserved memory, recording and playback routines, separate streaming support, a GUI class, playback speeds, pause and stop controls, and replay-specific audio handling.
 
-It also contains an entry from the pause menu and parts of a replay theatre.
+Two parts are not reachable in the normal game: a second entry in the pause menu, which is hidden and disabled, and parts of a replay theatre.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) has played complete races through the original replay player on several occasions.
 
@@ -360,7 +360,7 @@ The tested sequence is:
 
 The game can reuse the selected camera ID at `0x6D1E3C+4×viewport`.
 
-The surviving replay system uses the normal camera system. A separate automatic television-style director has not been identified.
+The replay uses the normal camera system, so it shows the race with the game's ordinary cameras. A separate automatic television-style director has not been identified. [HP2Menu](https://github.com/lucylicious23/HP2Menu) adds one with its cinema camera.
 
 Controller 4 provides the original roadside camera behaviour.
 

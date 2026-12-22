@@ -47,7 +47,7 @@ The installation used for the research contains some modified data. Measurements
 | [10. Tracks and streaming](10-tracks-and-streaming.md) | Track sections, world objects, collision geometry and teleportation |
 | [11. Rendering and effects](11-rendering-and-effects.md) | Direct3D, lighting, fog, shadows, particles and weather |
 | [12. Audio and music](12-audio-and-music.md) | Engine sounds, sound banks, music, radio and acoustic zones |
-| [13. Replay system](13-replay-system.md) | Recording format, playback, synchronisation and hidden controls |
+| [13. Replay system](13-replay-system.md) | Recording format, playback, synchronisation and the hidden pause-menu button |
 | [14. Network and multiplayer](14-network-and-multiplayer.md) | Network sessions, vehicles and multiplayer race flow |
 | [15. Cut content and developer switches](15-cut-content.md) | Unused resources, dormant systems and command-line options |
 | [16. How the systems connect](16-system-connections.md) | How changes in one subsystem affect the rest of the game |

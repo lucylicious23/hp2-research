@@ -63,9 +63,11 @@ Function counts also differ between the analysis database, the decompiler export
 
 ## Ten notable findings
 
-### 1. The PC replay system works
+### 1. Replays simulate the race again
 
-The game can record driving commands and replay a race by simulating it again. It has its own playback controls, speed settings, streaming support and camera handling.
+The game offers a replay in the end-of-race menu. It does not play back stored positions. It records driving commands and simulates the race again, with its own playback controls, speed settings and streaming support.
+
+A second entry, a "Quit To Replay" button in the pause menu, exists but is hidden and disabled.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) restores the hidden pause-menu button and can start playback after the results screen.
 

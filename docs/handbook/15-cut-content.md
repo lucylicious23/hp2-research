@@ -23,7 +23,7 @@ Unused content survives in several forms.
 
 | Evidence | Example | What it establishes |
 |---|---|---|
-| Working system with a missing entry point | Pause-menu replay | The underlying feature can still work |
+| Working system with a hidden entry point | Pause-menu button for the replay | The underlying feature works and has another entry, the end-of-race menu |
 | Working system explicitly disabled | Headlights | The normal path switches off a working effect |
 | Additional resources | Ambulance and fire truck | Usable data survives |
 | Partial implementation | Replay theatre | Some supporting code and interface data survive |
@@ -536,7 +536,7 @@ The following table summarises the available evidence for the original systems a
 | Finding | Surviving evidence | Status |
 |---|---|---|
 | Hidden replay button | Widget and callback | Tested in the game |
-| Current race replay | Native recording and playback | Tested in the game |
+| Replay started during a race | Native recording and playback, normally offered after the race | Tested in the game |
 | Automatic replay after results | Working playback transition | Tested in the game |
 | Replay behind open results | Suitable supporting systems | Not confirmed |
 | Replay theatre | GUI and test entries | Not confirmed |
