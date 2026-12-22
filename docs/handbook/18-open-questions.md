@@ -126,9 +126,9 @@ The experimental reflection freeze also needs a test with dynamic environment ma
 
 ### Can the snow and GameCube fog resources be reused?
 
-`emitter_snow` exists as a real record. The game also loads some `Ngc` settings.
+`emitter_snow` is a complete record that only needs an entry in the loader's list. How the snow spray looks in the running game is still to be tested.
 
-Whether these resources can supply working snow spray or a complete alternative fog configuration remains open.
+The game also loads some `Ngc` settings. Whether they can supply a complete alternative fog configuration remains open.
 
 ## Track streaming
 
@@ -245,6 +245,9 @@ The following [HP2Menu features](https://github.com/lucylicious23/HP2Menu) still
 | Controller replay | Exact reproduction of a controller-only drive |
 | Wet replay | First cause of divergence |
 | Helicopter camera | Stability throughout a deployment |
+| Helicopter without a pursuit | Flight, attack and departure in Free Run |
+| Police in Free Run | Complete police force after the race start |
+| Snow | Appearance, grip, snow spray and frame rate |
 | Custom cinema camera locations | Selection and visibility across tracks |
 | Individual AI settings | Measurable behaviour per driver |
 | Persistent police parameters | Effect and reset behaviour |

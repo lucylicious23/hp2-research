@@ -306,9 +306,13 @@ The examined `Particle\particle.mpb` contains the following names outside the 19
 
 The names suggest more specialised vehicle and surface effects.
 
-`emitter_snow` has an actual MPB record. The surface table also includes ice and snow.
+`emitter_snow` has a complete MPB record, but its name is missing from the loader's list. The game therefore never loads it. It uses the texture `0007`, the clods of the mud effect, in grey.
 
-**Not confirmed.** A working original snowfall controller or restored snow spray has not been established.
+The surface table also includes ice and snow, both with a friction value of 0.10. No examined file contains a snow texture, so the snow never got as far as a track.
+
+[HP2Menu](https://github.com/lucylicious23/HP2Menu) loads the emitter through an extended list. See [snow](11-rendering-and-effects.md#snow).
+
+**Not confirmed.** An original snowfall controller has not been established. The restored snow spray has not been tested in the running game.
 
 The active vehicle system uses a general smoke emitter with ID 5. Forcing existing smoke effects is possible. Selectively disabling every original engine smoke source on an individual car remains unresolved.
 
@@ -553,7 +557,7 @@ The following table summarises the available evidence for the original systems a
 | Rain and lens drops | Particle and splatter systems | Tested in the game |
 | Wet road spray | `WetPaved` effects | Tested in the game |
 | Sun glow | Drawing function and resource references | Untested |
-| Snow spray | MPB definition | Not confirmed |
+| Snow spray | Complete MPB definition, missing from the loader's list | Untested |
 | Victory fireworks | Existing particle effects | Partly tested |
 | GameCube fog | Data and some readers | Not confirmed |
 | Developer switch controls | 77 identified flags | Untested as a complete feature |

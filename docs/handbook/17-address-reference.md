@@ -430,6 +430,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A8B80` | Support due check | Method | Time or 50% threshold |
 | `0x4A8BB0` | Backup request | `T(0)` | Request assistance. Used |
 | `0x4A8BF0` | Helicopter timing | Method | Schedule activation |
+| `0x4A8D00` | `AIChase::ReleaseHelicopter` | Method | Send helicopter away. Used |
 | `0x4A8C20` | Pursuit result | Method | Arrest or escape |
 | `0x4A8E90` | Arrest timer update | Method | Track arrest conditions |
 | `0x4A8F20` | Arrest speed check | `T(4)` | Compare speed |
@@ -569,6 +570,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x6D1E2C` | `g_cameraDirectors` | Pointer table | Two views. Used |
 | `0x6D1E3C` | `g_selectedDrivingCameraIds` | Table | Selected driving cameras |
 | `0x4380D0` | `Track::Track` | Constructor | Track object |
+| `0x4382A0` | `PersistentTrack::Load` | Method | Textures shared by all sections. Used |
 | `0x4389B0` | `Track::ReadDrivePathConfig` | Method | Lighting and nodes |
 | `0x4392C0` | `ConsoleObj_guess::vf03` | Method | Load track |
 | `0x4395B0` | `ConsoleObj_guess::vf05` | Method | Initial streaming window |
@@ -675,6 +677,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x41D390` | Screen effect ageing | Function | Splatter lifetime |
 | `0x41D470` | `CarParticle::DrawScreenEffects` | `C(4)` | Draw splatters |
 | `0x41D760` | `CarParticle::DrawViewport` | `C(4)` | Draw particles and create splatters |
+| `0x41DD60` | Square drawing | Function | Camera-facing particles by texture |
 | `0x41E3B0` | Streak drawing | Function | Movement triangles |
 | `0x41ED00` | `CarParticle::LoadDefinitions` | `C(0)` | Load MPB and INI definitions |
 | `0x41F500` | `Car::EmitContactParticles` | Method | Contact sparks |

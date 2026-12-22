@@ -472,6 +472,8 @@ The loader can also use `carfx.ini`. For example, the MPB includes `emitter_spar
 
 Subtracting 19 from 36 would therefore give an unreliable count of working unused effects.
 
+The list ends with an empty entry. Only two instructions refer to it, at `0x41EDC7` and `0x41EDD0`. Pointing them to a longer copy of the list loads further effects from the MPB file. HP2Menu loads `emitter_snow` this way, with the ID `0x41`.
+
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can trigger the 19 vehicle effects on a selected car, once or continuously.
 
 ## Particle definitions
@@ -572,6 +574,8 @@ The examined spark definition requests 30 particles with a lifetime of 20, no ti
 
 The `streaky` setting is at `Definition+0x64`.
 
+`CarParticle::DrawViewport` at `0x41D760` sorts the particles for every view. Definitions with a streak setting other than zero go to `0x41E3B0`. All others go to `0x41DD60`, which draws camera-facing squares, grouped by texture. For these, `Particle+0x24` is half the side length and `+0x30` is the rotation in full turns.
+
 The function at `0x41E3B0` draws a streak as a triangle. Its tip lies at the particle's previous position. Its base extends by the current particle size on either side of the new position.
 
 The renderer stores the previous position relative to the camera separately for each view at `Particle+0x58` and `Particle+0x64`.
@@ -667,6 +671,21 @@ The first implementation allowed up to 300 drops within the original 450-entry p
 The placement logic queries the ground and uses acoustic zone 4 to recognise many covered areas.
 
 Additional particles can enter the native splatter region behind the eye, producing droplets on the lens.
+
+### Snow
+
+The game contains no snow textures. None of the 5,566 examined resource files holds one.
+
+What does exist is the snow surface, the `emitter_snow` record and the weather option with the value *Snowing*. See [rain tyres and snow](15-cut-content.md#rain-tyres-and-snow).
+
+HP2Menu combines these parts:
+
+- Flakes are vehicle particles of the square type, placed like the rain. Fast passing flakes become short streaks.
+- The [loaded track textures](10-tracks-and-streaming.md#track-textures-in-memory) turn white step by step.
+- Grip moves towards the values of the `SNOW` surface.
+- The wheels emit `emitter_snow`.
+
+**Derived from the code.** The snow has not been tested in the running game.
 
 ### Time of day and storms
 

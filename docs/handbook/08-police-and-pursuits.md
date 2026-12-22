@@ -61,6 +61,21 @@ The normal initial target is one active speed trap. A human `PlayerCop` can redu
 
 A police force of several cars therefore need not have several officers waiting visibly on the road at the same time.
 
+### Which races get police
+
+`Race::CountParticipants` at `0x4FBD90` is slot 7 of the race class tables. It reads the police option at `GameRules+0xF4`. If the option is set, it provides eight officers. `Race::BuildCopSlots` at `0x4FCE00` makes the last two of them roadblock officers. A field of seven opponents is reduced to five.
+
+Free Run never has police because its screen, `FreeRunScreen::vf14` at `0x46C150`, always writes zero to that option.
+
+| Race class | Table entry of slot 7 |
+|---|---|
+| Free Run | `0x66447C` |
+| Single race | `0x664AB4` |
+
+Setting the option only while this function runs is enough to give these modes the normal police force, without changing the player's own selection.
+
+**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this path. A test in the running game is outstanding.
+
 ## Configuration
 
 Two main files control police behaviour.
@@ -635,6 +650,16 @@ The `AIHelicopter` object occupies `0x6B4` bytes. The projectile object occupies
 The activation path uses the road-based spawn search at `0x4CD1B0`. The recovered placement includes an additional height of 5.5 units and an initial speed of about 44.703 m/s.
 
 The helicopter must approach the target before attacking. The identified activation distance is 100.
+
+### Independence from the police force
+
+`HelicopterManager::Load` at `0x4B3D50` creates helicopters from objects of the track, in every game mode. The number of police cars plays no part.
+
+`AIHelicopter::Activate` at `0x4B1860` takes a pursuit object but only reads its target racer at `+0x2C`. The later flight and attack code reads the same field. `AIChase::ReleaseHelicopter` at `0x4A8D00` uses the helicopter pointer at `+0x30`.
+
+A small stand-in object with these two fields is therefore enough to fly a helicopter in a race without police. An end tick of zero at `Helicopter+0x674` removes the flight time limit. A race restart resets the helicopter, including its pursuit pointer.
+
+**Derived from the code.** A test in the running game is outstanding. The helicopter uses the AI random number generator, so calling it during a recorded race can make the replay diverge.
 
 ### Projectile prediction
 

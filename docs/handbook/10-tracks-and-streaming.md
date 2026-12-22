@@ -6,6 +6,7 @@
 - [Level and section files](#level-and-section-files)
 - [Logical nodes and physical sections](#logical-nodes-and-physical-sections)
 - [The track object](#the-track-object)
+- [Track textures in memory](#track-textures-in-memory)
 - [The streaming window](#the-streaming-window)
 - [Long-distance teleportation](#long-distance-teleportation)
 - [Ground cache](#ground-cache)
@@ -117,6 +118,8 @@ The constructor and field use identify this object as the track manager for the 
 | `+0x38+4×v` | Requested prefetch node |
 | `+0x40+v` | Streaming direction |
 | `+0x44+4×v` | Loading readiness |
+| `+0x5C` | Loaded `sky.fsh` |
+| `+0x60` | Loaded `track.fsh` |
 | `+0xA4` | Sun glow object |
 | `+0xA8` | Node records |
 | `+0x54A8+4×v` | Previous section buffer |
@@ -146,6 +149,34 @@ The embedded mesh begins at `Node+0x84`, equivalent to `T+0x12C+(2×nodeIndex+vi
 | `+0x4C` | Linked EAGL geometry |
 | `+0x84` | Mesh management |
 | `+0xA4` | Section glow manager |
+
+## Track textures in memory
+
+`PersistentTrack::Load` at `0x4382A0` loads the textures that all sections share. They stay in memory for the whole race.
+
+The FSH archive begins with `SHPI`. Its image count is at `+0x08`, and the entries with name and offset follow at `+0x10`. Each image has a chunk of type `0x69`, in which the renderer stores the marker `USED` and a pointer to its own texture record.
+
+| Texture record offset | Meaning |
+|---|---|
+| `+0x04` | Width |
+| `+0x08` | Height |
+| `+0x0C` | Mip levels |
+| `+0x14` | Format |
+| `+0x18` | Direct3D 8 texture |
+| `+0x2C` | Pixel data pointer |
+
+The examined track textures are DXT1 (`0x60`) or DXT3 (`0x61`) and contain one mip level.
+
+| Area | Textures in `track.fsh` |
+|---|---:|
+| Alpine | 240 |
+| Mediterranean | 179 |
+| Parkland | 205 |
+| Tropics | 542 |
+
+The textures are in the managed pool, so a plugin can lock and change them.
+
+**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. A test in the running game is outstanding.
 
 ## The streaming window
 
