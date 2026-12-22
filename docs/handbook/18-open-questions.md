@@ -132,6 +132,10 @@ The game also loads some `Ngc` settings. Whether they can supply a complete alte
 
 ## Track streaming
 
+### What do the remaining draw calls look like?
+
+About 40% of the draw calls in the `comp*.o` files do not match the [known layout](10-tracks-and-streaming.md#visible-geometry).
+
 ### Can the active window be enlarged?
 
 Increasing the far clip plane by a factor of four produced no visible improvement in the free camera.

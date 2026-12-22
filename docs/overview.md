@@ -115,6 +115,7 @@ The effects are derived from the code and have not been tested key by key.
 - **Pause menu.** The game offers replays in the end-of-race menu (*View Replay*). The pause menu contains a second entry, a "Quit To Replay" button with a working function and text in every language. The developers hid and disabled it.
 - **Screen droplets.** The particle engine can draw drops on the camera lens. No effect in the shipped data uses it.
 - **Wet asphalt.** The surface table has an entry for wet asphalt with its own spray and lower grip. No use of it was found in the tracks.
+- **Snow.** `particle.mpb` holds a complete snow effect, `emitter_snow`. Its name is missing from the list of effects the game loads, so it never appears. The surface table has ice and snow with about a tenth of the normal grip, and the lobby menu lists *Snowing*. No file contains a snow texture.
 - **Sun glow.** A drawing function for a sun glow exists, but no caller of it was found.
 - **Lobby options.** The multiplayer lobby menu has finished option lists for time of day and weather.
 

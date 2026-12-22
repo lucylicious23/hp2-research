@@ -80,6 +80,22 @@ The accompanying `.o` file contains visible geometry.
 
 Visible geometry and collision surfaces can differ substantially.
 
+### Visible geometry
+
+The `comp*.o` files in the track folders are [ELF objects](01-engine-structure.md#eagl-object-files). Their render methods contain lists of parameters for each draw call:
+
+1. The textures, as references to `EAGL::TAR` symbols at intervals of eight bytes. The symbol names contain the texture name.
+2. The vertex count and the position of the vertex data.
+3. The index count and the position of the index data.
+
+The indices have 16 bits and form triangle strips. Repeated indices join separate strips. Each vertex begins with its position as three `float` values. Colour and texture coordinates follow. Track vertices contain no normals.
+
+Common vertex sizes are 24, 32 and 40 bytes.
+
+This makes it possible to measure on which slopes each texture lies, and so to separate ground, road and rock without looking at the pictures.
+
+**Derived from the code.** A reader based on this description understands about 60% of the draw calls in the four areas. The remaining ones use a layout that has not been worked out.
+
 ## Logical nodes and physical sections
 
 The route through an environment uses logical nodes. Each node selects a physical compartment.
@@ -154,7 +170,7 @@ The embedded mesh begins at `Node+0x84`, equivalent to `T+0x12C+(2×nodeIndex+vi
 
 `PersistentTrack::Load` at `0x4382A0` loads the textures that all sections share. They stay in memory for the whole race.
 
-The FSH archive begins with `SHPI`. Its image count is at `+0x08`, and the entries with name and offset follow at `+0x10`. Each image has a chunk of type `0x69`, in which the renderer stores the marker `USED` and a pointer to its own texture record.
+The FSH archive begins with `SHPI`. Its image count is at `+0x08`, and the entries with name and offset follow at `+0x10`. Each image has a chunk of type `0x69`, found by `0x5E6E30`. On first use, `0x555410` writes the marker `USED` into it, followed by the renderer's own texture record of `0x38` bytes.
 
 | Texture record offset | Meaning |
 |---|---|
@@ -176,7 +192,7 @@ The examined track textures are DXT1 (`0x60`) or DXT3 (`0x61`) and contain one m
 
 The textures are in the managed pool, so a plugin can lock and change them.
 
-**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. A test in the running game is outstanding.
+**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35, which is still being tested, uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. A test in the running game is outstanding.
 
 ## The streaming window
 

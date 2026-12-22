@@ -310,7 +310,7 @@ The names suggest more specialised vehicle and surface effects.
 
 The surface table also includes ice and snow, both with a friction value of 0.10. No examined file contains a snow texture, so the snow never got as far as a track.
 
-[HP2Menu](https://github.com/lucylicious23/HP2Menu) loads the emitter through an extended list. See [snow](11-rendering-and-effects.md#snow).
+[HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35, which is still being tested, loads the emitter through an extended list. See [snow](11-rendering-and-effects.md#snow).
 
 **Not confirmed.** An original snowfall controller has not been established. The restored snow spray has not been tested in the running game.
 

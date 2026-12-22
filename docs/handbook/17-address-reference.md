@@ -157,7 +157,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4FBC40` | `Race::Reset` | `T(0)` | Clear lap fields |
 | `0x4FE850` | `Race::RegisterParticipant` | `T(24)` | Participant record |
 | `0x4FEBC0` | `Class_006648e8::vf30` | `T(12)` | Register lap. Used |
-| `0x4FEE00` | Arrest registration | `T(12)` | Record an arrest |
+| `0x4FEE00` | `Race::RegisterArrest` | `T(12)` | Record an arrest and apply the limit |
 | `0x4FEF20` | Escape registration | `T(12)` | Record an escape |
 | `0x5006C0` | `Race::FinishParticipant` | `T(4)` | Finish participant |
 | `0x5005B0` | `Race::GetRaceTime` | `T(0)` | Read race time |
@@ -495,7 +495,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4B3120` | `AIHelicopter::UpdateAttackFlight` | Method | Target movement and fall time |
 | `0x4B39A0` | Drop pattern | Method | Projectile movement |
 | `0x4B3AC0` | Drop check | Method | Timing and drop window |
-| `0x4B3D50` | Helicopter resource search | Method | Models and projectiles |
+| `0x4B3D50` | `HelicopterManager::Load` | Method | Models and projectiles |
 | `0x4B40C0` | Helicopter manager access | Function | Global instance |
 | `0x4B42B0` | Helicopter reservation | Method | Find free helicopter |
 | `0x4B47E0` | `HelicopterProjectile::HelicopterProjectile` | Constructor | Barrel object |
@@ -677,9 +677,11 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x41D390` | Screen effect ageing | Function | Splatter lifetime |
 | `0x41D470` | `CarParticle::DrawScreenEffects` | `C(4)` | Draw splatters |
 | `0x41D760` | `CarParticle::DrawViewport` | `C(4)` | Draw particles and create splatters |
-| `0x41DD60` | Square drawing | Function | Camera-facing particles by texture |
-| `0x41E3B0` | Streak drawing | Function | Movement triangles |
+| `0x41DD60` | `CarParticle::DrawBillboards` | Function | Camera-facing particles by texture |
+| `0x41E3B0` | `CarParticle::DrawStreaks` | Function | Movement triangles |
 | `0x41ED00` | `CarParticle::LoadDefinitions` | `C(0)` | Load MPB and INI definitions |
+| `0x555410` | `FSH::GetTextureRecord` | Function | Texture record behind the `USED` marker |
+| `0x5E6E30` | `FSH::FindInfoChunk` | Function | Chunk of type `0x69` |
 | `0x41F500` | `Car::EmitContactParticles` | Method | Contact sparks |
 | `0x41F830` | `Car::EmitExhaust` | Method | Emitter 13 |
 | `0x41F9B0` | `Car::EmitSurfaceParticles` | Method | Surface effects |

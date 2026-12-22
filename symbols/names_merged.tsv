@@ -211,6 +211,7 @@
 00413960	func	Class_0065d808::vf05	virtual slot 5 of Class_0065d808
 00413970	func	Class_0065d808::vf03	virtual slot 3 of Class_0065d808
 00413b90	func	Car::Car	writes Class_0065d844 vftable
+00414100	func	Vehicle::GetChaseMeter	cop_ai high: Returns the pursuit pointer plus 0x34
 00414160	func	Car::IsNonPlayerVehicle	codex/track high: Prueft AIPlayer und PlayerCop ueber Entity-Typ
 004141f0	func	Car::IsLocalControlled	codex/catalogue_extra high: ai_control: Identify player-style input processing
 00414220	func	Car::IsNetworkVehicle	codex/catalogue_extra high: ai_control: Check entity type 6
@@ -256,6 +257,8 @@
 0041d430	func	CameraSystem::InvalidateViewportState	codex/catalogue_extra medium: replay: Refresh state after camera stack changes
 0041d470	func	CarParticle::DrawScreenEffects	codex/catalogue_extra high: world_render: Draw screen-space splatter
 0041d760	func	CarParticle::DrawViewport	codex/catalogue_extra high: world_render: Process and draw visible car particles
+0041dd60	func	CarParticle::DrawBillboards	HP2Menu: draws camera-facing squares, grouped by texture
+0041e3b0	func	CarParticle::DrawStreaks	HP2Menu: draws particles whose definition has a streak setting
 0041ed00	func	CarParticle::LoadDefinitions	codex/catalogue_extra high: world_render: Load MPB and `carfx.ini
 0041f500	func	Car::EmitContactParticles	codex/catalogue_extra high: world_render: Sparks and collision effects
 0041f830	func	Car::EmitExhaust	codex/catalogue_extra high: world_render: Emit definition 13
@@ -644,6 +647,7 @@
 00453750	func	WCuffometer::WCuffometer	writes WCuffometer vftable
 00453840	func	WCuffometer::~WCuffometer	writes WCuffometer vftable
 004538f0	func	WCuffometer::vf21	virtual slot 21 of WCuffometer
+00453a40	func	HudCopMeter::Update	cop_ai high: Reads the pursuit level and the share of time left
 00453bd0	func	WCuffometer::vf17	virtual slot 17 of WCuffometer
 00453cc0	func	WCuffometer::vf13	virtual slot 13 of WCuffometer
 00453d50	func	ProgressBar::vf03	virtual slot 3 of ProgressBar
@@ -1579,10 +1583,29 @@
 004a8160	func	AI::FindModelIdByMask	codex/vehicle_lifecycle high: Erster passender Maskeneintrag
 004a84b0	func	AIChase::AIChase	writes Class_0066253c vftable
 004a8580	func	AIChase::SetPursuitLevelDuration	(level 1..5, seconds) - level 0 is silently ignored, so pursuitLevel_0_Duration has no effect
+004a85a0	func	AIChase::GetPursuitLevelDuration	cop_ai high: Reads the duration for levels 1 to 5 from the table
+004a85c0	func	AIChase::IsBustReady	cop_ai medium: Checks the target type and hold mode before an arrest is processed
+004a8600	func	AIChase::UpdateStartingPhase	cop_ai high: Moves from phase 1 to phase 2 after the start delay
+004a8640	func	AIChase::GetElapsedTicks	cop_ai high: Subtracts the start tick from the global tick
+004a8650	func	AIChase::IsActive	cop_ai high: Checks that the pursuit phase is not zero
+004a8660	func	AIChase::Start	cop_ai high: Sets up the target, level, timers and first officer
+004a8780	func	AIChase::Finish	cop_ai high: Removes the participants and releases the helicopter
+004a8890	func	AIChase::Reset	cop_ai high: Resets the pursuit fields and special resources
+004a8900	func	AIChase::AddCop	cop_ai high: Adds an officer, at most three, and sends the join callback
+004a8970	func	AIChase::OnSpeederEscaped	cop_ai high: Sets result 2 and deactivates the pursuit
+004a8b80	func	AIChase::ShouldDispatchSupport	cop_ai high: Checks half time, the backup delay and the processing flag
+004a8bb0	func	AIChase::RequestBackup	cop_ai high: Requests an officer with tactic 7 and places the car
+004a8bf0	func	AIChase::AssignHelicopter	cop_ai high: Stores the helicopter and its activation delay
+004a8c20	func	AIChase::SetResult	cop_ai high: Sets arrest or escape and notifies the participants
+004a8cb0	func	AIChase::ContainsCop	cop_ai high: Searches the participant list for an officer
+004a8d00	func	AIChase::ReleaseHelicopter	cop_ai high: Detaches the helicopter from the pursuit
 004a8d70	func	AIChase::vf00	virtual slot 0 of Class_0066253c
 004a8da0	func	AIChase::~AIChase	writes Class_0066253c vftable
 004a8e00	func	ChaseParticipant::ChaseParticipant	codex/cop_ai high: Initialisiert gemeinsame Chase-Schnittstelle
 004a8e60	func	ChaseParticipant::Reset	codex/cop_ai high: Loescht Chase-Zeiger Zaehler und Bust-Timer
+004a8e90	func	ChaseParticipant::UpdateBustTimer	cop_ai high: Updates the speed and close contact times
+004a8f20	func	ChaseParticipant::IsBelowBustSpeed	cop_ai high: Compares the speed with Cop.Bust.speed
+004a8f50	func	ChaseParticipant::HasBustTimerExpired	cop_ai high: Compares the elapsed ticks with Cop.Bust.time times 60
 004a8fb0	func	Class_0066255c::vf01	virtual slot 1 of Class_0066255c
 004a8fd0	func	Class_0066255c::vf03	virtual slot 3 of Class_0066255c
 004a9030	func	CopAI::GetStateName	state 0..8 -> name (jump table 0x4A9088)
@@ -1592,11 +1615,17 @@
 004a9390	func	AICop::AICop	writes Class_006625b0 vftable
 004a9440	func	AICop::vf03	virtual slot 3 of Class_006625b0
 004a9490	func	AICop::UpdateControls	codex/cop_ai high: Wrapper fuer Fahrzeugsteuerung
+004a94a0	func	AICop::HandleEvent	cop_ai high: Central event switch, jump table at 004a95a8
 004a95e0	func	AICop::UpdateState	codex/cop_ai high: Switch ueber CopState bei Offset 0x23c
 004a9680	func	AICop::UpdateWaitingControls	codex/cop_ai high: Verarbeitet Wartezeit SpeedTrap und Wiederzuweisung
+004a9890	func	AICop::IsNearActivePlayer	cop_ai high: Distance test with the spawn radius and freezeCops
+004a98c0	func	AICop::UpdateSpeedTrap	cop_ai high: Watches the location, handles boredom and looks for speeders
 004a9cd0	func	AICop::TryStartPursuit	codex/cop_ai high: ASM Slot E4 prueft Ziel und ruft Dispatcher auf
+004a9d10	func	AICop::OnChaseJoined	cop_ai high: Sends event 6 and connects the pursuit object
+004a9d80	func	AICop::OnChaseLeft	cop_ai high: Picks event 7 or 8 from the pursuit result
 004a9e00	func	AICop::vf55	virtual slot 55 of Class_006625b0
 004a9e30	func	AICop::PulloverAndWait	codex/cop_ai high: Sendet Event 12 und setzt Wartezeit
+004a9e50	func	AICop::DrawStateMarker	cop_ai high: Picks a colour from the officer state
 004a9fb0	func	AICop::OnCollision	codex/cop_ai high: Kollisionsverfolgung und Stun-Berechnung
 004aa0e0	func	AICop::vf36	virtual slot 36 of Class_006625b0
 004aa160	func	AICop::vf05	virtual slot 5 of Class_006625b0
@@ -1606,29 +1635,69 @@
 004aa300	func	AICop::vf52	virtual slot 52 of Class_006625b0
 004aa310	func	AICop::vf28	virtual slot 28 of Class_006625b0
 004aa330	func	AICopBase::AICopBase	writes Class_006626f0 vftable
+004aa440	func	Cop::GetPursuitTarget	cop_ai high: Reads the pursuit target at offset 0x2c
 004aa460	func	Cop::Reset	codex/cop_ai high: Reset von Fahrzeug und Chase-Schnittstelle
 004aa480	func	Cop::GetCopMeterThreshold	codex/cop_ai high: ASM Getter fuer 00699ab8
+004aa490	func	Cop::OnChaseResult	cop_ai high: Reacts to an arrest through slot 0x38
+004aa4f0	func	Cop::DetachFromChase	cop_ai high: Clears the pursuit link, siren flag and driving mode
+004aa530	func	Cop::AttachToChase	cop_ai high: Sets the pursuit link and raises the counter
 004aa570	func	AICopBase::vf05	virtual slot 5 of Class_006626f0
+004aa720	func	ChaseManager::ChaseManager	cop_ai high: Sets up the dispatcher and location managers
+004aa7c0	func	ChaseManager::~ChaseManager	cop_ai high: Destroys the embedded managers
 004aa880	func	ChaseManager::LoadSpikestrips	codex/vehicle_lifecycle high: Tailwrapper auf eingebetteten Strip-Manager
+004aa890	func	ChaseManager::Initialize	cop_ai high: Sets up locations and difficulty parameters
+004aa960	func	ChaseManager::Reset	cop_ai high: Resets all pursuit slots, officers and special objects
+004aaa80	func	ChaseManager::Shutdown	cop_ai high: Frees the location data and empties the pools
+004aab30	func	ChaseManager::GetActiveChase	cop_ai high: Checks for an index below two and an active pursuit
+004aabb0	func	ChaseManager::ActivateCop	cop_ai high: Activates an officer and raises the active count
+004aabe0	func	ChaseManager::DeactivateCop	cop_ai high: Deactivates an officer and sends event 3
+004ab090	func	ChaseManager::CanDeployRoadblock	cop_ai high: Checks the reservation, cars and spike strip
+004ab230	func	ChaseManager::SelectLevel3Strategy	cop_ai high: Four strategies for level 3
+004ab3b0	func	ChaseManager::SelectLevel4Strategy	cop_ai high: Four strategies with a second officer
+004ab520	func	ChaseManager::SelectLevel5Strategy	cop_ai high: Helicopter or roadblock with a second officer
+004ab6c0	func	ChaseManager::AssignBackupCop	cop_ai high: Finds an inactive officer and adds them to the pursuit
+004ab730	func	ChaseManager::ReleaseSpeedTrap	cop_ai high: Wrapper that releases a location
+004ab7c0	func	ChaseManager::CountFreeRoadblockCops	cop_ai high: Counts roadblock officers in state zero
+004ab7f0	func	ChaseManager::ReassignCop	cop_ai high: Deactivates a regular officer and assigns them again
+004ab860	func	ChaseManager::AssignSpeedTrap	cop_ai high: Picks a location, places the car and sends event 10
+004abaa0	func	ChaseManager::RegisterRegularCop	cop_ai high: Registers up to eight regular officers
+004abae0	func	ChaseManager::RegisterRoadblockCop	cop_ai high: Registers up to four roadblock cars
+004abda0	func	ChaseManager::UpdateChases	cop_ai high: Goes through both pursuits and their phases
+004ac0d0	func	ChaseManager::UpdateActiveChase	cop_ai high: Handles support, escape and arrest
+004ac630	func	ChaseManager::CompleteBustSequence	cop_ai high: Callback after the arrest sequence
+004ac6e0	func	ChaseManager::EndChase	cop_ai high: Releases the roadblock, ends the pursuit and lowers the count
 004acbe0	func	AIChase::LoadChaseDefs	reads AI\AIChaseDefs.ini: [chase] [roadblock] [helicopter] [cop stun]
+004ad480	func	ChaseManager::PositionBackupCops	cop_ai high: Places additional officers along the path
 004ad660	func	Class_006627f8::Class_006627f8	writes Class_006627f8 vftable
+004ad690	func	SpeedTrapLocation::IsAvailable	cop_ai high: Checks occupation and the reuse delay
 004ad6c0	func	copLocation::copLocation	writes copLocation vftable
 004ad720	func	Class_00662808::Class_00662808	writes Class_00662808 vftable
+004ad800	func	SpeedTrapManager::ReleaseByCop	cop_ai high: Clears the occupation and stores the release tick
 004ad850	func	Class_00662808::Class_00662808	writes Class_00662808 vftable
 004ad870	func	Class_006627f8::vf00	virtual slot 0 of Class_006627f8
 004ad890	func	copLocation::GetClassName	virtual slot 0 of copLocation
+004ad8d0	func	AICop::ComputePursuitRoute	cop_ai high: Finds direction, path and distance to the target
 004ada60	func	AICop::vf27	virtual slot 27 of Class_006625b0
+004adb60	func	AICop::TryWarpNearTarget	cop_ai high: Repositions with Cop.warpFrom and Cop.warpTo
+004adf90	func	AICop::UpdatePursuit	cop_ai high: Target movement, freeze, warp, stun and tactics
+004ae140	func	AICop::ComputePursuitControls	cop_ai high: Path choice, attack pattern, steering and speed
 004aebd0	func	Class_0066282c::Class_0066282c	writes Class_0066282c vftable
+004aec10	func	RoadblockLocation::Clear	cop_ai high: Sends event 7 and deactivates the spike strip
+004aed90	func	RoadblockLocation::HasTargetPassed	cop_ai high: Compares relative track sections
+004aede0	func	RoadblockLocation::PlaceCop	cop_ai high: Places up to two roadblock cars
+004af090	func	RoadblockLocation::PlaceSpikestrip	cop_ai high: Calculates the strip distance and moves the roadblock cars
 004af330	func	copRoadblockLocationManager::copRoadblockLocationManager	writes copRoadblockLocationManager vftable
 004af390	func	Class_00662838::Class_00662838	writes Class_00662838 vftable
 004af450	func	RoadblockManager::SelectLocation	codex/cop_ai high: Waehlt freien vorausliegenden Roadblock-Standort
 004af600	func	Class_00662838::Class_00662838	writes Class_00662838 vftable
+004af620	func	RoadblockManager::LoadLocations	cop_ai high: Creates the location array, element size 0x40
 004af720	func	copRoadblockLocationManager::GetClassName	virtual slot 0 of copRoadblockLocationManager
 004af730	func	copSpawnLocationManager::copSpawnLocationManager	writes copSpawnLocationManager vftable
 004af780	func	copSpawnLocationManager::copSpawnLocationManager	writes copSpawnLocationManager vftable
 004af7c0	func	copSpawnLocationManager::vf01	virtual slot 1 of copSpawnLocationManager
 004af800	func	SpeedTrapManager::SelectLocation	codex/cop_ai high: Vergleicht Standortbelegung Spielerdistanz und Streckenindex
 004afac0	func	SpeedTrapManager::ReserveNearestLocation	codex/cop_ai high: Reserviert freien Standort relativ zum Cop
+004afb60	func	SpeedTrapManager::LoadLocations	cop_ai high: Creates the location array, element size 0x28
 004afc30	func	copSpawnLocationManager::GetClassName	virtual slot 0 of copSpawnLocationManager
 004afc40	func	Class_00662868::Class_00662868	writes Class_00662868 vftable
 004afcd0	func	AI::Proto::vf63	virtual slot 63 of AI::Proto
@@ -1637,6 +1706,7 @@
 004afd50	func	AI::Proto::vf34	virtual slot 34 of AI::Proto
 004afd70	func	AI::Proto::vf37	virtual slot 37 of AI::Proto
 004afd90	func	AI::Proto::vf36	virtual slot 36 of AI::Proto
+004aff80	func	AIEntity::DistanceTo	cop_ai high: Reads the symmetric distance matrix of the entities
 004b04c0	func	AIEntityList::DestroyAll	codex/vehicle_lifecycle high: Virtueller Destruktor fuer alle Entities
 004b08b0	func	Class_006628ac::Class_006628ac	writes Class_006628ac vftable
 004b08d0	func	Class_006628ac::Class_006628ac	writes Class_006628ac vftable
@@ -1654,6 +1724,12 @@
 004b2550	func	AIHelicopter::UpdateFlight	codex/cop_ai high: Dispatcher der Flugzustaende
 004b2b60	func	AIHelicopter::vf33	virtual slot 33 of Class_00662918
 004b2ed0	func	AIHelicopter::vf27	virtual slot 27 of Class_00662918
+004b36d0	func	AIHelicopter::UpdateDeparture	cop_ai high: Flies away and deactivates outside the player radius
+004b39a0	func	AIHelicopter::ComputeDropVelocity	cop_ai high: Calculates the speed-dependent drop pattern
+004b3ac0	func	AIHelicopter::TryDropProjectile	cop_ai high: Checks time, height, free projectiles and series
+004b3d50	func	HelicopterManager::Load	cop_ai high: Finds the helicopters, rotors and projectiles of the track, in every game mode
+004b40c0	func	HelicopterManager::GetInstance	cop_ai high: Returns the static manager at 007031ac
+004b42b0	func	HelicopterManager::AcquireHelicopter	cop_ai high: Reserves the first free helicopter
 004b43a0	func	AIHelicopter::vf05	virtual slot 5 of Class_00662918
 004b43f0	func	AIHelicopter::vf45	virtual slot 45 of Class_00662918
 004b4400	func	AIHelicopter::vf40	virtual slot 40 of Class_00662918
@@ -1676,6 +1752,7 @@
 004b4960	func	HelicopterProjectile::vf12	virtual slot 12 of Class_00662b58
 004b49d0	func	AI::Proto::vf32	virtual slot 32 of AI::Proto
 004b4ab0	func	HelicopterProjectile::vf03	virtual slot 3 of Class_00662b58
+004b4ac0	func	HelicopterProjectile::Launch	cop_ai high: Activates a projectile and sets up its physics data
 004b5030	func	AI::Proto::vf30	virtual slot 30 of AI::Proto
 004b5270	func	AI::Proto::vf31	virtual slot 31 of AI::Proto
 004b52e0	func	HelicopterProjectile::vf14	virtual slot 14 of Class_00662b58
@@ -1766,6 +1843,8 @@
 004c0070	func	Perp::vf40	codex/catalogue_extra high: ai_control: Spike check and AIRacer driving
 004c00c0	func	Perp::vf43	virtual slot 43 of Class_00663080
 004c0100	func	Perp::vf44	virtual slot 44 of Class_00663080
+004c0160	func	Perp::OnChaseJoined	cop_ai high: Rolls the roadblock evasion and resets the damage
+004c01e0	func	Perp::AddBustDamage	cop_ai high: Adds damage and sets the arrest result at 1
 004c0270	func	Perp::OnCollision	codex/cop_ai high: Berechnet Schaden einer Kollision mit fuehrendem Cop
 004c0380	func	Perp::vf56	virtual slot 56 of Class_00663080
 004c0a90	func	Perp::vf58	virtual slot 58 of Class_00663080
@@ -1782,7 +1861,10 @@
 004c14c0	func	AIPlayer::vf40	virtual slot 40 of Class_00663730
 004c15f0	func	AIPlayer::vf43	codex/catalogue_extra high: ai_control: Player special pull-over command
 004c1620	func	AIPlayer::vf44	codex/catalogue_extra high: ai_control: Player special stop command
+004c1650	func	AIPlayer::OnChaseJoined	cop_ai high: Stores the pursuit and raises the pursuit counter
+004c1680	func	AIPlayer::OnChaseLeft	cop_ai high: Removes the pursuit and keeps the counter
 004c16b0	func	AIPlayer::vf37	virtual slot 37 of Class_00663730
+004c1770	func	AIPlayer::CanResetDuringPursuit	cop_ai high: Checks the distances to officers and spike strips
 004c18d0	func	AIPlayer::vf56	codex/catalogue_extra high: ai_control: Player-specific chase/status callback
 004c1980	func	PlayerCop::PlayerCop	writes Class_006632d0 vftable
 004c1ae0	func	PlayerCop::PlayerCop	writes Class_006632d0 vftable
@@ -1793,6 +1875,9 @@
 004c1e00	func	PlayerCop::ProcessTacticInput	codex/cop_ai high: Verarbeitet Zielwahl und drei Unterstuetzungsaktionen
 004c2050	func	PlayerCop::vf43	virtual slot 43 of Class_006632d0
 004c2070	func	PlayerCop::vf44	virtual slot 44 of Class_006632d0
+004c2090	func	PlayerCop::SelectPursuitTarget	cop_ai high: Filters targets by distance and viewing angle
+004c22f0	func	PlayerCop::RequestHelicopter	cop_ai high: Checks the allowance and reserves a helicopter
+004c2440	func	PlayerCop::RequestRoadblock	cop_ai high: Picks a formation and starts the roadblock delay
 004c2800	func	PlayerCop::vf05	virtual slot 5 of Class_006632d0
 004c2900	func	AI::Proto::vf14	virtual slot 14 of AI::Proto
 004c2960	func	Class_00662f00::Class_00662f00	writes Class_00662f00 vftable
@@ -1801,6 +1886,9 @@
 004c2b80	func	Racer::UpdateControls	codex/catalogue_extra high: ai_control: Update progress before driving
 004c2bb0	func	Class_00662f00::vf37	virtual slot 37 of Class_00662f00
 004c2c20	func	Racer::UpdateRaceProgress	codex/track high: Erkennt Linienueberquerungen und meldet Runden an Race
+004c2f10	func	Racer::HasPursuitImmunity	cop_ai high: Checks GracePeriod and the collision immunity
+004c2fc0	func	Racer::CheckSpikestripContact	cop_ai high: Handles wheel hits and tyre states
+004c3160	func	Racer::ClassifyCopThreat	cop_ai high: Checks the position-dependent threat radius
 004c31e0	func	AIRacer::AIRacer	writes Class_00662db8 vftable
 004c3350	func	AIRacer::AIRacer	writes Class_00662db8 vftable
 004c3400	func	AIRacer::vf12	virtual slot 12 of Class_00662db8
@@ -1845,9 +1933,14 @@
 004c71f0	func	Spikestrip::vf01	virtual slot 1 of Class_00663638
 004c7210	func	Spikestrip::vf02	virtual slot 2 of Class_00663638
 004c7230	func	Spikestrip::UpdateCorners	codex/vehicle_lifecycle high: Kontaktgeometrie berechnen
+004c7330	func	Spikestrip::Deactivate	cop_ai high: Clears the active flag and the roadblock link
 004c7390	func	Spikestrip::Place	codex/vehicle_lifecycle high: Transformation und Bodenanpassung
+004c7430	func	Spikestrip::TestWheelContacts	cop_ai high: Geometric contact test with four tyre bits
 004c7760	func	Spikestrip::vf03	virtual slot 3 of Class_00663638
+004c77c0	func	SpikestripManager::Load	cop_ai high: Creates up to two strip controllers
 004c7920	func	SpikestripManager::Reset	codex/vehicle_lifecycle high: Body-Verbindung und Parkzustand
+004c7a50	func	SpikestripManager::HasFreeStrip	cop_ai high: Checks for a free spike strip
+004c7a80	func	SpikestripManager::AcquireStrip	cop_ai high: Reserves and activates a free spike strip
 004c7b00	func	Spikestrip::TryAlignToGround	codex/vehicle_lifecycle high: Boden und Orientierung anpassen
 004c7d00	func	Spikestrip::vf05	virtual slot 5 of Class_00663638
 004c7ef0	func	AISystem::UpdateRacerRanking	codex/track high: Sortiert Fortschrittswerte und schreibt Rang nach +240
@@ -1855,6 +1948,7 @@
 004c8110	func	AISystem::AISystem	ctor of AI::System (0x14A9C bytes, g_Game+0x4C)
 004c81e0	func	GameSubsystem::GameSubsystem	writes Invalid_guess vftable
 004c8270	func	AISystem::Initialize	loads AIChaseDefs.ini, creates AI::EntityList, AI::RegisterProtos, handles -aicopswin/-aicarsnochase/-car/-skin
+004c84f0	func	AISystem::LoadRaceTuning	cop_ai high: Reads racetune.ini including all CopMode values
 004c8b10	func	AISystem::vf02	virtual slot 2 of AI_AINetCarProto_guess
 004c8bd0	func	AISystem::InitializeRace	codex/cop_ai high: Erzeugt Rennteilnehmer und initialisiert Dispatcher
 004c91a0	func	AISystem::ShutdownRace	codex/cop_ai high: ASM Dispatcher-Shutdown und Entity-Destruktion
@@ -1863,8 +1957,10 @@
 004c98f0	func	AISystem::CreateAIPlayer	codex/vehicle_lifecycle high: Lokaler Spieler-Creator
 004c9ae0	func	AISystem::CreateNetCar	codex/vehicle_lifecycle high: Netzwerkpfad aus GameRules Slot plus vier
 004c9db0	func	AISystem::CreateOfflineRacerOrPerp	codex/vehicle_lifecycle high: Tatsaechlicher lokaler AI-Racer-Creator
+004ca0e0	func	AISystem::CreateCop	cop_ai high: Creates a PlayerCop or AICop and registers it
 004ca410	func	AISystem::CreateTrafficFromPrototypes	codex/vehicle_lifecycle medium: Alternativer Traffic-Creator ohne direkten Aufrufer
 004ca580	func	AISystem::ResetRace	codex/cop_ai high: Setzt Entities Dispatcher und Update-Scheduler zurueck
+004ca610	func	AISystem::IsNearActivePlayer	cop_ai high: Checks the distance to at most two active players
 004ca7f0	func	AISystem::GetPrimaryPlayerCar	codex/catalogue_extra high: replay: Resolve primary AI-selected player car
 004ca860	func	AISystem::RenderVehicles	codex/vehicle_lifecycle high: Aktive Fahrzeug-Entities pro Viewport
 004ca9a0	func	AISystem::RenderVehicleSecondaryPass	codex/vehicle_lifecycle high: Zweiter Renderdurchlauf
@@ -1921,6 +2017,8 @@
 004cce60	func	AIEntity::GetLateralPosition	codex/catalogue_extra high: ai_control: Calculate normalized road displacement
 004ccf60	func	AIEntity::GetRoadAlignment	codex/catalogue_extra high: ai_control: Calculate heading alignment
 004ccfe0	func	AIEntity::GetSignedPathSpeed	codex/track high: Projiziert Geschwindigkeit auf Pfadtangente
+004cd060	func	AICar::ApplyStopControls	cop_ai high: Brakes and steadies a stopped car
+004cd1b0	func	AIEntity::FindSpawnPointAlongPath	cop_ai high: Finds a path point by path and player distance
 004cd380	func	Class_00663974::Class_00663974	writes Class_00663974 vftable
 004cd3f0	func	Class_00663974::~Class_00663974	writes Class_00663974 vftable
 004cd880	func	Class_00663974::vf00	virtual slot 0 of Class_00663974
@@ -1955,6 +2053,8 @@
 004cf610	func	Class_006639b8::Class_006639b8	writes Class_006639b8 vftable
 004cf650	func	Sim::ResetLevel	codex/track high: Ruft Game-Reset und Simulationszeitreset auf
 004cf7a0	func	Game::Run	top-level loop: stats.ini, intro movies, frontend <-> race blocks
+004cfce0	func	AIRandom::NextFloat	cop_ai high: Pseudo-random value from the lower 16 bits
+004cfdb0	func	AIRandom::NextUInt	cop_ai high: Shared random generator of the pursuit strategies
 004cfe60	func	AIRandom::Seed	codex/catalogue_extra high: replay: Initialize six AI RNG words
 004cff50	func	Sim::ResetClocks	codex/track high: Setzt SimTick RaceClock und RaceStarted zurueck
 004cffd0	func	Sim::Pause	codex/catalogue_extra high: replay: Set simulation paused
@@ -2290,6 +2390,7 @@
 004feb10	func	Race::ConsumeTacticQuota	codex/vehicle_lifecycle medium: Taktikkontingente fuer Backup Helicopter und Roadblock
 004feba0	func	Race::RefundTacticQuota	codex/vehicle_lifecycle medium: Rueckgabe nicht verwendeter Taktik
 004febc0	func	Class_006648e8::vf30	virtual slot 30 of Class_006648e8
+004fee00	func	Race::RegisterArrest	HP2Menu: counts an arrest and ends the race for the participant above the limit GameRules+0x8D8
 004fefc0	func	Race::GetLiveRank	codex/track high: Vergleicht kontinuierlichen Rennfortschritt
 004ff340	func	Race::HasPendingHumanRacer	codex/track high: Prueft finale Platzierungsmatrix aktiver Spieler
 004ff5c0	func	Race::ApplyProfileRewards	codex/catalogue_extra medium: replay: Apply applicable profile rewards
@@ -2718,6 +2819,7 @@
 00550800	func	EAGL::RegisterRenderConstants	codex/catalogue_extra high: world_render: Register rendering constants including fog
 00551e20	func	EAGL::RegisterSymbol	(name, address): exposes engine globals to the ELF .o DynamicLoader
 00553410	func	SkidSystem::SkidSystem	ctor, called right after Memory::Alloc tag "SkidSystem" in Game::Game
+00555410	func	FSH::GetTextureRecord	HP2Menu: returns the 0x38 byte texture record behind the USED marker, creates it on first use
 00555780	func	TextureBinding::SetSource	codex/catalogue_extra high: world_render: Manage shared texture resource
 00559f20	func	RenderContext::SetFogEnabled	codex/catalogue_extra high: world_render: Change fog enable
 00559f60	func	RenderContext::SetFogTableMode	codex/catalogue_extra high: world_render: Change table mode
@@ -3517,6 +3619,7 @@
 005c3830	func	Class_00663bf0::vf01	virtual slot 1 of Class_00663bf0
 005c5b23	func	Class_0066c6c0::~Class_0066c6c0	writes Class_0066c6c0 vftable
 005c5b4c	func	Class_0066c6c0::vf00	virtual slot 0 of Class_0066c6c0
+005e6e30	func	FSH::FindInfoChunk	HP2Menu: finds the chunk of type i (0x69) with flag 0x10 in a texture entry
 005fcb30	func	Memory::GetFreeClassBytes	codex/vehicle_lifecycle high: Freier Speicher einer Speicherklasse
 005ff310	func	Vector3::Distance	codex/catalogue_extra high: replay: Euclidean distance in ST0
 005ff3d0	func	Math::SinTurns	HP2Menu (Claude): sin(2*pi*x): the game's angles are in turns
@@ -3830,6 +3933,7 @@
 0065d844	data	g_vftable_Car	codex/vehicle_lifecycle high: Car-Vtable
 0065d848	data	Class_0065d848::vftable	recovered vtable, 1 slots
 0065d93c	data	CarManager::vftable	recovered vtable, 9 slots
+0065d978	data	g_vehicleEmitterList	HP2Menu: 19 rows of 0x10 bytes plus an empty one; emitter_snow is not in it
 0065dce8	data	VehicleManager::vftable	recovered vtable, 9 slots
 0065dd0c	data	Class_0065dd0c::vftable	recovered vtable, 6 slots
 0065dd34	data	Class_0065dd34::vftable	recovered vtable, 6 slots

@@ -64,7 +64,7 @@ The decompiler output itself is not published. With the symbol tables here, you 
 - **Replays re-simulate the race.** The game records each player's driving command 30 times a second, with one coordinate for a sync check, and plays a replay back by simulating the race again.
 - **Developer switches.** 77 command-line switches; 36 still have code behind them, and the names of the other 41 hint at removed features such as split screen and playing as a cop.
 - **Hidden settings.** INI keys that the game reads but no shipped file sets, for example `freezeCops`.
-- **Cut content.** Three emergency vehicles, about 209 minutes of indexed speech without audio, a hidden replay button in the pause menu, an unused wet asphalt surface and a screen droplet effect that no shipped effect uses.
+- **Cut content.** Three emergency vehicles, about 209 minutes of indexed speech without audio, a hidden replay button in the pause menu, an unused wet asphalt surface, a complete snow effect that the game never loads and a screen droplet effect that no shipped effect uses.
 - **Bugs in the original.** The PC car loader writes the anti-roll bar values into the anti-dive and anti-squat fields, so the anti-roll bars stay at zero.
 
 The [overview](docs/overview.md) sums up the research. The [handbook](docs/handbook/README.md) has the detail.

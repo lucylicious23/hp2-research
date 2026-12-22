@@ -472,7 +472,7 @@ The loader can also use `carfx.ini`. For example, the MPB includes `emitter_spar
 
 Subtracting 19 from 36 would therefore give an unreliable count of working unused effects.
 
-The list ends with an empty entry. Only two instructions refer to it, at `0x41EDC7` and `0x41EDD0`. Pointing them to a longer copy of the list loads further effects from the MPB file. HP2Menu loads `emitter_snow` this way, with the ID `0x41`.
+The list ends with an empty entry. Only two instructions refer to it, at `0x41EDC7` and `0x41EDD0`. Pointing them to a longer copy of the list loads further effects from the MPB file. HP2Menu 0.35 loads `emitter_snow` this way, with the ID `0x41`.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can trigger the 19 vehicle effects on a selected car, once or continuously.
 
@@ -678,7 +678,7 @@ The game contains no snow textures. None of the 5,566 examined resource files ho
 
 What does exist is the snow surface, the `emitter_snow` record and the weather option with the value *Snowing*. See [rain tyres and snow](15-cut-content.md#rain-tyres-and-snow).
 
-HP2Menu combines these parts:
+HP2Menu 0.35, which is still being tested, combines these parts:
 
 - Flakes are vehicle particles of the square type, placed like the rain. Fast passing flakes become short streaks.
 - The [loaded track textures](10-tracks-and-streaming.md#track-textures-in-memory) turn white step by step.

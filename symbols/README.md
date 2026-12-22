@@ -15,7 +15,7 @@ The comment field of each name says where it came from.
 
 | File | Contents |
 |---|---|
-| `names_merged.tsv` | About 5,000 names for functions and data: `address`, `func` or `data`, `name` (`Class::Method` allowed), `comment` |
+| `names_merged.tsv` | About 5,100 names for functions and data: `address`, `func` or `data`, `name` (`Class::Method` allowed), `comment` |
 | `missing_funcs.tsv` | Function entries that Ghidra's analysis misses: `address`, `missing` or `inside`, `containing function`, `sources` (vtable slots, pointer tables). Only `missing` rows are used. |
 | `classes.tsv` | 464 recovered vtables: `vtable`, `slots`, `parent`, `name candidates`, `constructors/destructors`, `members` |
 | `ghidra/HP2Fixup.java` | Creates the missing functions from `missing_funcs.tsv` |

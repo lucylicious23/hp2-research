@@ -74,7 +74,7 @@ Free Run never has police because its screen, `FreeRunScreen::vf14` at `0x46C150
 
 Setting the option only while this function runs is enough to give these modes the normal police force, without changing the player's own selection.
 
-**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) uses this path. A test in the running game is outstanding.
+**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35, which is still being tested, uses this path.
 
 ## Configuration
 
@@ -397,6 +397,10 @@ The active pursuit update at `0x4AC0D0` checks whether the target is slow enough
 
 The speed setting is `Cop.Bust.speed`. The active caller converts the target's speed to mph before comparing it with the threshold, despite the unit suggested by the configuration comment.
 
+### Number of arrests
+
+`GameRules+0x8D8` holds the permitted number of arrests. `0x5035E0` counts them for each participant. `0x4FEE00` then compares the count with the limit. A player above the limit is finished through `Race::FinishParticipant`, which ends the race for them.
+
 ### Arrest sequence
 
 | Address | Purpose |
@@ -659,7 +663,7 @@ The helicopter must approach the target before attacking. The identified activat
 
 A small stand-in object with these two fields is therefore enough to fly a helicopter in a race without police. An end tick of zero at `Helicopter+0x674` removes the flight time limit. A race restart resets the helicopter, including its pursuit pointer.
 
-**Derived from the code.** A test in the running game is outstanding. The helicopter uses the AI random number generator, so calling it during a recorded race can make the replay diverge.
+**Derived from the code.** HP2Menu 0.35 uses this path. A test in the running game is outstanding. The helicopter uses the AI random number generator, so calling it during a recorded race can make the replay diverge.
 
 ### Projectile prediction
 
