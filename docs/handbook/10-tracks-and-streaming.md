@@ -151,7 +151,9 @@ After a part has been drawn, these globals still describe it.
 | `0x8465B8` | Projection matrix |
 | `0x846638` | View matrix × projection matrix |
 
-**Derived from the code.** The mixes were read from the shader programs in `EAGL\eaglrm.o` and checked in a separate Direct3D 8 program with four tracks of the game. HP2Menu 0.37 draws lit parts a second time from this information.
+**Derived from the code.** The mixes were read from the shader programs in `EAGL\eaglrm.o` and checked in a separate Direct3D 8 program with four tracks of the game. HP2Menu 0.38 draws lit parts a second time from this information.
+
+Where a part with a shade picture meets a part without one, the baked vertex colours match only if the shade counts as white. This was measured on about 19,000 vertex pairs on the tracks of all four areas. A mod that fades the painted shade out has to fade it to white. Fading it to the average of the picture leaves dark patches with straight edges.
 
 ## Logical nodes and physical sections
 

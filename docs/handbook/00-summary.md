@@ -95,7 +95,7 @@ See [the tyre templates](05-driving-physics.md#tyre-templates).
 
 The vehicle renderer has a working light group for headlights. The normal update explicitly switches it off.
 
-Two cars already have suitable headlight definitions. Another eight have the necessary attachment points.
+Two cars already have suitable headlight definitions. Another eight have the necessary attachment points. The rear light points exist on all 41 car models, but traffic has no light definitions, so it never shows brake lights.
 
 **Tested in the game.** The original glows can serve as headlights and can flash when the horn sounds.
 

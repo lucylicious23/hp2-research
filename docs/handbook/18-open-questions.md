@@ -181,7 +181,7 @@ Duplicating a loaded vehicle and loading an arbitrary new model during a race re
 
 ### Do 24 vehicles run stably?
 
-The game itself never uses more than 16, because of its [model pool](04-vehicles.md#the-model-pool-is-the-first-limit). Nine values enlarge that pool. Whether geometry cache, memory and frame rate hold up with a full field still needs a test.
+The game itself never uses more than 16, because of its [model pool](04-vehicles.md#the-model-pool-is-the-first-limit). Nine values enlarge that pool. A free run with twelve police cars works in HP2Menu. Whether geometry cache, memory and frame rate hold up with a full field still needs a test.
 
 ### Can a pursuit hold more than three officers?
 
@@ -225,7 +225,7 @@ The game contains names for nine officer states. Complete ordinary entry paths f
 
 ### Can a wrecked officer leave a pursuit?
 
-The game measures every impact of a police car and has a damage calculation for AI fugitives. It has no function for removing one officer. The steps for doing it from a mod are known now, see [Taking one officer out of a pursuit](08-police-and-pursuits.md#taking-one-officer-out-of-a-pursuit). HP2Menu 0.37 uses them, but nobody has tried it in the game yet.
+The game measures every impact of a police car and has a damage calculation for AI fugitives. It has no function for removing one officer. The steps for doing it from a mod are known now, see [Taking one officer out of a pursuit](08-police-and-pursuits.md#taking-one-officer-out-of-a-pursuit). HP2Menu 0.37 uses them, and they work in the game.
 
 ### How exactly is the threat radius reduced?
 
@@ -241,7 +241,7 @@ Backup, roadblocks and helicopters can be requested successfully. The remaining 
 
 ### Can arbitrary spike strips use the original hit logic?
 
-The original strips rely on a roadblock location reference. The contact test only checks that the reference is set, so a small substitute object may be enough. HP2Menu 0.37 places strips this way. This needs a test in the game.
+The original strips rely on a roadblock location reference. The contact test only checks that the reference is set, so a small substitute object may be enough. HP2Menu 0.37 places strips this way, and they work.
 
 ### Can AI speed be controlled independently?
 

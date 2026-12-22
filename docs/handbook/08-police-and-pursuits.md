@@ -221,7 +221,19 @@ The signed speed means that reversing uses the minimum radius even when the reve
 
 A collision with a police car can initiate a chase independently of normal radar detection. This path also processes collision consequences during a pursuit and police stun.
 
-`CarManager::UpdateActiveCars` at `0x41C430` calls virtual slot `+0x94` of the driver for every physically active car that has registered an impact. The argument describes the impact: element 0 is the other body, or zero for a wall or the track, element 1 the impulse, element 12 the type of the other object (2 for a car) and element 14 the mass. Element 1 divided by element 14 gives the change of speed.
+`CarManager::UpdateActiveCars` at `0x41C430` calls virtual slot `+0x94` of the driver for every physically active car that has registered an impact. The argument describes the impact.
+
+The record is part of the physics body, at `+0x25C`. `Physics::ResolveBodyPairImpulse` at `0x4D1290` and `Physics::ResolveWorldImpulse` at `0x4D08A0` fill it.
+
+| Element | Body offset | Meaning |
+|---:|---|---|
+| 0 | `+0x25C` | Other body, 0 for the track |
+| 1 | `+0x260` | Impulse |
+| 12 | `+0x28C` | 1 track, 2 another body |
+| 14 | `+0x294` | Mass of the pair, m1 × m2 / (m1 + m2). Against the track it is the mass of the car. |
+| 15 to 17 | `+0x298` | Direction of the contact |
+
+Element 1 divided by element 14 is therefore the speed at which the two bodies meet, not the speed the car loses. For a road sign that is the full speed of the car, although the car hardly slows down. The change of speed of the car itself is element 1 divided by its own mass at body `+0x20`.
 
 `AICop::OnCollision` ignores walls and every vehicle other than its own target. The measurement itself is still available for them.
 
@@ -478,7 +490,7 @@ For the player an arrest normally ends the race: when the number of arrests reac
 
 The scene is running while the byte at `0x7033E4` is set. A mod can clean up when it goes from 1 to 0.
 
-**Tested in the game.** The leftovers were seen in a free run with police. The clean-up is not tested yet.
+**Tested in the game.** The leftovers were seen in a free run with police. HP2Menu 0.37 cleans them up this way.
 
 ## Damage to AI fugitives
 
@@ -659,7 +671,9 @@ The long side of a strip is its local x axis. `0x4AF090` lines it up nose to tai
 
 Only racers and the player are tested against strips. Police cars drive over them without damage. The contact function works for them too if a mod calls it.
 
-**Not confirmed.** A small substitute object at `+0x11C` should make a freely placed strip work. HP2Menu 0.37 does it this way, but it has not been tested in the game yet.
+A police car keeps a flat tyre for the rest of the race. Only racers get their tyres back through `TyreMask::Clear` at `0x4290A0`. The original does not need more, because strips never damage police cars. A mod that lets them do so has to repair the tyres when the game uses the car again.
+
+**Tested in the game.** A small substitute object at `+0x11C` makes a freely placed strip work. HP2Menu 0.37 lays strips this way.
 
 ## Helicopters
 
@@ -813,7 +827,7 @@ A stopped officer, driving mode 4, runs `AICop::UpdateWaitingControls` at `0x4A9
 
 `ChaseManager::AssignBackupCop` at `0x4AB6C0` only takes officers in state 0, so such a wreck is not called as backup.
 
-**Derived from the code.** HP2Menu 0.37 uses this for police cars that can be wrecked. It has not been tested in the game yet.
+**Tested in the game.** HP2Menu 0.37 uses this for police cars that can be wrecked.
 
 ## Playing as a police officer
 

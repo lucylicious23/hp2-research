@@ -376,7 +376,36 @@ The F50's `lightglow4` has a size of about 0.2 metres and alpha 128. This makes 
 
 The horn bit `0x200` can briefly enable or brighten the headlight group.
 
-Other models lack confirmed matching attachment points. Original headlight bones alone cannot provide universal support.
+Other models have no headlight bones, so the original light groups alone cannot provide universal support.
+
+### Lamps for every car
+
+The bones for the rear are complete: all 41 car models have `LIGHT_TAIL_LEFT1` and `LIGHT_TAIL_RIGHT1`, bones 25 and 27, traffic included. Bones 26 and 28 mark a second pair on some of them. The 17 traffic models have no light definitions at all. Their controller holds a definition count of zero, and `VehicleGlow::Draw` returns at once. That is why traffic never shows brake lights in the PC version.
+
+The lamp function itself does not need a light group. `Glow::DrawVehicle` at `0x540AC0` takes a definition, the camera director, the orientation of the car at `M+0xF40`, a position in the world and a direction.
+
+| Step | How |
+|---|---|
+| Position | A point in the space of the model, multiplied by the matrix at `M+0x3A0`. The front of a model is at negative z. |
+| Direction | `(0, 0, 1)` for the front, `(0, 0, -1)` for the rear, table at `0x693380` |
+| Before the first lamp | `0x55CC70` on the object at `0x83EF78` with the controller as argument, then `0x5575C0` with 0 on the object at `0x722C04` |
+| After the last lamp | `0x5575C0` with 1 |
+
+More fields of a definition:
+
+| Definition offset | Meaning |
+|---|---|
+| `+0x00` | Flash frequency, 0 for a steady light |
+| `+0x04` | Scale |
+| `+0x14` | Corners of the quad. The function draws corners 0, 1, 2 and 2, 3, 0. |
+| `+0x74` | Six texture coordinates |
+| `+0xDC` | Picture |
+| `+0xE0` | Red, green, blue |
+| `+0xE4` | Fade with the viewing angle. The quad then stands fixed on the car. |
+
+`VehicleGlow::Draw` is called from one place only, `0x42C02B`, and runs for every visible car.
+
+**Derived from the code.** The places of the tail lamps were read from the skeleton files and checked on pictures of all models. HP2Menu 0.38 draws headlights, tail lights and brake lights for all cars this way. It has not been tested in the game yet.
 
 ### Police lights and siren
 
