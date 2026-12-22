@@ -192,7 +192,7 @@ The examined track textures are DXT1 (`0x60`) or DXT3 (`0x61`) and contain one m
 
 The textures are in the managed pool, so a plugin can lock and change them.
 
-**Derived from the code.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35, which is still being tested, uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. A test in the running game is outstanding.
+**Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) 0.35 uses this to turn ground, road, rock and tree textures white for its snow. The recolouring was checked with the texture files of all four areas, including the exact restoration. In the game the snow keeps a tint, because the light baked into the vertex colours still multiplies the white textures.
 
 ## The streaming window
 

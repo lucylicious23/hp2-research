@@ -516,7 +516,9 @@ Water and wet asphalt use spray. `DIRT` and `CombedDirt` use emitter 1 for dust.
 
 The wet asphalt material appears to receive little or no use in the examined tracks.
 
-**Tested in the game.** [HP2Menu's weather system](https://github.com/lucylicious23/HP2Menu) borrows spray from material 14 for hard surfaces with a friction value of at least 0.85 and no existing spray. Its wet-road setting also reduces grip, by about 8% in rain and 11% in a storm. The observed grip difference is fairly small.
+**Tested in the game.** [HP2Menu's weather system](https://github.com/lucylicious23/HP2Menu) borrows spray from material 14 for hard surfaces with a friction value of at least 0.85 and no existing spray. Its wet-road setting in version 0.35 also lowers the two friction values, by about 8% in rain and 11% in a storm. In the game this is hardly noticeable.
+
+**Derived from the code.** The friction value only sets the upper limit of the tyre force (`Wheel::LimitCombinedForce`, `0x427C50`). `TyreSpec::CalculateLateralForce` at `0x423F30` grows more slowly than the wheel load, and downforce adds load with speed. At speed the tyre therefore rarely reaches the limit. A recalculation with the Ferrari 360's values gives 1 to 2% less cornering grip for the 8% lower friction. Surfaces with much lower friction, such as ice at 0.10, are clearly felt because their limit lies below the tyre curve.
 
 ## Brakes and ABS
 

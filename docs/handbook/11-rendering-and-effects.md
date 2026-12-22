@@ -678,14 +678,14 @@ The game contains no snow textures. None of the 5,566 examined resource files ho
 
 What does exist is the snow surface, the `emitter_snow` record and the weather option with the value *Snowing*. See [rain tyres and snow](15-cut-content.md#rain-tyres-and-snow).
 
-HP2Menu 0.35, which is still being tested, combines these parts:
+HP2Menu 0.35 combines these parts:
 
 - Flakes are vehicle particles of the square type, placed like the rain. Fast passing flakes become short streaks.
 - The [loaded track textures](10-tracks-and-streaming.md#track-textures-in-memory) turn white step by step.
 - Grip moves towards the values of the `SNOW` surface.
 - The wheels emit `emitter_snow`.
 
-**Derived from the code.** The snow has not been tested in the running game.
+**Tested in the game.** All four parts work. The grip change is hardly noticeable at speed, and the baked track light tints the white textures.
 
 ### Time of day and storms
 
