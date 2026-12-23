@@ -473,13 +473,21 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Police cars (`0x225078`, `0x224A20`).** One car follows the player. From the second star on it can be two, but only with two racers or fewer in the race. When one is gone, the next is parked beside the road 10 seconds later, at least 250 m ahead. It joins when the player passes within 45 m.
 
-**Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
+**Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. Every police car weighs 1.5, 1.75 or 2 tonnes there, whatever the model (`0x31C5B8`), so the limits are a loss of 27, 34 or 38 m/s. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
 
 **Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15. Cars above 769 kg get only 769 kg divided by their weight of it (`0x1D8318`).
 
 **Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
 
-**Map (`0x1BADE8`).** It shows every police car in a pursuit, whoever it is after, and also roadblocks and the helicopter. Police cars that are parked or on patrol are not on it. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
+**Map (`0x1BADE8`).** It shows every police car in a pursuit, whoever it is after, and also roadblocks and the start line, each as a bar across the road. Police cars that are parked or on patrol are not on it, and neither is the helicopter. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
+
+**Roadblocks (`0x226478`, `0x24FB78`).** A roadblock is put together from a list of parts: a gap on either side, police cars, a strip, and up to ten posts three metres apart. The posts are called `CS_RoadBlock_Barrel` but weigh 10 tonnes each (`0x24F0A8`). The PC version has no model for them; its only loose road objects on every track are the helicopter's barrels and the spike strip.
+
+**Radar (`0x2274A8`).** It looks 250 m ahead and shows the nearest police car as `(250 − distance) / 250`, in eleven steps of which ten are drawn. The first segment lights up at 227 m.
+
+**Radio (`0x209FF8`, `0x20A2E8`, `0x20C770`).** The PlayStation 2 version does not queue lines, it holds a conversation. A state machine with 25 states knows which answer belongs to which line, and an answer always comes directly after its line. New messages wait in a ring of two; when it is full, they are dropped at once. The PC version sends a whole exchange (crackle, line, answer, crackle) into a stream queue, and only the free places in that queue limit it, so lines can come long after the event. `Speech+0x18` counts the pieces, not the messages.
+
+**Arrows for cars behind (`0x17C278`).** Triangles at the lower edge of the screen show every car less than 50 m away and behind the player. Their place gives the side, their size the distance.
 
 **Helicopter strips and roadblocks (`0x1E8040`).** The two are not coordinated. A strip can fall right in front of a roadblock.
 

@@ -322,6 +322,19 @@ The size and colour come from `[SunGlow]` in `lighting.ini`. The Mediterranean t
 
 **Tested in the game.** Drawn as an ordinary glow in the direction of the light, 2,000 units from the camera, the glare is visible. The 3×3 constant at `0x66EAE0`, which the track lights use, suits this call. It is only a glare without a disc. The sun itself is painted into the sky picture.
 
+The PlayStation 2 version draws its sun over the finished picture (`0x1252B0`). A block in each track (`0x34202`) lists up to six layers. On a screen 640 pixels wide, a sunny track uses these four:
+
+| Picture | Strength | Size | Colour | Turned |
+|---|---:|---:|---|---:|
+| `SUNCENTER` | 1.0 | 60 | 255, 200, 100 | 0° |
+| `SUNCENTER` | 0.5 | 320 | 130, 110, 25 | 0° |
+| `SUNMAJORRAYS` | 0.7 | 800 | 159, 122, 75 | 0° |
+| `SUNMAJORRAYS` | 0.32 | 800 | 166, 119, 72 | 90° |
+
+All layers are added to the picture and dimmed together: the game reads a square of 32 × 32 pixels around the sun from the depth buffer and counts how much of it is sky. The rays also turn slightly as the sun moves across the screen. Overcast tracks have no layers.
+
+Each environment of the PC version still contains a `sun.ini` with a sun and lens flares. It names `.ssh` pictures, the format of the console, and nothing in the program reads it.
+
 ## Environment reflections
 
 `VehicleManager::SelectRenderQuality` at `0x431280` selects the reflection configuration.
@@ -957,7 +970,9 @@ Only police cars pass through the filter, and it hides every one that is not aft
 
 `0x473E30` reads only two things from the car: the body at `C+0x6E8` and its position at `+0x2A8` of the body. The size of the arrow is at `+0x14` of the style.
 
-**Derived from the code.** The PlayStation 2 version shows all police cars in a pursuit, whoever they are after, and also roadblocks and the helicopter. Parked police cars are hidden there as well (`+0x874` of the car).
+**Derived from the code.** The PlayStation 2 version shows all police cars in a pursuit, whoever they are after, and also roadblocks. Parked police cars are hidden there as well (`+0x874` of the car).
+
+The map of the PlayStation 2 version is a flat sheet tilted by 59°, seen through a perspective with the eye 200 units in front of it (`0x1BD1F8`, `0x1BCC58`). It covers 0.44 of the track's size ahead of the player and 0.20 behind. That size is stored with every track, between 1,760 and 3,425 m. The view either stays fixed to the north or turns with the player.
 
 ## Interface pictures
 

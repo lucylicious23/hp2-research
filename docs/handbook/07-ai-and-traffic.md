@@ -139,6 +139,8 @@ The graph base is `A+0x04+graphIndex×0xA460`. An identified edge area begins at
 | `+0x28` | Sample array |
 | `+0x2C` | Edge length |
 
+In memory a graph has a list of pointers to its edges at `graph+0x3D28` and their number, a 16-bit value, at `graph+0x41D8`.
+
 ### Road sample
 
 Each road sample occupies `0x20` bytes.
