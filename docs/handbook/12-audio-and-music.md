@@ -569,6 +569,10 @@ Slot `0x0C` plays from bank 2, which is `gen.bnk`. Sound 0 is also the wind loop
 
 The simulation is paused during the crash camera, so `Sim::Step` does not reach the audio update. Controller 9 therefore calls `UpdateViewports` from its own update function (`0x4123E0`).
 
+The sound of the crash camera is still never heard. Its start at `0x4123C0` pauses the audio as well, and `Audio::Pause` at `0x51DE10` sets the master volume (`0x5EE370`) to 0 for as long as the camera turns.
+
+**Tested in the game.** The master volume read 0 during the turn, and 120 in normal play.
+
 `0x5ED460` registers a bank that is already in memory and returns its number. `0x514E70` loads a bank from a file into one of the game's bank entries: 2 is `gen.bnk`, 3 the bank of the track and 5 the sirens.
 
 **Derived from the code. The two loops were decoded from `gen.bnk`.**

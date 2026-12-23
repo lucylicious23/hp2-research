@@ -475,11 +475,11 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
 
-**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15.
+**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15. Cars above 769 kg get only 769 kg divided by their weight of it (`0x1D8318`).
 
 **Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
 
-**Map (`0x1BADE8`).** It shows every police car on the road, whoever it is after, and also roadblocks and the helicopter. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
+**Map (`0x1BADE8`).** It shows every police car in a pursuit, whoever it is after, and also roadblocks and the helicopter. Police cars that are parked or on patrol are not on it. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
 
 **Helicopter strips and roadblocks (`0x1E8040`).** The two are not coordinated. A strip can fall right in front of a roadblock.
 

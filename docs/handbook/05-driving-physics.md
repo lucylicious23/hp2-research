@@ -20,6 +20,7 @@
 - [Collisions](#collisions)
 - [Punctures](#punctures)
 - [Recovery and reset](#recovery-and-reset)
+- [Comparison with the PlayStation 2 version](#comparison-with-the-playstation-2-version)
 
 ## Rigid bodies and units
 
@@ -827,5 +828,25 @@ Recovery during a pursuit has additional restrictions. Relevant settings include
 **Tested in the game.** Returning a vehicle to the road, stopping it, launching it, turning it around and flipping it upright work through [HP2Menu](https://github.com/lucylicious23/HP2Menu). Driving on two wheels remains difficult to control.
 
 See [track streaming](10-tracks-and-streaming.md#long-distance-teleportation) for the complete placement sequence.
+
+## Comparison with the PlayStation 2 version
+
+EA Black Box wrote its own car physics. The addresses in the last column refer to the European program `SLES_507.31`.
+
+| Topic | PC | PlayStation 2 | |
+|---|---|---|---|
+| Steps per second | 30 | About 230 | `0x137D90` |
+| Steering lock | Falls to `DampingLimit` between two speeds | A table: 45° at rest, 13° at 64 km/h, 8° at 128, 5.5° at 192, times a factor per car | `0x13B630` |
+| Counter-steering | Same limit | From 7° of slip on, as far as the car stands across, up to 45° | `0x13B630` |
+| Sideways force of a tyre at 4,000 N and 2° | About 1,440 N | 4,650 N | `0x1A4D28` |
+| Grass | 70% of the grip | 96% | `0x318F60` |
+| Driving force against sideways force | Equal | Driving force counts 1.5 times | `0x1A4EE0` |
+| Fewer than two wheels on the road | Nothing | Rotation is damped strongly above 0.4 rad/s | `0x139518` |
+
+The race option *Handling* chooses between *Classic* and *Extreme*, and *Extreme* is the default (`0x31AAEC`). Classic has 85% of the grip and adds up to 70% to the rear tyres when the car slides (`0x137C88`). Extreme gives this help only for two seconds after a collision with another car, and has 85% of the rear grip below 30 mph.
+
+The effect was measured by running `Car::UpdateDynamics` of the PC version outside the game on a flat road. With full lock at 120 km/h, a BMW M5 reaches its turning rate after 0.3 s and slides at 13°. With the steering and tyre rules of the PlayStation 2 version in the same car it takes 0.1 s and 6°.
+
+**Derived from the code. Measured offline**, not yet confirmed by driving.
 
 [Handbook](README.md) · [Previous: Vehicles](04-vehicles.md) · [Next: Input and driver control](06-input-and-driver-control.md)

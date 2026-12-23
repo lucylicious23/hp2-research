@@ -21,6 +21,7 @@
 - [Skid marks](#skid-marks)
 - [Detail and visibility](#detail-and-visibility)
 - [The small map](#the-small-map)
+- [Interface pictures](#interface-pictures)
 
 ## Renderer and drawing order
 
@@ -956,6 +957,14 @@ Only police cars pass through the filter, and it hides every one that is not aft
 
 `0x473E30` reads only two things from the car: the body at `C+0x6E8` and its position at `+0x2A8` of the body. The size of the arrow is at `+0x14` of the style.
 
-**Derived from the code.** The PlayStation 2 version shows all police cars, roadblocks and the helicopter.
+**Derived from the code.** The PlayStation 2 version shows all police cars in a pursuit, whoever they are after, and also roadblocks and the helicopter. Parked police cars are hidden there as well (`+0x874` of the car).
+
+## Interface pictures
+
+The class at `0x469070` turns a picture of `GUIart.viv` into a texture. It accepts only widths and heights that are powers of two (`0x53B7C0`) and otherwise writes "Bad shape width" and draws nothing.
+
+One picture of the game breaks this rule. The dashboard of the Mustang SVT Cobra R with km/h (`h_dash_cobrar.lyr.pcd.fsh`, shape `dkmh`) is 257 pixels wide; all other dashboards and its own mph version have 256. In the front view the dials of this car are therefore missing, and only the needles and digits are left. Dropping the last column repairs it.
+
+**Derived from the code and the file. Seen in the game.**
 
 [Handbook](README.md) · [Previous: Tracks and streaming](10-tracks-and-streaming.md) · [Next: Audio and music](12-audio-and-music.md)
