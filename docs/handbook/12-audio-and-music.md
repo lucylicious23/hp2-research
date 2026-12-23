@@ -447,6 +447,10 @@ A mod with more cars meets two faults. The horn of the car in slot 16 is entry `
 
 **Derived from the code.** **Tested in the game.** With 18 cars, an ordinary opponent honked with a siren.
 
+The countdown shows a third fault. Before the start, `VehicleAudio::UpdateOpponentSound` at `0x51AF70` plays sound 3 of a car's engine bank at entry `0x26` plus the slot, and starts it again whenever it has ended. For slot 16 that is entry `0x36`, which belongs to `gen.bnk`. Sound 3 of that bank is the "Go" tone of the countdown, so it repeats quietly until the race starts.
+
+**Derived from the code.** **Heard in the game** with 18 cars.
+
 ## Acoustic zones
 
 The current acoustic code comes from `B+0x248`. The local engine sound path reads it at `0x51D15C`.

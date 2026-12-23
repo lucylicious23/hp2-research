@@ -8,6 +8,7 @@
 - [The camera block](#the-camera-block)
 - [Camera tracking and streaming](#camera-tracking-and-streaming)
 - [The jump camera](#the-jump-camera)
+- [The crash camera](#the-crash-camera)
 - [Camera collision](#camera-collision)
 - [Cinema camera](#cinema-camera)
 - [The HUD and letterbox](#the-hud-and-letterbox)
@@ -56,7 +57,7 @@ A `CameraDirector` owns a collection of controllers, selects the active controll
 | 4 | `0x410F50` | Fixed jump or roadside camera |
 | 6 | `0x411510` | Actor-controlled cinematic camera |
 | 8 | `0x410B80` | Orbit camera for pause and results |
-| 9 | `0x410CE0` | Matrix-based special camera |
+| 9 | `0x410CE0` | [Crash camera](#the-crash-camera), one turn around the car |
 | 10 | `0x4112D0` | Front-end camera |
 | 11 | `0x410A50` | Network-related camera |
 
@@ -191,6 +192,34 @@ The final height is approximately the greater of the ground height plus two unit
 A `look_at_point` behaviour follows the current body position. `CameraLookAtPoint::Update` at `0x408C70` copies this target into the camera block.
 
 The camera remains beside the road and turns to follow the passing car.
+
+## The crash camera
+
+Controller 9 makes one turn around the car while the world stands still. Its settings are in the `[matrix]` section of `Cars\Cameras.ini`.
+
+| Setting | Meaning |
+|---|---|
+| `MatrixSpeed` | Part of a full turn per camera update, 0.01 in the shipped file |
+| `MatrixFOV` | Field of view in degrees |
+| `MatrixArmVectorX`, `Y`, `Z` | Distance and height of the camera |
+
+Three events ask for it. All of them concern the player's own car.
+
+| Function | Event |
+|---|---|
+| `0x4C16B0` | Hits a police car of a roadblock at more than 8.94 m/s (20 mph) |
+| `0x4C14C0` | Drives over a spike strip |
+| `0x4B4EE0`, through `0x4C1870` | Is hit by a barrel from the helicopter |
+
+The byte at `+0x258` of the player's racer is set by the first event and cleared only when the race is set up (`0x4C14A0`). The camera therefore appears once in a race at most.
+
+`0x40E470` accepts the request if option `0x2A` is on, there is one local player, the game is offline and the car has ground contact. The option is stored at `GameRules+0x970` and is on by default. The director starts the camera four updates later (`+0xA0`).
+
+Switching the controller on calls `Sim::Pause` and `Audio::Pause`, switching it off calls `Sim::Resume`. `0x40A6D0` moves the camera from −0.25 to 0.75 turns, adding `MatrixSpeed` each time, and then removes the controller. The length depends on the number of updates and not on a clock.
+
+The PlayStation 2 version has the same camera. It lasts three seconds there and can return after five (`0x161098`, `0x177C88`).
+
+**Derived from the code.**
 
 ## Camera collision
 

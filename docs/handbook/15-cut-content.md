@@ -346,7 +346,22 @@ Several text names in the program belong to features that the PlayStation 2 vers
 | `kTxtNitrous` | Nitrous oxide |
 | `kTxtCustomizeHUD` | Several display modes |
 
-Only the names survive. No matching code has been identified in the PC version.
+No code for driving through zones or for nitrous oxide has been identified in the PC version. The effect of the freeze zone does exist: the [crash camera](09-camera-system.md#the-crash-camera) stops the world and circles the car once.
+
+The PlayStation 2 program runs all of these effects through one function, `0x177C88`.
+
+| Effect | World | Duration |
+|---|---|---|
+| Freeze | Stands still, the camera circles the car | 3 s |
+| Preview | Stands still, the camera flies along the track | Depends on the route (`0x1637C8`) |
+| Slow motion | 0.333 times normal speed | 8 s |
+| Spike strip | 0.333 times normal speed | 2 s |
+| Warp | 2 times normal speed | 4 s |
+| Large jump | 0.4 times normal speed | Until landing, 8 s at most |
+
+Slow motion and spike strips play the same sound, called `SlomoZone`. In play a heartbeat is heard at that moment.
+
+**Derived from the code** of the PlayStation 2 version. The warp was found in the code only.
 
 ### GameCube fog
 

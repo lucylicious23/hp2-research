@@ -439,7 +439,7 @@ The speed setting is `Cop.Bust.speed`. The active caller converts the target's s
 
 ### Number of arrests
 
-`GameRules+0x8D8` holds the permitted number of arrests. `0x5035E0` counts them for each participant. `0x4FEE00` then compares the count with the limit. A player above the limit is finished through `Race::FinishParticipant`, which ends the race for them.
+`GameRules+0x8D8` holds the permitted number of arrests. `0x5035E0` counts them for each participant. `0x4FEE00` then compares the count with the limit. A human player above the limit is finished through `Race::FinishParticipant`, which ends the race for them. The arrest of an AI racer is never reported to the race (`0x4AC73A`), so AI racers drive on. In a lap knockout the game calls `Race::FinishParticipant` for AI racers as well. They then pull over and stay there.
 
 The limit is 0 in the normal modes, so the first arrest ends the race.
 
@@ -474,6 +474,10 @@ The ten seconds are therefore the same rule in both versions. In the PC version 
 **Roadblocks.** They need the fourth star. A roadblock stands at least 600 m ahead, 8 seconds after the call (`0x22CC38`). After the player has passed it, the next call follows in 20, 15 or 10 seconds depending on the difficulty (`0x2BD320`). None is called while the player's tyres are flat.
 
 **Helicopter (`0x229970`, `0x229678`).** A passed roadblock brings it with a chance of two in three, in a race of two laps always. It arrives about 15 seconds later and attacks for the first time after another 15 seconds. The pauses are then 12, 10, 8 and 6 seconds. The first attacks use barrels, singly or in pairs (`0x31A7C8`). Strips and rockets follow with the number of roadblocks, and only while the player's tyres are whole.
+
+**A police car that falls behind (`0x22FF58`).** At 450 m of track distance it leaves the pursuit and returns to patrol. The pursuit itself goes on and another car can join.
+
+**An overturned car (`0x22BEA0`).** Lying on its side or roof below 10 mph, the player is arrested at once. A police car in that position, or with a burst tyre, is out of action (`0x22DF88`).
 
 **Loss of control (`0x13BB40`).** A barrel, a rocket or a car of a roadblock takes the throttle away and pulls the handbrake until the car is down to 20 mph. The limit is 3.5 seconds after a barrel or rocket and 5 seconds after a roadblock.
 
