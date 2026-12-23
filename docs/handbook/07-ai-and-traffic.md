@@ -446,6 +446,8 @@ They find a suitable road point, calculate a possible vehicle position, check th
 
 Forcing the body active where no suitable collision mesh is loaded can cause invalid ground contact and repeated resets.
 
+Coming back to full physics moves the car. `0x4A60D0` puts it onto its lane, three metres above the ground. A mod that watches positions can mistake this for the recovery after an accident. A real recovery goes through `Car::Reset` at `0x4163A0`, which starts the countdown at `C+0x708`. The return to full physics sets that field to 0.
+
 **Not confirmed.** Keeping every opponent under full physics throughout a race would also require changes to the [track streaming system](10-tracks-and-streaming.md).
 
 ## Traffic

@@ -475,19 +475,17 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. Every police car weighs 1.5, 1.75 or 2 tonnes there, whatever the model (`0x31C5B8`), so the limits are a loss of 27, 34 or 38 m/s. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
 
-**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15. Cars above 769 kg get only 769 kg divided by their weight of it (`0x1D8318`).
+**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15. Cars lighter than 1.3 tonnes get less of it, in proportion to their weight (`0x1D8318`). The police car stays beside its target for two seconds first, then swings out and back within 1.75 seconds.
 
-**Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
+**Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. After an arrest the dispatcher waits 11 to 67 seconds, depending on the length of the race, before it sends another car. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
 
 **Map (`0x1BADE8`).** It shows every police car in a pursuit, whoever it is after, and also roadblocks and the start line, each as a bar across the road. Police cars that are parked or on patrol are not on it, and neither is the helicopter. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
 
 **Roadblocks (`0x226478`, `0x24FB78`).** A roadblock is put together from a list of parts: a gap on either side, police cars, a strip, and up to ten posts three metres apart. The posts are called `CS_RoadBlock_Barrel` but weigh 10 tonnes each (`0x24F0A8`). The PC version has no model for them; its only loose road objects on every track are the helicopter's barrels and the spike strip.
 
-**Radar (`0x2274A8`).** It looks 250 m ahead and shows the nearest police car as `(250 − distance) / 250`, in eleven steps of which ten are drawn. The first segment lights up at 227 m.
+**Radio (`0x209FF8`, `0x20A2E8`, `0x20C770`).** The PlayStation 2 version does not queue lines, it holds a conversation. A state machine with 25 states knows which answer belongs to which line, and an answer always comes directly after its line. New messages wait in a ring of two; when it is full, they are dropped at once. The PC version sends a whole exchange (crackle, line, answer, crackle) into a stream queue, and only the free places in that queue limit it, so lines can come long after the event. `Speech+0x18` counts the pieces, not the messages. The [timetable of the conversation](12-audio-and-music.md#the-conversation-on-the-playstation-2) is in the audio chapter.
 
-**Radio (`0x209FF8`, `0x20A2E8`, `0x20C770`).** The PlayStation 2 version does not queue lines, it holds a conversation. A state machine with 25 states knows which answer belongs to which line, and an answer always comes directly after its line. New messages wait in a ring of two; when it is full, they are dropped at once. The PC version sends a whole exchange (crackle, line, answer, crackle) into a stream queue, and only the free places in that queue limit it, so lines can come long after the event. `Speech+0x18` counts the pieces, not the messages.
-
-**Arrows for cars behind (`0x17C278`).** Triangles at the lower edge of the screen show every car less than 50 m away and behind the player. Their place gives the side, their size the distance.
+**Arrows for cars behind (`0x17C278`).** Triangles at the lower edge of the screen show every car less than 50 m away from the player that is behind the camera (`0x135280`), parked police cars included. Their place gives the side, their size the distance.
 
 **Helicopter strips and roadblocks (`0x1E8040`).** The two are not coordinated. A strip can fall right in front of a roadblock.
 
@@ -769,6 +767,10 @@ The driver logic processes newly affected wheels, records the time, plays the pu
 This allows a vehicle to cross a strip with only some of its wheels.
 
 The strip is tested as a box, not as a line. The box is 0.25 metres longer at each end and 0.5 metres deeper on each side than the visible strip, plus the way of the wheel in the next 0.05 seconds. A wheel that passes next to the strip can therefore be punctured. In a run of the original function outside the game, a wheel 0.24 metres beside the end was still counted.
+
+The driver logic asks for the contact 30 times a second, not 60. A mod that replaces the test with a line has to look 1/30 second ahead, or about half of the axles slip through at speed.
+
+On the PlayStation 2 a wheel bursts when it crosses the middle line of the strip. A single burst tyre is enough to start the ten seconds until the arrest (`0x229288`, `0x22BEA0`). Neither the speed nor a police car nearby matters.
 
 The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object, the edge of the driving path and the sample on it. The AI uses them to look for obstacles. A strip placed without the reference is visible but has no effect.
 

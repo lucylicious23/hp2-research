@@ -753,6 +753,8 @@ Body separation accounts for mass. Impulse calculation uses an effective reduced
 
 Contact position, impact direction, velocity, rotation and other body properties also influence the outcome.
 
+Cars hardly spring back from each other. The original function was run outside the game with two cars of 1.7 tonnes, at 2 to 15 m/s and up to 1.8 metres beside the middle. Between 0 and 3 per cent of the speed came back.
+
 ### Ghost mode
 
 The global `-ghost` switch affects vehicle pair checks. Road and wall collisions have additional paths.

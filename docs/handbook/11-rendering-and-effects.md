@@ -333,6 +333,13 @@ The PlayStation 2 version draws its sun over the finished picture (`0x1252B0`). 
 
 All layers are added to the picture and dimmed together: the game reads a square of 32 × 32 pixels around the sun from the depth buffer and counts how much of it is sky. The rays also turn slightly as the sun moves across the screen. Overcast tracks have no layers.
 
+* A colour value of 128 leaves the picture as it is, 255 doubles it.
+* The first layer is drawn with the depth of the horizon, so walls and trees cover it pixel by pixel. The others are drawn in front of everything.
+* `SUNMAJORRAYS` is a soft star with six wide arms on a picture of 256 × 256 pixels. Its middle lies 8 pixels to the right of the centre of the picture and 6 above it. The block shifts these layers by 9 and 28 pixels to make up for that. A mod with its own picture must not shift it.
+* The opacity of that picture falls to a third within a fifth of its size. What the eye sees is therefore a shine around the sun and not long beams.
+
+The PC version runs on the Direct3D 8 of Windows, which has no visibility queries. The free part of the sun can be measured with a second render target that shares the depth buffer of the world: a black square, then a white one at the depth of the sun, copied into a small surface and read a few pictures later.
+
 Each environment of the PC version still contains a `sun.ini` with a sun and lens flares. It names `.ssh` pictures, the format of the console, and nothing in the program reads it.
 
 ## Environment reflections

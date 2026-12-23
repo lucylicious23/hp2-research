@@ -401,6 +401,38 @@ The examined event codes range from zero to `0x1C`.
 
 The requests for a roadblock or a strip are heard only when the player drives the police car. In an ordinary pursuit the radio reports a roadblock once it stands. In a replay the function returns at once.
 
+### Sending a sentence
+
+A sentence of `Events.evt` can be sent without `QueueEvent`. The function pointer at `0x85595C` takes the number of the sentence, the number of values and the values, cdecl. `SpeechEvents::Pump(0)` at `0x638B90` then resolves it.
+
+| Address | Content |
+|---|---|
+| `0x6A3580` | How each unit is addressed, one value per unit, shuffled with every race |
+| `0x6A3598` | How each unit calls itself |
+| `0x6A35B0` | Voice of each unit |
+| `0x523320` | `Speech::FindLocation`, stdcall, returns the named place at a position or −1 |
+| `0x523890` | Turns a speed in miles per hour into the value the sentences expect |
+
+### The conversation on the PlayStation 2
+
+Both versions use the same sentence numbers. The PlayStation 2 version sends them by a timetable for the pursuit of the player.
+
+| When | What is said |
+|---|---|
+| Start | The offence: a rammed police car, the same driver again, a high speed, or simply a racer |
+| 16 s before the second star | Make or colour of the car |
+| 3 s before the second star | A call for more units, with the place if it has a name |
+| Another car joins | It reports to the first one |
+| Third and fourth star | With a chance of one half, a report on place or appearance 7 s later |
+| Roadblock, strip, helicopter | The request, the answer, the report that it is ready, and the outcome |
+| 9 to 12 s of silence, from the second star on | One remark that fits, chosen by weight, none twice before all have been used |
+
+There are no remarks while the tyres are flat, within 150 m of a roadblock and in the last 13 seconds before the fourth star. Two police cars close behind the player also talk to each other: one proposes to bump the car, the other answers. For other racers there is one line at the start of a pursuit and one at the arrest.
+
+The line about blown tyres (sentence `0x25`) belongs to "Be the Cop" there. The PC version also uses it in ordinary pursuits.
+
+The PC version has no recordings for about 30 of these sentences, most of them answers of the dispatcher. Sent anyway, some of them play only the call sign.
+
 ### Pursuits of other racers
 
 The player also hears the radio about other racers. This is intended. The speech object holds two speakers.
@@ -570,6 +602,8 @@ Slot `0x0C` plays from bank 2, which is `gen.bnk`. Sound 0 is also the wind loop
 The simulation is paused during the crash camera, so `Sim::Step` does not reach the audio update. Controller 9 therefore calls `UpdateViewports` from its own update function (`0x4123E0`).
 
 The sound of the crash camera is still never heard. Its start at `0x4123C0` pauses the audio as well, and `Audio::Pause` at `0x51DE10` sets the master volume (`0x5EE370`) to 0 for as long as the camera turns.
+
+`Audio::UpdateWindowMasterGain` at `0x5143E0` repeats this with every picture, from the calls at `0x4D5E9D` and `0x4D5F02`. A mod that wants to be heard during the pause has to change the value there. Setting the volume from outside only chops the sound to pieces.
 
 **Tested in the game.** The master volume read 0 during the turn, and 120 in normal play.
 
