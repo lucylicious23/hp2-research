@@ -32,6 +32,8 @@ For example, track 0 uses `Parkland`, display name `kTxtCoastalParklandsT11`, `l
 
 `TrackManager+0x08` holds the selected track index. Its information pointer is at `TrackManager+0x0C+4×trackIndex`.
 
+`TrackInfo+0x00` holds the environment name, such as `Alpine`, `Medit`, `Parkland` or `Tropics`.
+
 `TrackInfo+0x18` indicates whether the track is a loop. The race logic uses this distinction when processing laps and open routes.
 
 ## Level and section files

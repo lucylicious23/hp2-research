@@ -263,6 +263,29 @@ The initial acceleration phase can continue for 360 simulation ticks after the s
 
 The controller also adjusts speed for steering demand.
 
+### Steering around obstacles
+
+`AICar::AvoidObstacles` at `0x4A67C0` uses a planner with 40 lanes. Each lane is one metre wide and holds one value.
+
+| Address | Function |
+|---|---|
+| `0x4B5A80` | `AvoidancePlanner::Initialize` |
+| `0x4B7670` | Add the weight of an obstacle |
+| `0x4B61C0` | `AvoidancePlanner::GetSolution` |
+
+| Offset | Meaning |
+|---|---|
+| `+0x00` | 40 lane values, `float` |
+| `+0x2B4` | Speed |
+| `+0x2B8` | Planning time in seconds |
+| `+0x31C` | Lane of the car |
+
+Opponents plan 5 seconds ahead and police cars 6 seconds. The weights come from the `[Observations]` section of `AI\racetune.ini`: 3 for the best line, 1 for the correct side of the road, −30 for walls and −6 to −30 for other cars. A spike strip has −45.
+
+`GetSolution` does not look for the best lane. It starts at the lane of the car and moves left and right only while the next value is no worse than the last. All lanes of a wide strip have about the same value, and the best line often makes its middle slightly better. A car that heads for the middle therefore stays there and drives over the strip, although it has seen it.
+
+**Derived from the code.** **Tested in the game.** Opponents and police cars drive straight over free strips.
+
 ### Opponents and the police
 
 Opponents follow simpler police rules than the player. Their pursuits always stay at level 1, spike strips never damage their tyres, and after an arrest they drive on without a penalty.

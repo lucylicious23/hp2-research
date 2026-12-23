@@ -430,6 +430,23 @@ The original individual test of a forced siren on an ordinary non-police car was
 
 A permanently forced siren can suppress the ordinary horn.
 
+### Sound places for cars
+
+The game has engine and horn sounds for only 16 cars. The sound table begins at `0x6A2068`, with `0x14` bytes per entry. The sound bank is the byte at `+0x08`.
+
+| Entries | Use | Banks |
+|---|---|---|
+| `0x16`–`0x25` | Engine, car 0 to 15 | `0x20`–`0x2F` |
+| `0x26`–`0x35` | Engine, car 0 to 15 | `0x20`–`0x2F` |
+| `0x3E`–`0x4D` | Horn, car 0 to 15 | `0x0D`–`0x1C` |
+| `0x4E`–`0x51` | Four sirens | `0x05` |
+
+The place of a car is its slot at `C+0x6EC`. Nothing checks the limit, because the original never has more than 12 cars. `VehicleAudio::LoadRaceCarBanks` at `0x51B990` loads the banks and accepts all 24 slots.
+
+A mod with more cars meets two faults. The horn of the car in slot 16 is entry `0x4E`, a siren. The loader also puts the horn of that car into bank `0x1D`, which belongs to the player's own horn. From slot 17 on, the engine banks overwrite other audio data.
+
+**Derived from the code.** **Tested in the game.** With 18 cars, an ordinary opponent honked with a siren.
+
 ## Acoustic zones
 
 The current acoustic code comes from `B+0x248`. The local engine sound path reads it at `0x51D15C`.

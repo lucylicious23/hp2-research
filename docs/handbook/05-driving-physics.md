@@ -792,6 +792,12 @@ The time-dependent calculation uses elapsed simulation ticks divided by 600.
 
 After about ten seconds, the corresponding drive speed limit falls to approximately 0.89406 m/s, or 3.22 km/h.
 
+The player's controls have a second limit. `AIPlayer::vf40` at `0x4C14C0` compares the time since the first puncture with 600 ticks, at `0x4C156B`. From then on it sets bit `0x02` of the driving command, the handbrake, in every step. After exactly ten seconds the car can therefore no longer be driven.
+
+Nothing repairs the tyres during the race. `TyreMask::Clear` runs when a racer is prepared and when an [AI racer is released after an arrest](08-police-and-pursuits.md#arresting-an-ai-racer). A spike strip is meant to end the pursuit of the player.
+
+**Derived from the code.**
+
 The police also read the tyre mask during [radar detection and escape processing](08-police-and-pursuits.md#radar-and-detection).
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can puncture an individual tyre, an axle or all tyres through the original spike strip damage path. The original sound and tyre repair also work.

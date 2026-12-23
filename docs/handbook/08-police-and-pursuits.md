@@ -484,6 +484,8 @@ An arrest is rarely seen because AI racers do not slow down enough. `ChaseManage
 
 **Derived from the code.**
 
+**Tested in the game.** Changing the branch at `0x4AAD15` from `75` to `EB` gives opponents the level of the normal table. They then reach higher levels, with roadblocks.
+
 ### Arrest of the player when the race goes on
 
 For the player an arrest normally ends the race: when the number of arrests reaches the limit, the race is over. If a mod raises that limit, or uses a mode without one, the arrest scene leaves three things behind that nothing takes back.
@@ -678,11 +680,13 @@ The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` 
 | AI opponent | None. `AIRacer::vf40` at `0x4C3990` contains no call. |
 | Police car | None |
 
-Opponents therefore drive over strips without damage. The reaction to a hit is present in their code, for 60 ticks after the time at `+0x250`, but nothing triggers it. They still steer around strips: `AIRacer::vf55` at `0x4C51F0` gives a strip a weight of −45 in the choice of the path.
+Opponents therefore drive over strips without damage. The reaction to a hit is present in their code, for 60 ticks after the time at `+0x250`, but nothing triggers it. They do see strips: `AIRacer::vf55` at `0x4C51F0` gives a strip a weight of −45 in the choice of the path. They often still [stay in the middle of it](07-ai-and-traffic.md#steering-around-obstacles).
 
 A fugitive decides once per pursuit whether it avoids strips and roadblocks. The chance comes from `g_chase_perpEvadeRoadblock`: 25% for Beginner, 50% for Intermediate and 75% for Advanced. The result is at `Perp+0x290`. `Perp::vf55` at `0x4BFF70` ignores the obstacles when it is zero.
 
 **Derived from the code.**
+
+**Tested in the game.** When a mod calls the contact test for opponents too, strips burst their tyres. The tyres then stay flat, see [punctures](05-driving-physics.md#punctures).
 
 ### Placing strips freely
 
@@ -781,6 +785,8 @@ The basic fall-time relationship is approximately the square root of `2×height/
 `0x4B3AC0` checks the earliest drop time, flight state, relative height, target position in the drop window and projectile availability.
 
 `0x4B39A0` supplies the spatial drop pattern.
+
+`0x4B3120` flies the helicopter ahead of the target. The lead is the fall time plus one second, multiplied by the speed of the target, plus 5 metres. It opens the drop window at `+0x684` only when the helicopter is there.
 
 | Parameter | Examined value |
 |---|---:|

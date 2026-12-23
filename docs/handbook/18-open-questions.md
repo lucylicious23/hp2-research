@@ -101,10 +101,6 @@ The remaining questions concern:
 - Its position compared with the sun in the sky picture
 - Whether hills and buildings cover it correctly
 
-### Can the mirror show the fog of the scene?
-
-The rear-view mirror and the reflections are drawn after the [fog phase](11-rendering-and-effects.md#faces-and-the-rear-view-mirror) of the frame. Starting the phase again around these calls has not been tested.
-
 ### Can lamps light the cars?
 
 The PC version has [no light from lamps](11-rendering-and-effects.md#positional-lights). Lighting the road by drawing it again works. Doing the same with the car models has not been tried.
@@ -216,7 +212,11 @@ The game contains names for nine officer states. Complete ordinary entry paths f
 
 ### How do AI racers behave under the rules of the player?
 
-The original [always gives them level 1](08-police-and-pursuits.md#arresting-an-ai-racer) and never tests them against spike strips. The places that decide this are known. How a race plays when opponents face backup, roadblocks and strips has not been tested.
+The original [always gives them level 1](08-police-and-pursuits.md#arresting-an-ai-racer) and never tests them against spike strips. Both can be changed, and opponents then reach higher levels and get flat tyres. The balance remains open: how often strips should catch them, and how long their tyres should stay flat.
+
+### How long do tyres stay flat in the PlayStation 2 version?
+
+In the PC version they [stay flat](05-driving-physics.md#punctures), and after ten seconds the player's car stops for good. Players remember tyres on the PlayStation 2 that come back by themselves after about ten seconds. This has not been measured.
 
 ### How exactly is the threat radius reduced?
 
@@ -252,7 +252,7 @@ The following [HP2Menu features](https://github.com/lucylicious23/HP2Menu) still
 | Persistent police parameters | Effect and reset behaviour |
 | Track lights | Visible result in sections with actual data |
 | Sun glow | Visible, correctly placed sun |
-| Mirror and reflections | Fog and dark sky at night |
+| Reflections on the paint | Fog and dark sky at night |
 | Full field of 24 vehicles | Memory, geometry cache and frame rate |
 | Reflection freeze | Behaviour with dynamic reflections |
 | Victory fireworks | Final appearance and repeated race behaviour |

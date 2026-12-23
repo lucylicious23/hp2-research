@@ -345,7 +345,7 @@ The mirror contains the track, the world objects, the vehicles and their second 
 
 **Tested in the game.** The missing fog and the bright night sky are visible in the rear-view mirror.
 
-**Derived from the code.** Starting the fog phase again around these calls should give the mirror the fog of the scene.
+**Tested in the game.** Starting the fog phase again around these calls gives the mirror the fog of the scene and a dark sky at night.
 
 ### Sphere mapping
 
