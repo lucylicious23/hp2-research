@@ -217,6 +217,8 @@ The byte at `+0x258` of the player's racer is set by the first event and cleared
 
 Switching the controller on calls `Sim::Pause` and `Audio::Pause`, switching it off calls `Sim::Resume`. `0x40A6D0` moves the camera from −0.25 to 0.75 turns, adding `MatrixSpeed` each time, and then removes the controller. The length depends on the number of updates and not on a clock.
 
+The camera has a [sound of its own](12-audio-and-music.md#sounds-of-the-special-cameras).
+
 The PlayStation 2 version has the same camera. It lasts three seconds there and can return after five (`0x161098`, `0x177C88`).
 
 **Derived from the code.**

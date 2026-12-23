@@ -539,6 +539,24 @@ Slots from `0x70` upwards are different. A call starts a new voice and returns b
 | 3 | Countdown, start | 0.79 s at about 1,000 Hz |
 | 9 | Pursuit timer set back (`0x5197E0`) | Not measured |
 
+### Sounds of the special cameras
+
+`VehicleAudio::UpdateViewports` at `0x519F00` reads the number of the active camera controller (`+0x48`) at `0x519FB4`. For three of them it leaves out the sounds of the cars and the surroundings. The engines go to zero and the sirens are reset. For the jump camera the music fades out within 500 ms, for the crash camera it stops at once. It returns when the camera ends.
+
+| Controller | Camera | Sound in slot `0x0C` |
+|---:|---|---|
+| 4 | [Jump camera](09-camera-system.md#the-jump-camera) | 0, a loop of 0.77 s |
+| 9 | [Crash camera](09-camera-system.md#the-crash-camera) | 7, a stereo loop of 3.95 s, noise that swells and fades |
+| 6 | Arrest | None |
+
+Slot `0x0C` plays from bank 2, which is `gen.bnk`. Sound 0 is also the wind loop of slot `0x00` in tunnels and on bridges. The number of the crash camera's sound is the operand of the instruction at `0x51A18D`.
+
+The simulation is paused during the crash camera, so `Sim::Step` does not reach the audio update. Controller 9 therefore calls `UpdateViewports` from its own update function (`0x4123E0`).
+
+`0x5ED460` registers a bank that is already in memory and returns its number. `0x514E70` loads a bank from a file into one of the game's bank entries: 2 is `gen.bnk`, 3 the bank of the track and 5 the sirens.
+
+**Derived from the code. The two loops were decoded from `gen.bnk`.**
+
 ## Environmental sound points
 
 `TrackAudio::LoadSoundPoints` at `0x516B70` reads `audiopts.ini`.
