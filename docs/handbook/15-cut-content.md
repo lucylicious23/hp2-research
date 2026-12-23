@@ -332,7 +332,7 @@ The active vehicle system uses a general smoke emitter with ID 5. Forcing existi
 
 The race display uses `H_CUFFO_02` instead, the bar with five stars. `HudCopMeter::Update` at `0x453A40` updates it.
 
-The program still contains the text name `kTxtPoliceRadar`. The PlayStation 2 version has a police radar with lamps, so the dial probably belongs to an early form of that display. This origin has not been established.
+The program still contains the text name `kTxtPoliceRadar`. The PlayStation 2 version shows its [police radar](08-police-and-pursuits.md#comparison-with-the-playstation-2-version) as a bar with ten segments, so the dial may be an earlier form of that display. This origin has not been established.
 
 ### Text names of missing features
 

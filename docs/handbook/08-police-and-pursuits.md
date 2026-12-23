@@ -443,6 +443,8 @@ The speed setting is `Cop.Bust.speed`. The active caller converts the target's s
 
 The limit is 0 in the normal modes, so the first arrest ends the race.
 
+A single race never looks at the limit. Each race type has a function table, and the entry at `+0x7C` handles an arrest. For the single race, at `0x664B14`, it points to `0x503EE0`. That function counts the arrest too, but finishes the player in any case. The generic race, the knockout and Free Run use `0x4FEE00` and its comparison. A higher limit therefore has no effect in a single race unless that entry is changed as well.
+
 ### Comparison with the PlayStation 2 version
 
 EA Black Box made the PlayStation 2 version with its own engine. No code or data can be shared between the two, but the rules can be compared. The addresses refer to the European program `SLES_507.31`.
@@ -453,11 +455,29 @@ EA Black Box made the PlayStation 2 version with its own engine. No code or data
 | Time below 10 mph beside a police car until the arrest | 3 s | 2 s (`0x22BEA0`) |
 | Ten seconds after a puncture | The handbrake stays on | The player is arrested (`0x22BEA0`) |
 | Flat tyres are repaired | After the arrest of an AI racer and when a race is set up | At the end of the arrest sequence (`0x225878`) |
+| Distance of the officer for an arrest | 15 m | 10 m |
+| Pursuit levels | 5 | 4 stars |
+| Way out of a pursuit | A countdown of 30 to 45 s | None by time or distance, see below |
+| Speed that starts a pursuit | 60 mph | 80 mph, within 45 m |
 | Helicopter weapons | Barrels | Barrels, spike strips and rockets (`0x229678`, `0x1EAB70`) |
 
 The ten seconds are therefore the same rule in both versions. In the PC version the car is stopped and the arrest is left to the police. In the PlayStation 2 version the arrest follows at once, the tyres are whole again afterwards, and the race goes on.
 
-The PlayStation 2 helicopter attacks for the first time after 12 seconds. Each pause is 2 seconds shorter than the one before, down to 6 seconds. Spike strips and rockets are only chosen while the player's tyres are whole.
+**End of a pursuit (`0x22C2D0`).** In the PlayStation 2 version neither time nor distance ends a pursuit, and wrecked police cars do not either. The police give up in one case only: the race has at least four laps, no more than 2,000 m are left, and the tyres are whole. They then leave the player alone until the finish. In every other race a pursuit lasts until an arrest or the finish.
+
+**Stars.** The next star comes after 30, 20 and 40 seconds (`0x31C570`), multiplied by 0.5 to 1.0 depending on the length of the race (`0x229F70`). A collision can skip stars once per pursuit, as long as fewer than three are lit (`0x22ABA0`): hitting a police car makes it three, hitting any other car two. The other car must stand still or drive more slowly ahead of the player (`0x231118`). After an earlier arrest a pursuit begins with two stars (`0x22AFB8`).
+
+**Police cars (`0x225078`).** One car follows the player. From the second star on it can be two, but only with two racers or fewer in the race.
+
+**Radar (`0x2274A8`, `0x17BE70`).** The display shows the nearest police car ahead that is not in a pursuit, up to 250 m away. Neither the speed of the player nor a line of sight matters. Each of the ten segments stands for about 23 m. The first five are green, or yellow if the car belongs to a roadblock. The pause between two beeps falls from 0.46 s at one segment to 0.12 s at ten.
+
+**Roadblocks.** They need the fourth star. A roadblock stands at least 600 m ahead, 8 seconds after the call (`0x22CC38`). After the player has passed it, the next call follows in 20, 15 or 10 seconds depending on the difficulty (`0x2BD320`). None is called while the player's tyres are flat.
+
+**Helicopter (`0x229970`, `0x229678`).** A passed roadblock brings it with a chance of two in three, in a race of two laps always. It arrives about 15 seconds later and attacks for the first time after another 15 seconds. The pauses are then 12, 10, 8 and 6 seconds. The first attacks use barrels, singly or in pairs (`0x31A7C8`). Strips and rockets follow with the number of roadblocks, and only while the player's tyres are whole.
+
+**Loss of control (`0x13BB40`).** A barrel, a rocket or a car of a roadblock takes the throttle away and pulls the handbrake until the car is down to 20 mph. The limit is 3.5 seconds after a barrel or rocket and 5 seconds after a roadblock.
+
+**Derived from the code** of the PlayStation 2 version. The four stars, the three arrests, the radar bar and the loss of control were also seen in play.
 
 ### Arrest sequence
 
@@ -741,6 +761,7 @@ The helicopter manager is `g_helicopterManager` at `0x7031AC`.
 | `0x4B3120` | Calculate the attack flight |
 | `0x4B3AC0` | Check the drop conditions |
 | `0x4B4AC0` | Activate a projectile |
+| `0x4B4EE0` | Hit: spin and lift the car that was struck, start the explosion |
 | `0x4B5030` | Update projectile lifetime and damage |
 | `0x4B1CD0` | End the pursuit |
 
@@ -814,7 +835,7 @@ The basic fall-time relationship is approximately the square root of `2×height/
 | Maximum drop interval | 1.5 s |
 | Pause between series | 5.0 s |
 | Projectile mass | 1,000 |
-| Elasticity | 0.5 |
+| Elasticity | 0.5, the default in the program is 1.5 |
 | Projectile lifetime | 6.0 s |
 
 Changing global gravity also changes the assumptions used for projectile prediction.

@@ -504,6 +504,14 @@ The activity flags begin at:
 
 At the start of an audio frame, an active value of one becomes two. Updating a slot sets it back to one. Any remaining value of two at the end of the frame causes the sound to stop.
 
+Slots from `0x70` upwards are different. A call starts a new voice and returns before it touches the activity flag, so the sound plays to its end. Slot `0x72` is used for the race display and plays from `gen.bnk`:
+
+| Sound | Use | Tone |
+|---:|---|---|
+| 2 | Countdown, 3-2-1 | 0.20 s at about 500 Hz |
+| 3 | Countdown, start | 0.79 s at about 1,000 Hz |
+| 9 | Pursuit timer set back (`0x5197E0`) | Not measured |
+
 ## Environmental sound points
 
 `TrackAudio::LoadSoundPoints` at `0x516B70` reads `audiopts.ini`.

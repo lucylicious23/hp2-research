@@ -163,7 +163,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x5005B0` | `Race::GetRaceTime` | `T(0)` | Read race time |
 | `0x5003E0` | `Race::GetDisplayPosition` | `T(4)` | Official position |
 | `0x503720` | `RaceParticipant::RegisterLap` | `T(12)` | Store time and position |
-| `0x503EE0` | `SingleRace::vf31` | `T(12)` | Single-race arrest and loss. Used |
+| `0x503EE0` | `SingleRace::vf31` | `T(12)` | Single-race arrest and loss, without a look at the limit. Used |
 | `0x4F9EB0` | `FreeRunRace::FreeRunRace` | Constructor | Disable points |
 | `0x4F9E90` | `FreeRunRace::vf00` | Method | Check scheduled finish |
 | `0x4C2C20` | `Racer::UpdateRaceProgress` | Method | Start and finish line |
