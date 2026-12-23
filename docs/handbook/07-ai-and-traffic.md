@@ -372,6 +372,28 @@ This can change the behaviour of opponents even before a police car becomes visi
 
 The road speed, driver skill, car specification, obstacle avoidance and other speed limits still affect the result.
 
+### What this means on the road
+
+With police in the race, an opponent on the highest difficulty aims for 93% of the advised speed. The median advised speed is about 225 km/h, so most opponents drive around 200 km/h. `AIRacer::vf58` at `0x4C4820` fades the speedup out within the slack of ten seconds, so an opponent close behind the player gets almost nothing of the 15%.
+
+### Rubber banding on the PlayStation 2
+
+**Derived from the code.** The PlayStation 2 version has a far stronger band. `0x1928F0` works out one factor per opponent every 0.3 s, from 30 s after the start. The factor scales the speed the driver aims for, the engine and the tyres (`0x139490`, `0x219F98`).
+
+| Distance to the player | Weakest driver | Best driver |
+|---:|---:|---:|
+| 1,000 m behind | +20% | +65% |
+| 500 m behind | +10% | +45% |
+| 200 m behind | +2% | +12% |
+| level | 0% | +5% |
+| 200 m ahead | −10% | −3% |
+| 500 m ahead | −20% | −8% |
+| 1,000 m ahead | −30% | −13% |
+
+The tables are at `0x2F0080` and `0x2F00B8` after loading. Skill 0 to 9 blends between them. A difference in speed adds up to 5 points at close range.
+
+A second pair of tables (`0x2F00F0`, `0x2F0130`) spreads the field by places. The first driver behind the player gains up to 2 points, the third loses 8 and the seventh 23. The difficulty multiplies this by about 1.1, 1.7 or 2.1 (`0x2F0308`).
+
 ## Live ranking
 
 `Racer::GetRaceProgress` at `0x4C2B10` combines physical lap count and remaining distance.
@@ -437,6 +459,8 @@ It converts the target into world coordinates, finds the direction to the target
 It also supplies the car's forward speed.
 
 The driver can therefore continue along the route even with the physics body inactive.
+
+The function never turns the car. It keeps the direction it had when its physics were switched off, so an arrow on a map seems to slide sideways. The PlayStation 2 version also simplifies distant opponents, from 120 m away and 30 s after the start (`0x190B20`), but its `BeltMover` (`0x204098`) turns them along the line.
 
 ### Reactivation
 

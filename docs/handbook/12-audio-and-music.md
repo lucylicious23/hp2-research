@@ -603,7 +603,7 @@ The simulation is paused during the crash camera, so `Sim::Step` does not reach 
 
 The sound of the crash camera is still never heard. Its start at `0x4123C0` pauses the audio as well, and `Audio::Pause` at `0x51DE10` sets the master volume (`0x5EE370`) to 0 for as long as the camera turns.
 
-`Audio::UpdateWindowMasterGain` at `0x5143E0` repeats this with every picture, from the calls at `0x4D5E9D` and `0x4D5F02`. A mod that wants to be heard during the pause has to change the value there. Setting the volume from outside only chops the sound to pieces.
+`Audio::UpdateWindowMasterGain` at `0x5143E0` repeats this again and again. The main loop calls it at `0x4D5E9D` and `0x4D5F02`, and `0x51450C` also registers it as a background task through `0x5D8900`. A mod that wants to be heard during the pause has to change the function itself. The instruction at `0x5143FD` reads `g_audioPaused` (`0x7930E0`). Changing only the two calls leaves the sound silent. Setting the volume from outside only chops the sound to pieces.
 
 **Tested in the game.** The master volume read 0 during the turn, and 120 in normal play.
 

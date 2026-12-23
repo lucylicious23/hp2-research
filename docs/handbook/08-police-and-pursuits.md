@@ -481,7 +481,18 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Map (`0x1BADE8`).** It shows every police car in a pursuit, whoever it is after, and also roadblocks and the start line, each as a bar across the road. Police cars that are parked or on patrol are not on it, and neither is the helicopter. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
 
-**Roadblocks (`0x226478`, `0x24FB78`).** A roadblock is put together from a list of parts: a gap on either side, police cars, a strip, and up to ten posts three metres apart. The posts are called `CS_RoadBlock_Barrel` but weigh 10 tonnes each (`0x24F0A8`). The PC version has no model for them; its only loose road objects on every track are the helicopter's barrels and the spike strip.
+**Roadblocks (`0x226478`, `0x24FB78`).** A roadblock is put together from a list of parts. The lists are at `0x31E938` to `0x31EA2C`.
+
+| Order across the road | Used |
+|---|---|
+| gap, car, posts, car, gap | Always, without a strip |
+| gap, strip, car, posts, car, or mirrored | Three of eight with a strip |
+| gap, strip, car, car, or mirrored | Three of eight with a strip |
+| car, strip, car, gap, or mirrored | One of four with a strip |
+
+The posts fill the space between the two cars, one every three metres and ten at most. They never stand in front of the cars. Both cars stand at 45 degrees with their noses inwards (`0x24FB50`). A gap is 3.75 m wide at the first roadblock, then 3.5, 3.0 and 2.75 m, plus 0.5, 0 or −0.25 m by difficulty (`0x22CA78`).
+
+The posts are called `CS_RoadBlock_Barrel` but weigh 10 tonnes each (`0x24F0A8`). The PC version has no model for them; its only loose road objects on every track are the helicopter's barrels (`Tbarrel1` to `Tbarrel5`, model `smokebar`) and the spike strips.
 
 **Radio (`0x209FF8`, `0x20A2E8`, `0x20C770`).** The PlayStation 2 version does not queue lines, it holds a conversation. A state machine with 25 states knows which answer belongs to which line, and an answer always comes directly after its line. New messages wait in a ring of two; when it is full, they are dropped at once. The PC version sends a whole exchange (crackle, line, answer, crackle) into a stream queue, and only the free places in that queue limit it, so lines can come long after the event. `Speech+0x18` counts the pieces, not the messages. The [timetable of the conversation](12-audio-and-music.md#the-conversation-on-the-playstation-2) is in the audio chapter.
 
@@ -493,7 +504,11 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Roadblocks.** They need the fourth star. A roadblock stands at least 600 m ahead, 8 seconds after the call (`0x22CC38`). After the player has passed it, the next call follows in 20, 15 or 10 seconds depending on the difficulty (`0x2BD320`). None is called while the player's tyres are flat.
 
-**Helicopter (`0x229970`, `0x229678`).** A passed roadblock brings it with a chance of two in three, in a race of two laps always. It arrives about 15 seconds later and attacks for the first time after another 15 seconds. The pauses are then 12, 10, 8 and 6 seconds. The first attacks use barrels, singly or in pairs (`0x31A7C8`). Strips and rockets follow with the number of roadblocks, and only while the player's tyres are whole.
+**Helicopter (`0x229970`, `0x229678`).** A passed roadblock brings it with a chance of two in three, in a race of two laps always. It arrives about 15 seconds later and attacks for the first time after another 15 seconds. The pauses are then 12, 10, 8 and 6 seconds. It comes down from 150 m above the player (`0x1E8590`) and stays until the pursuit is over; no timer sends it home, unlike the 45 seconds of the PC version. The first attacks use barrels, singly or in pairs (`0x31A7C8`). Strips and rockets follow with the number of roadblocks, and only while the player's tyres are whole.
+
+**Barrels that go off (`0x1BE778`).** An explosion pushes every car within 6 m, whoever has set it off. The push is 25 tonne metres per second within 3 m and falls to 10 at the edge (`0x3143D8`). The PC version only acts on the car that touched the barrel.
+
+**Following the player (`0x22F8D8`, `0x1A2110`).** The first police car aims for a place 6.5 m behind the player, measured from middle to middle, the second for 13 m. It drives as many metres per second faster than the player as it is metres behind. `Cop.contentLagDistMax` allows 10 m in the PC version.
 
 **A police car that falls behind (`0x22FF58`).** At 450 m of track distance it leaves the pursuit and returns to patrol. The pursuit itself goes on and another car can join.
 

@@ -527,7 +527,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4B47E0` | `HelicopterProjectile::HelicopterProjectile` | Constructor | Barrel object |
 | `0x4B4AC0` | Projectile activation | Method | Drop barrel |
 | `0x4B4EE0` | Projectile hit | `T(4)` | Extra spin and lift for the car, end of the barrel |
-| `0x4B5030` | `AI::Proto::vf30` | Method | Projectile lifetime and damage |
+| `0x434510` | `GameObject` draw | `T(8)` | Model with the matrix at `+0x28` and the place at `+0x1C`. Its table entry is at `0x65DD3C` |
+| `0x4B5030` | `AI::Proto::vf30` | `T(4)` | Step of a projectile: flames, contact, lifetime and damage. Its table entry is at `0x662B68` |
 
 ### Global police data
 
