@@ -242,13 +242,21 @@ The racer entity tracks its position on the route.
 
 | Offset | Meaning |
 |---|---|
-| `E+0x234` | Remaining route distance |
+| `E+0x234` | Remaining route distance, on a circuit only to the end of the current lap |
 | `E+0x238` | Physical lap counter |
 | `E+0x23C` | Highest lap reached travelling forwards |
 | `E+0x240` | Live position |
 | `E+0x254` | Finished |
 
 The physical lap counter starts at `-1`. The first crossing of the start line advances it to zero.
+
+On a circuit the remaining distance starts again at every crossing of the line. The distance to the finish of the whole race is therefore:
+
+`E+0x234 + (laps−1−E+0x238) × routeLength`
+
+The number of laps is at `GR+0xE4`. The length of the route is stored in the driving graph at `graph+0x41E0`, where the graph starts at `A+0x04` for graph index 0. A value of `-1.0` means that the graph has no length.
+
+**Tested in the game.** A rule meant for the last 2 km of a race took effect at the end of the first lap when it used `E+0x234` alone.
 
 ### Official participant records
 

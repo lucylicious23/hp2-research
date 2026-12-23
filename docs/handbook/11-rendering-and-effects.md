@@ -895,6 +895,25 @@ A telephoto camera can fill the screen with a car 100 metres away. Its distance-
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supplies a reduced distance to the existing calculation. It supports twice or four times the normal detail distance, maximum detail and additional compensation for zoom.
 
+### Cost of drawing a car
+
+The renderer computes the vertices of a car on the processor. The loop at `0x567C70` writes them straight into the locked vertex buffer, which is locked at `0x563210` and unlocked at `0x563710`.
+
+For every vertex, the instruction at `0x567D01` (`mov ebx,[ebx]`) reads one value back from that buffer. The loop then writes the same value to the same place at `0x567DFA` and `0x567E05`. The result does not change.
+
+A locked vertex buffer is usually write-combined memory. Writing to it is fast, but every read has to wait for the memory itself.
+
+| Memory | Original loop | Without the read |
+|---|---:|---:|
+| Write-combined | 131 to 151 ns per vertex | 3.7 ns per vertex |
+| Normal | 3.4 ns per vertex | 5.5 ns per vertex |
+
+These times come from the game's own code, run outside the game on a current PC. All 96,000 bytes of the result were identical.
+
+**Tested in the game.** In a race with several cars nearby and full car detail, 59 to 67% of the whole picture time was spent at this one instruction. The frame rate fell from about 298 to between 65 and 170 fps.
+
+**Not confirmed in the game.** Removing the read and the two writes takes seven bytes. The gain in a race has not been measured yet.
+
 ### Draw distance
 
 The camera's far clip plane is at `Camera+0x38`.
