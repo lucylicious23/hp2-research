@@ -211,6 +211,16 @@ A failed read reaches `AIPlayer::ReadOrReplayControls` at `0x4A76D0`, which sets
 
 The replay interface then ends playback.
 
+### Races that go on after an arrest
+
+`ChaseManager::CompleteBustSequence` at `0x4AC630` requests result `0x17` as well when it runs in a replay. In the original this is correct, because the race ends with the arrest. A mod that lets the race continue has to clear the request.
+
+`Race+0x2C`, "results finalised", is no help in deciding whether a race goes on. It is set at the end of the real race, and `Race::Reset` at `0x4FBC40` does not clear it for the playback. `Race+0x8724`, the end tick, is reset and works in both cases.
+
+The arrest scene counts simulation steps, not time (`0x545030`). It takes the same number of steps at any playback speed.
+
+**Derived from the code.** The missing reset was confirmed by the log of a replay that ended after an arrest.
+
 ### A controlled failure
 
 **Tested in the game.** A deliberate teleport during recording caused the replay to stop at the corresponding point. The recorded test failed at command 738 of 1,449.

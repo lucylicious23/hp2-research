@@ -60,7 +60,7 @@ While the current tick is behind, it performs the following work.
 6. Advance the race clock if it is running.
 7. Check whether another step is due.
 
-Each call can process at most 15 steps, equivalent to 0.25 seconds of simulation.
+Each call can process at most 15 steps, equivalent to 0.25 seconds of simulation. The clock is read again after every step. Code that runs inside a step can therefore move the clock ahead and make the loop go on, up to the limit of 15.
 
 This limits the amount of work that a single frame can spend catching up after a delay.
 
@@ -162,7 +162,7 @@ This is why slow motion looks jerky in the PC version. At a third of the speed o
 
 A mod can make it smooth without touching the simulation: it notes the positions after each step, moves cars, objects and cameras between two steps just for drawing, and puts them back afterwards. The places to change are listed under [Race rendering](11-rendering-and-effects.md#race-rendering).
 
-**Derived from the code.** The method was checked with a simulated game loop, not yet in the game.
+**Tested in the game.** Slow motion drawn this way looks smooth.
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supports global time scaling from 0.1× to 2×, bullet time and photo mode.
 
