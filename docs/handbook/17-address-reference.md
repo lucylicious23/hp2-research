@@ -405,7 +405,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4C51F0` | `AIRacer::vf55` | Method | React to obstacles, steer around spike strips |
 | `0x4C5A40` | `AIRacer::vf36` | Method | Restore full physics |
 | `0x4BBD50` | `PathGraph::ComputeRemainingDistance` | `T(16)` | Remaining route length |
-| `0x4BDD60` | `PathTracker::SelectNextEdge` | Method | Graph navigation |
+| `0x4BA7B0` | `PathGraph` add edge | `T(4)` | Joins ends less than 1 m apart |
+| `0x4BDD60` | `PathTracker::SelectNextEdge` | `T(4)` | Graph navigation. Can keep an edge that leads back |
 | `0x4BE050` | `PathTracker::GetRelativeSample` | `T(12)` | Resolve sample index |
 | `0x4BE320` | `PathCursor::CountSamplesAhead` | `T(4)` | Limit look-ahead |
 | `0x4BE990` | `PathCursor::SampleAhead` | `T(28)` | Road frame ahead. Used |
@@ -485,7 +486,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4AEC50` | Location geometry | Method | Road dimensions |
 | `0x4AEDE0` | Roadblock car placement | Method | Formation |
 | `0x4AF090` | Spike strip spacing | Method | Geometry |
-| `0x4AF450` | `RoadblockManager::SelectLocation` | Method | Select roadblock location |
+| `0x4AF450` | `RoadblockManager::SelectLocation` | `T(4)` | Select roadblock location. Slot `0x662834` |
 | `0x4AF620` | Roadblock locations | Method | Build list |
 | `0x4AF800` | `SpeedTrapManager::SelectLocation` | Method | Select speed trap |
 | `0x4AFB60` | Speed trap locations | Method | Build list |

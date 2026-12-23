@@ -124,6 +124,8 @@ Each level variant has an `aipaths.dat` file under `tracks\<environment>\levelNN
 
 The examined installation contains 24 such files.
 
+Each file holds two graphs, one after the other. The first is the road network. The second belongs to the helicopter, and its edges are called `Helipath_center`. See [Helicopters](08-police-and-pursuits.md#helicopters).
+
 The road network consists of nodes and edges. An edge can represent a main route, alternative road or another available connection.
 
 The graph base is `A+0x04+graphIndex×0xA460`. An identified edge area begins at `graph+0x41E0`.
@@ -138,6 +140,8 @@ The graph base is `A+0x04+graphIndex×0xA460`. An identified edge area begins at
 | `+0x24` | Sample count |
 | `+0x28` | Sample array |
 | `+0x2C` | Edge length |
+
+`0x4BA7B0` adds an edge to a graph. It joins two edges at a node when their ends are less than one metre apart on each axis.
 
 In memory a graph has a list of pointers to its edges at `graph+0x3D28` and their number, a 16-bit value, at `graph+0x41D8`.
 
@@ -208,6 +212,20 @@ Each vehicle entity has a cursor beginning at `E+0xDC`.
 | `0x4CCE60` | Calculate lateral position |
 | `0x4CCF60` | Calculate road alignment |
 | `0x4CD1B0` | Find a suitable spawn point |
+
+### A next edge that leads back
+
+`PathTracker::SelectNextEdge` at `0x4BDD60` lists all edges at the end of the current edge. If the remembered next edge is among them, it keeps that edge and returns. It does not check whether the edge starts there or also ends there.
+
+This goes wrong when a car changes from one road to a parallel road that ends at the same junction, for example from the main road to a short cut. The next edge may still be the main road, which now lies ahead in the wrong direction. The car turns into it, but opponents always drive forwards (`0x4C5650`), so the target jumps back at once.
+
+A distant opponent without physics then swings between two points about two metres apart. It stays there until the race is over.
+
+**Seen in the game.** In a recorded sprint race an opponent swung like this for three and a half minutes, right after an arrest had put it onto a short cut.
+
+**Reproduced offline.** The game's own functions gave the same two points on the same graph. All 24 graphs together have 273 such changes of road, and 239 of them ended this way.
+
+If the next edge does not start at the end of the current one, clear the three fields from `+0xF8` and call `0x4BDD60` again. It then picks an edge that leads on.
 
 ### `PathCursor::SampleAhead`
 

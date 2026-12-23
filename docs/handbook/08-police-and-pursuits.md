@@ -737,6 +737,10 @@ The game prefers an available location at a suitable distance. On an open track,
 
 The examined `Roadblock.playerDistance` value is 300. This is a preferred distance. The game can choose a nearer location if no better alternative exists.
 
+**Seen in the game.** Shortly before the finish of a sprint race no distant location was left. The roadblock appeared 38 metres in front of a car at 167 km/h.
+
+`ChaseManager::CreateRoadblock` at `0x4ABED0` and its callers handle a missing location cleanly. The selection can therefore return 0 instead of a location that is too close.
+
 ### Formations
 
 | Formation | Police cars | Spike strip |
@@ -892,6 +896,20 @@ The rigid body has the same layout as that of a car, with the position at `B+0x2
 | `helicopterMaxFlightTime` | 45 | 2,700 |
 
 The activation path uses the road-based spawn search at `0x4CD1B0`. The recovered placement includes an additional height of 5.5 units and an initial speed of about 44.703 m/s.
+
+### Its own road network
+
+The helicopter does not follow the roads of the race. It uses the second graph in `aipaths.dat`. The number of the graph is a global at `0x69A054` with the value 1, and only `AIHelicopter::vf15` at `0x4B4720` reads it.
+
+This network has gaps. In Tropics it lies more than 100 metres beside some roads, and some of its paths do not join because their ends differ in height. The helicopter also always takes the nearest path (`0x4BB570` without the local search). Where it finds no way to its target, it keeps turning round.
+
+**Seen in the game.** In a recorded race it lost the player 48 seconds after its arrival and then circled up to 1.2 kilometres away. No barrel fell after that.
+
+**Reproduced offline.** Flown along the same recorded drive with the game's own code, it was more than 280 metres away for 15 to 88 percent of the time, depending on where it started.
+
+With the value 0 it follows the road graph. The PlayStation 2 helicopter also follows the roads (`0x1E9150`) and drops its load from a height of 10 metres at most (`0x1E9398`).
+
+### Approach
 
 The helicopter must approach the target before attacking. The identified activation distance is 100.
 
