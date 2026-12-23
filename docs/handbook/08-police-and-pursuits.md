@@ -471,7 +471,17 @@ The ten seconds are therefore the same rule in both versions. In the PC version 
 
 A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels to the left on a screen 640 pixels wide, four times as large and transparent, and arrives after 1.5 seconds. A lost star fades within one second and drifts 50 pixels up or down, in turn.
 
-**Police cars (`0x225078`).** One car follows the player. From the second star on it can be two, but only with two racers or fewer in the race.
+**Police cars (`0x225078`, `0x224A20`).** One car follows the player. From the second star on it can be two, but only with two racers or fewer in the race. When one is gone, the next is parked beside the road 10 seconds later, at least 250 m ahead. It joins when the player passes within 45 m.
+
+**Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
+
+**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15.
+
+**Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
+
+**Map (`0x1BADE8`).** It shows every police car on the road, whoever it is after, and also roadblocks and the helicopter. The PC version filters them, see [the small map](11-rendering-and-effects.md#the-small-map).
+
+**Helicopter strips and roadblocks (`0x1E8040`).** The two are not coordinated. A strip can fall right in front of a roadblock.
 
 **Radar (`0x2274A8`, `0x17BE70`).** The display shows the nearest police car ahead that is not in a pursuit, up to 250 m away. Neither the speed of the player nor a line of sight matters. Each of the ten segments stands for about 23 m. The first five are green, or yellow if the car belongs to a roadblock. The pause between two beeps falls from 0.46 s at one segment to 0.12 s at ten.
 
@@ -657,6 +667,16 @@ The request method is at `0x4A8BB0`.
 Backup uses police cars already prepared for the race. The construction path at `0x4CA0E0` creates a complete police entity and vehicle. Its `-1` argument can refer to role or viewport assignment.
 
 Calling the constructor with `-1` does not provide a general live-spawn facility.
+
+`ChaseManager::PositionBackupCops` at `0x4AD480` puts the new car onto the road 200 m behind the pursued car and gives it 44.7 m/s, or 100 mph, at once. A second car of the same call follows another 5 to 100 m away. The PlayStation 2 version does the opposite: there the next car stands parked ahead, see [the comparison](#comparison-with-the-playstation-2-version).
+
+**Derived from the code.** **Seen in the game** as a police car that appears behind the player as soon as another one is gone.
+
+### A pursuit without a police car
+
+`ChaseManager::UpdateActiveChase`, `ProcessBust` and `EndChase` all work with a pursuit whose car count is zero. Only the radio does not: the call at `0x4AC110` leads to `0x526240`, which asks the first car of the pursuit for its position without a check. A mod that keeps a pursuit alive after the last car is gone has to skip that call.
+
+**Derived from the code.**
 
 ### Waiting time
 

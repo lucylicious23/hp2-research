@@ -20,6 +20,7 @@
 - [World particles](#world-particles)
 - [Skid marks](#skid-marks)
 - [Detail and visibility](#detail-and-visibility)
+- [The small map](#the-small-map)
 
 ## Renderer and drawing order
 
@@ -937,5 +938,24 @@ Increasing it leaves the streaming window, vehicle visibility tests, object cell
 **Tested in the game.** Suppressing this visibility result hides the vehicle model, its shadow and its glows.
 
 Physics, collisions, smoke and skid marks continue. These are separate systems with their own update and drawing paths.
+
+## The small map
+
+`HudMap` draws the track line first and then one kind of car after the other. Each kind is one call of `0x474250`, which goes through the list of drivers and draws an arrow for every match.
+
+| Address | Purpose |
+|---|---|
+| `0x474370` | Draw the map |
+| `0x474250` | Draw all markers of one kind |
+| `0x474611` | The call for the police, kind 3 |
+| `0x4741E0` | Filter: is this police car after one of the players? |
+| `0x473D20` | Colour of a marker |
+| `0x473E30` | Draw one arrow |
+
+Only police cars pass through the filter, and it hides every one that is not after a player. Cars at a roadblock and cars that chase another racer are therefore never shown. The colour function has a dark blue, `0xFF00009F`, for police cars without a pursuit, which the filter makes unreachable in a race.
+
+`0x473E30` reads only two things from the car: the body at `C+0x6E8` and its position at `+0x2A8` of the body. The size of the arrow is at `+0x14` of the style.
+
+**Derived from the code.** The PlayStation 2 version shows all police cars, roadblocks and the helicopter.
 
 [Handbook](README.md) · [Previous: Tracks and streaming](10-tracks-and-streaming.md) · [Next: Audio and music](12-audio-and-music.md)

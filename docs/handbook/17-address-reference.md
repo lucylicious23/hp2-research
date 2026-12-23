@@ -187,6 +187,11 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x536BA0` | Profile application | Method | Apply loaded state |
 | `0x537180` | `SaveGame::CopyProfileBlock` | `T(4)` | Transfer profile block |
 | `0x447E00` | `Profile::AutoSave` | Function | Save after race. Used |
+| `0x473D20` | Map marker colour | `T(8)` | By car: pursuit, police, opponent |
+| `0x473E30` | Map marker | `T(16)` | Draws one arrow |
+| `0x4741E0` | Map filter for police | `T(4)` | Only cars after a player |
+| `0x474250` | Map markers of one kind | `T(12)` | Kind 3 is police |
+| `0x474370` | `HudMap::Render` | Virtual | Track line and all markers |
 | `0x53A5F0` | `Profile::ChdirToProfileDir` | Function | Resolve save directory. Used |
 
 ## Vehicles and models
@@ -450,6 +455,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A9CD0` | `AICop::TryStartPursuit` | `T(8)` | Request pursuit. Used |
 | `0x4A9D80` | `AICop::OnChaseLeft` | Method | Release an officer from a pursuit |
 | `0x4A9FB0` | `AICop::OnCollision` | Method | Pursuit entry and stun |
+| `0x4AA4F0` | `Cop::DetachFromChase` | Method | Clears the siren byte |
+| `0x4AA530` | `Cop::AttachToChase` | Method | Sets the siren byte |
 | `0x4AA960` | Speed trap count | Method | Desired deployments |
 | `0x4AAC10` | `ChaseManager::BeginPursuit` | Method | Level and strategy |
 | `0x4AAD15` | Human target branch | Branch | Level 1 for AI racers |
@@ -471,6 +478,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4AC9A0` | `ChaseManager::CheckRoadblockResult` | Method | Radio and outcome |
 | `0x4ACB10` | `ChaseManager::UpdateHelicopterRequest` | Method | Reserve and activate helicopter |
 | `0x4ACBE0` | `AIChase::LoadChaseDefs` | Method | Police configuration |
+| `0x4AD480` | `ChaseManager::PositionBackupCops` | Method | 200 m behind the pursued car, at 100 mph |
 | `0x4ADF90` | Pursuit tactic | Method | Target lag |
 | `0x4AE140` | Pursuit target calculation | Method | Target point |
 | `0x4AEC10` | Roadblock location clearing | `T(0)` | Remove roadblock. Used |
@@ -778,6 +786,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x5ECF50` | `EAAudio::SetVoicePosition` | Function | Spatial position |
 | `0x5ED000` | `EAAudio::SetVoiceGain` | Function | Voice gain |
 | `0x5ED150` | `EAAudio::StartBankVoice` | Function | Start bank patch |
+| `0x5ED270` | Remove a sound bank | `C(4)` | Stops its voices |
+| `0x5ED460` | Register a sound bank | `C(8)` | Bank data in memory, 8 = success |
 | `0x5ED620` | `EAStream::SetGroupGain` | `C(8)` | Stream volume. Used |
 | `0x5EE210` | `EAStream::ClearGroup` | `C(4)` | Clear streams. Used |
 | `0x5EE910` | `EAStream::GetEntryInfo` | `C(8)` | Stream information |

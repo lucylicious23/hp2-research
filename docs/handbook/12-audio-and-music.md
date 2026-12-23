@@ -453,6 +453,22 @@ The original individual test of a forced siren on an ordinary non-police car was
 
 A permanently forced siren can suppress the ordinary horn.
 
+A police car gets the byte when it joins a pursuit (`0x4AA530`) and loses it when it leaves (`0x4AA4F0`).
+
+`VehicleAudio::SelectNearestCars` at `0x51ACF0` picks the four cars nearest to the camera, and only those have engine and siren sounds. Volume falls with the square of the distance and reaches zero at 75 m, in a replay at 100 m. With a camera at the roadside, a siren in a replay therefore goes silent and comes back although the pursuit never stops.
+
+`SirenAudio::Reset` at `0x51E520` silences all sirens. It runs in every picture while the jump, crash or arrest camera is on.
+
+**Derived from the code.**
+
+### Playing a sound bank from a file
+
+`0x5ED460` registers a sound bank that lies in memory and returns `8` on success; the bank number is written through its first argument. `EAAudio::StartBankVoice` at `0x5ED150` then plays any of its sounds, and `0x5ED270` removes the bank and stops its voices. The table of banks is at `[0x84E4D0]`, with 8 bytes per row, and the number of rows at `0x84E320`. The function does not check whether a row is free and writes in front of the table when there is none.
+
+This makes the sounds of any track available on every other track.
+
+**Derived from the code.**
+
 ### Sound places for cars
 
 The game has engine and horn sounds for only 16 cars. The sound table begins at `0x6A2068`, with `0x14` bytes per entry. The sound bank is the byte at `+0x08`.
