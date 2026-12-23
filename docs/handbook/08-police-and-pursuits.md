@@ -640,9 +640,13 @@ Other tactics can initially calculate a target point with no lag. The steering p
 
 An officer only has the engine of his own car. The game moves him closer without driving only when he is more than 250 metres away.
 
-This explains why officers drop back behind a fast player: in a bend they keep to the road speed, and on a straight their car has to be fast enough.
+This explains why officers drop back behind a fast player. In a fast bend they keep to the road speed, in a tight one they arrive too fast, and on a straight their car has to be fast enough.
 
 **Derived from the code.**
+
+The lower limit is the comparison at `0x4AE88B` with the constant at `0x65DB6C`. It matters in tight bends. The road data does contain low speeds, down to 78 km/h in Alpine and 80 km/h in Tropics. Opponents keep to them, because `0x4C4330` has no such limit, and they also stop accelerating while they steer hard. Officers do neither.
+
+**Measured in a recorded race.** In bends with a radius of 20 to 35 metres the player and the opponents drove about 75 km/h, police cars 107 km/h and at times more than 150 km/h. A police car left the road in the same hairpin in three laps.
 
 ### Strategy selection
 

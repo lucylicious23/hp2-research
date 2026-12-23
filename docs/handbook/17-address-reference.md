@@ -481,7 +481,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4ACBE0` | `AIChase::LoadChaseDefs` | Method | Police configuration |
 | `0x4AD480` | `ChaseManager::PositionBackupCops` | Method | 200 m behind the pursued car, at 100 mph |
 | `0x4ADF90` | Pursuit tactic | Method | Target lag |
-| `0x4AE140` | Pursuit target calculation | Method | Target point |
+| `0x4AE140` | Pursuit target calculation | Method | Target point and speed. Lower limit of 160 km/h at `0x4AE88B` |
 | `0x4AEC10` | Roadblock location clearing | `T(0)` | Remove roadblock. Used |
 | `0x4AEC50` | Location geometry | Method | Road dimensions |
 | `0x4AEDE0` | Roadblock car placement | Method | Formation |
