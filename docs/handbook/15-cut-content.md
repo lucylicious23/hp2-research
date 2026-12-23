@@ -320,6 +320,34 @@ The active vehicle system uses a general smoke emitter with ID 5. Forcing existi
 
 ## Console-related data
 
+### Police radar dial
+
+`FrontEnd\gui\GUIart.viv` contains a round police dial that no interface file names.
+
+| Resource | Content |
+|---|---|
+| `h_cuffo.tpg` | Dial with a car in the middle, direction arcs in front, at the sides and behind, five red lamps and a blue arc |
+| `h_cuffo.8bp.tpg` | The same dial with 8 bits per pixel |
+| `a_cuffbar.lyr` | The blue arc in 20 animation steps |
+
+The race display uses `H_CUFFO_02` instead, the bar with five stars. `HudCopMeter::Update` at `0x453A40` updates it.
+
+The program still contains the text name `kTxtPoliceRadar`. The PlayStation 2 version has a police radar with lamps, so the dial probably belongs to an early form of that display. This origin has not been established.
+
+### Text names of missing features
+
+Several text names in the program belong to features that the PlayStation 2 version has and the PC version lacks.
+
+| Text name | Feature on the PlayStation 2 |
+|---|---|
+| `kTxtZonePreview` | The camera flies ahead along the track |
+| `kTxtZoneFreeze` | The game pauses and the camera circles the car |
+| `kTxtZoneSlomo`, `kTxtSloMo` | Slow motion |
+| `kTxtNitrous` | Nitrous oxide |
+| `kTxtCustomizeHUD` | Several display modes |
+
+Only the names survive. No matching code has been identified in the PC version.
+
 ### GameCube fog
 
 Several `drvpath.ini` files contain settings beginning with `Ngc`.

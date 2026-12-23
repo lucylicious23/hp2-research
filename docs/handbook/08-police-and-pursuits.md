@@ -441,6 +441,24 @@ The speed setting is `Cop.Bust.speed`. The active caller converts the target's s
 
 `GameRules+0x8D8` holds the permitted number of arrests. `0x5035E0` counts them for each participant. `0x4FEE00` then compares the count with the limit. A player above the limit is finished through `Race::FinishParticipant`, which ends the race for them.
 
+The limit is 0 in the normal modes, so the first arrest ends the race.
+
+### Comparison with the PlayStation 2 version
+
+EA Black Box made the PlayStation 2 version with its own engine. No code or data can be shared between the two, but the rules can be compared. The addresses refer to the European program `SLES_507.31`.
+
+| Rule | PC | PlayStation 2 |
+|---|---|---|
+| Arrests until the race is over | 1 | Counted against a limit, three in play |
+| Time below 10 mph beside a police car until the arrest | 3 s | 2 s (`0x22BEA0`) |
+| Ten seconds after a puncture | The handbrake stays on | The player is arrested (`0x22BEA0`) |
+| Flat tyres are repaired | After the arrest of an AI racer and when a race is set up | At the end of the arrest sequence (`0x225878`) |
+| Helicopter weapons | Barrels | Barrels, spike strips and rockets (`0x229678`, `0x1EAB70`) |
+
+The ten seconds are therefore the same rule in both versions. In the PC version the car is stopped and the arrest is left to the police. In the PlayStation 2 version the arrest follows at once, the tyres are whole again afterwards, and the race goes on.
+
+The PlayStation 2 helicopter attacks for the first time after 12 seconds. Each pause is 2 seconds shorter than the one before, down to 6 seconds. Spike strips and rockets are only chosen while the player's tyres are whole.
+
 ### Arrest sequence
 
 | Address | Purpose |
