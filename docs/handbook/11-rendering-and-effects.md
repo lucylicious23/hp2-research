@@ -41,6 +41,16 @@ The published symbol table assigns `Race::RenderFrame` to both `0x4D7E10` and `0
 
 The outer function at `0x4D7E10` iterates the player viewports. The function at `0x4D7710` draws a viewport.
 
+The outer function is called from `0x48ED67` during a race, `0x48AE17` in a replay, `0x48A2A7` at the end of a race, `0x489FE7` with the results and `0x4876D7` on the starting grid. Between these calls and the simulation nothing else moves the scene. What it draws comes from three places:
+
+| Content | Position | Rotation |
+|---|---|---|
+| Car, with wheels, shadow and lamps | Rigid body `+0x2A8` | Rigid body `+0x2B4`, 3 × 3 |
+| Loose object, helicopter | Object `+0x1C` | Object `+0x28`, 3 × 3 |
+| Camera in use | Controller `+0x08` | Target `+0x14`, view angle `+0x20`, up vector `+0x40` |
+
+The rigid bodies lie in a pool of 40 at `0x6E27A0`, `0x2E0` bytes each. The byte at `0x6E2778` plus the index is 0 for a body in use.
+
 The world-render call at `0x4D7ECE` is an important point for lighting changes.
 
 The approximate drawing order is:

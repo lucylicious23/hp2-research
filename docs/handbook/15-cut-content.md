@@ -334,6 +334,27 @@ The race display uses `H_CUFFO_02` instead, the bar with five stars. `HudCopMete
 
 The program still contains the text name `kTxtPoliceRadar`. The PlayStation 2 version shows its [police radar](08-police-and-pursuits.md#comparison-with-the-playstation-2-version) as a bar with ten segments, so the dial may be an earlier form of that display. This origin has not been established.
 
+### Points for driving
+
+The PlayStation 2 version awards points during a race and shows them for a moment (`0x17E3B0`, table at `0x2FBBF0`). The PC version has no such system. Passing a roadblock there only leads to a radio message (`0x4AC9A0`).
+
+| Event | Points |
+|---|---:|
+| Dodge or smash a roadblock | +500 |
+| Lose the police | +2,000 |
+| Hit a police car | −1,000 |
+| Own tyres burst | −500 |
+| Clean lap | +2,000 |
+| Clean section | +500 |
+| Lead the first lap, lead a lap | +1,500, +1,000 |
+| Top speed | +1,000 |
+| Drift | +250 |
+| Jump | 250 per second |
+| Good start | +2,000 |
+| Reset the car | −1,000 |
+
+**Derived from the code** of the PlayStation 2 version.
+
 ### Text names of missing features
 
 Several text names in the program belong to features that the PlayStation 2 version has and the PC version lacks.

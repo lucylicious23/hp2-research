@@ -467,6 +467,8 @@ The ten seconds are therefore the same rule in both versions. In the PC version 
 
 **Stars.** The next star comes after 30, 20 and 40 seconds (`0x31C570`), multiplied by 0.5 to 1.0 depending on the length of the race (`0x229F70`). A collision can skip stars once per pursuit, as long as fewer than three are lit (`0x22ABA0`): hitting a police car makes it three, hitting any other car two. The other car must stand still or drive more slowly ahead of the player (`0x231118`). After an earlier arrest a pursuit begins with two stars (`0x22AFB8`).
 
+A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels to the left on a screen 640 pixels wide, four times as large and transparent, and arrives after 1.5 seconds. A lost star fades within one second and drifts 50 pixels up or down, in turn.
+
 **Police cars (`0x225078`).** One car follows the player. From the second star on it can be two, but only with two racers or fewer in the race.
 
 **Radar (`0x2274A8`, `0x17BE70`).** The display shows the nearest police car ahead that is not in a pursuit, up to 250 m away. Neither the speed of the player nor a line of sight matters. Each of the ten segments stands for about 23 m. The first five are green, or yellow if the car belongs to a roadblock. The pause between two beeps falls from 0.46 s at one segment to 0.12 s at ten.
@@ -500,6 +502,18 @@ The normal calculation first checks whether the absolute speed is below 10 mph. 
 The timer expiry check requires strictly more than 180 global simulation ticks.
 
 The contact grace period at `0x703060` is normally 15 ticks, or 0.25 seconds.
+
+**What the sequence leaves behind.** In the original the race of the player is over after an arrest, so nothing is put back. A mod that lets the race go on has to do it:
+
+| Change | Place | Undo |
+|---|---|---|
+| All vehicles except the player are switched off | Entity `+0xD4` and rigid body `+0x2D8`, for all entries of the list at `0x7033E0` | Restore the values from before the arrest. Regular officers of the pursuit are released and stay off |
+| The radio accepts no more messages | Queue limit at `Speech+0x1C` is 0 after radio event 7 | `Speech::vf05` at `0x523280`, which a restart of the race uses |
+| Sirens are locked, engines are silent | Lock at `0x7F0D5C` | The same function |
+
+Without this the player drives on alone: the opponents stand still, new police cars have no siren and the radio is silent.
+
+**Derived from the code.** The missing opponents, sirens and radio were seen in the game.
 
 The timer separately tracks the start of low speed, the last close officer contact, the current contact state and the speed condition. Brief contact loss and sustained separation can therefore have different effects.
 
@@ -772,6 +786,14 @@ The helicopter manager is `g_helicopterManager` at `0x7031AC`.
 Relevant resource names include `helicopter`, `blades_main`, `blades_tail` and `Tbarrel`.
 
 The `AIHelicopter` object occupies `0x6B4` bytes. The projectile object occupies `0x128` bytes.
+
+### Flight height
+
+The helicopter steers towards a point 3 metres below the road ahead (`+0x134`). Only one rule in `0x4B2040` keeps it in the air: at least 5.5 metres above the ground. It applies only while the height above ground at `+0x1E4` of the rigid body is greater than zero.
+
+The rule is therefore skipped in two cases. Over places without a ground surface, such as closed shortcuts, the height is 0. Once the helicopter is below the ground, on a steep slope for example, the height is negative. In both cases it sinks into the ground.
+
+**Derived from the code.** The helicopter diving into the ground was seen in the game.
 
 ### Helicopter layout
 

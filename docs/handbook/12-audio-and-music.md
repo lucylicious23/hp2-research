@@ -395,6 +395,11 @@ The examined event codes range from zero to `0x1C`.
 | `0x4B1860` | `0x0F` | Helicopter activated |
 | `0x4B1CD0` | `0x1A` | Helicopter deployment ends |
 | `0x4C25F0` | 0 or `0x19` | Player officer support or position |
+| `0x4C2440` | `0x15` | Player officer asks for a roadblock, bank `RoadblockReq` |
+| `0x4C2440` | `0x1C` | Player officer asks for a spike strip, bank `SpikeStripReq` |
+| `0x4C2440` | `0x16` | No roadblock available |
+
+The requests for a roadblock or a strip are heard only when the player drives the police car. In an ordinary pursuit the radio reports a roadblock once it stands. In a replay the function returns at once.
 
 ### Speaker identifiers
 
@@ -445,7 +450,7 @@ The place of a car is its slot at `C+0x6EC`. Nothing checks the limit, because t
 
 A mod with more cars meets two faults. The horn of the car in slot 16 is entry `0x4E`, a siren. The loader also puts the horn of that car into bank `0x1D`, which belongs to the player's own horn. From slot 17 on, the engine banks overwrite other audio data.
 
-**Derived from the code.** **Tested in the game.** With 18 cars, an ordinary opponent honked with a siren.
+**Derived from the code.** **Tested in the game.** With 18 cars, an ordinary opponent honked with a siren. Traffic cars use the same places and are affected in the same way.
 
 The countdown shows a third fault. Before the start, `VehicleAudio::UpdateOpponentSound` at `0x51AF70` plays sound 3 of a car's engine bank at entry `0x26` plus the slot, and starts it again whenever it has ended. For slot 16 that is entry `0x36`, which belongs to `gen.bnk`. Sound 3 of that bank is the "Go" tone of the countdown, so it repeats quietly until the race starts.
 

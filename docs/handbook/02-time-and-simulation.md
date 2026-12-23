@@ -158,6 +158,12 @@ This allows a camera to move while the rest of the simulation remains still. It 
 
 The simulation retains its fixed time steps. A lower time scale causes fewer steps to run per real second.
 
+This is why slow motion looks jerky in the PC version. At a third of the speed only 20 steps per second are left, and loose objects move in every second step only. Every picture in between shows the same positions again. The PlayStation 2 version computes much of its game logic with the real length of a frame instead.
+
+A mod can make it smooth without touching the simulation: it notes the positions after each step, moves cars, objects and cameras between two steps just for drawing, and puts them back afterwards. The places to change are listed under [Race rendering](11-rendering-and-effects.md#race-rendering).
+
+**Derived from the code.** The method was checked with a simulated game loop, not yet in the game.
+
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) supports global time scaling from 0.1× to 2×, bullet time and photo mode.
 
 ### Holding other cars still
