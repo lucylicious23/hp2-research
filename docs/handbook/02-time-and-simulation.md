@@ -64,6 +64,16 @@ Each call can process at most 15 steps, equivalent to 0.25 seconds of simulation
 
 This limits the amount of work that a single frame can spend catching up after a delay.
 
+### A pause inside a step
+
+Item 5 has a side effect. After `Sim::Step`, the branch at `0x4D037F` skips the tick and the race clock while the game is paused. If the pause begins during the step, the work of the step has been done, but its number is used again afterwards. The same tick then runs twice.
+
+The crash camera pauses in this way. It calls `Sim::Pause` from inside the step in which the hit happens.
+
+A normal pause from the menu begins between two steps and is not affected. For the effect on replays, see [Replay system](13-replay-system.md#two-causes-of-a-broken-replay).
+
+**Derived from the code.**
+
 | Render rate | Approximate simulation steps per frame |
 |---:|---:|
 | 120 FPS | Alternating between 0 and 1 |

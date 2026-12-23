@@ -318,7 +318,7 @@ The size and colour come from `[SunGlow]` in `lighting.ini`. The Mediterranean t
 
 **Tested in the game.** With the original method called after the normal sun pass, nothing was visible. This fits the code.
 
-**Not confirmed.** How the sun looks when it is drawn as an ordinary glow in the direction of the light has not been tested. The 3×3 constant at `0x66EAE0`, which the track lights use, suits this call.
+**Tested in the game.** Drawn as an ordinary glow in the direction of the light, 2,000 units from the camera, the glare is visible. The 3×3 constant at `0x66EAE0`, which the track lights use, suits this call. It is only a glare without a disc. The sun itself is painted into the sky picture.
 
 ## Environment reflections
 
@@ -912,7 +912,15 @@ These times come from the game's own code, run outside the game on a current PC.
 
 **Tested in the game.** In a race with several cars nearby and full car detail, 59 to 67% of the whole picture time was spent at this one instruction. The frame rate fell from about 298 to between 65 and 170 fps.
 
-**Not confirmed in the game.** Removing the read and the two writes takes seven bytes. The gain in a race has not been measured yet.
+**Tested in the game.** Removing the read and the two writes takes seven bytes. Races that ran at about 300 fps before now reach 600 to 700 fps on the same PC.
+
+After that, no single instruction stands out any more. The time for a picture grows evenly with the number of cars in view.
+
+| Scene, full car detail | Frame rate | Share of the cars |
+|---|---:|---:|
+| 1 car within 150 metres | 961 fps | 12% |
+| 6 cars, clear weather | 390 to 471 fps | 43 to 57% |
+| 6 cars, thunderstorm drawn by a mod | 282 fps | 60% |
 
 ### Draw distance
 

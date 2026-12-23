@@ -195,6 +195,8 @@ A racer within range can trigger a pursuit when travelling above 60 mph, reversi
 | −15 mph | −24.14 km/h |
 | 10 mph | 16.09 km/h |
 
+No line of sight is tested. An officer notices a racer behind a hill or a building as well. The range grows with speed: at 200 mph and a radar time of 2 seconds it is 400 metres.
+
 ### Radar time
 
 | Difficulty | `Cop.Radar.time` |
@@ -596,6 +598,21 @@ The desired gap is the target's absolute speed multiplied by `Cop.contentLagTime
 
 Other tactics can initially calculate a target point with no lag. The steering path also considers road direction, nearby cars and target movement.
 
+### Speed of a pursuing officer
+
+`AICop::ComputePursuitControls` at `0x4AE140` limits the speed an officer aims for.
+
+| Situation | Limit |
+|---|---|
+| On the way to the target | The greater of the road speed of the driving path and 44.7 m/s (160 km/h) |
+| Next to the target | The greater of the road speed and 1.1 times the target's speed |
+
+An officer only has the engine of his own car. The game moves him closer without driving only when he is more than 250 metres away.
+
+This explains why officers drop back behind a fast player: in a bend they keep to the road speed, and on a straight their car has to be fast enough.
+
+**Derived from the code.**
+
 ### Strategy selection
 
 The following table describes the ordinary strategy choices before resource checks and special overrides.
@@ -722,6 +739,8 @@ The contact calculation transforms the wheel positions and returns a bitmask of 
 The driver logic processes newly affected wheels, records the time, plays the puncture sound and applies tyre damage.
 
 This allows a vehicle to cross a strip with only some of its wheels.
+
+The strip is tested as a box, not as a line. The box is 0.25 metres longer at each end and 0.5 metres deeper on each side than the visible strip, plus the way of the wheel in the next 0.05 seconds. A wheel that passes next to the strip can therefore be punctured. In a run of the original function outside the game, a wheel 0.24 metres beside the end was still counted.
 
 The contact test at `0x4C7430` requires the active flags at `+0xD4` and `+0xE8` and a value other than zero at `+0x11C`. It never reads the roadblock location itself. The accessors at `0x4C71F0` and `0x4C7210` return the fields `+0x34` and `+0x38` of that object, the edge of the driving path and the sample on it. The AI uses them to look for obstacles. A strip placed without the reference is visible but has no effect.
 
@@ -865,6 +884,19 @@ The basic fall-time relationship is approximately the square root of `2×height/
 | Projectile lifetime | 6.0 s |
 
 Changing global gravity also changes the assumptions used for projectile prediction.
+
+The mass is a global at `0x69A108`, the elasticity at `0x69A10C`. The default mass in the program is 250. The `helicopterProjectileMass` of 1,000 in `AIChaseDefs.ini` replaces it, so a barrel weighs almost as much as a car.
+
+When a barrel hits a car, `0x4B4EE0` adds more on top of the collision itself.
+
+| Field of the car's body | Change |
+|---|---|
+| Spin, `+0x14` and `+0x1C` | +1 or −1 each, chosen at random |
+| Upward speed, `+0x0C` | +2 m/s |
+
+Together with the heavy barrel this throws cars a long way. The same function runs at the end of a barrel's life, called at `0x4B50F3` instead of `0x4B5114`.
+
+**Derived from the code.**
 
 **Tested in the game.** A helicopter requested through [HP2Menu](https://github.com/lucylicious23/HP2Menu) entered pursuit and dropped barrels.
 

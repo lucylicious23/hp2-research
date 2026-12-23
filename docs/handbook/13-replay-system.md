@@ -221,6 +221,18 @@ The arrest scene counts simulation steps, not time (`0x545030`). It takes the sa
 
 **Derived from the code.** The missing reset was confirmed by the log of a replay that ended after an arrest.
 
+### Two causes of a broken replay
+
+Both change the simulation by a tiny amount, and the exact comparison ends the replay a few steps later.
+
+**A camera that pauses.** The crash camera pauses the game inside a simulation step. The same tick then runs twice, see [A pause inside a step](02-time-and-simulation.md#a-pause-inside-a-step). In a replay with another camera the step runs once. Replays end shortly after a hard hit, a barrel or a roadblock.
+
+**A new display device.** Direct3D 8 can change the control word of the floating-point unit when a device is created or reset, for example after switching to another window. The simulation then computes with another precision. If this happens during the race, the replay differs from the first step after it. In one log the car was off by 0.000004 metres at the second command.
+
+The control word can be saved before the reset and restored afterwards.
+
+**Derived from the code.** Logs of broken replays match both causes. A repair has not been tested in the game yet.
+
 ### A controlled failure
 
 **Tested in the game.** A deliberate teleport during recording caused the replay to stop at the corresponding point. The recorded test failed at command 738 of 1,449.
@@ -262,7 +274,7 @@ A rounded diagnostic display can show identical numbers for distinct floating-po
 
 The streaming use of bit 0 also explains some apparent input differences.
 
-**Not confirmed.** The first cause of divergence in a controller-only recording remains unresolved. Successful automatic replays driven mainly by the autopilot do not settle this question.
+**Not confirmed.** Whether the [two known causes](#two-causes-of-a-broken-replay) explain every broken controller recording is still open. Successful automatic replays driven mainly by the autopilot do not settle this question.
 
 ## Replay streaming
 

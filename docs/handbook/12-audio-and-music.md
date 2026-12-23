@@ -401,6 +401,24 @@ The examined event codes range from zero to `0x1C`.
 
 The requests for a roadblock or a strip are heard only when the player drives the police car. In an ordinary pursuit the radio reports a roadblock once it stands. In a replay the function returns at once.
 
+### Pursuits of other racers
+
+The player also hears the radio about other racers. This is intended. The speech object holds two speakers.
+
+| Offset | Meaning |
+|---|---|
+| `+0x40` | Unit that speaks about the player's pursuit |
+| `+0x44` | Unit that speaks about the pursuit of another racer |
+| `+0x59` | Set while the player is being pursued |
+
+`ChaseManager::BeginPursuit` at `0x4AAC10` announces the pursuit of another racer only while `+0x59` is zero.
+
+### Late lines
+
+The queue holds up to 22 lines, with the current number at `+0x18` and the limit at `+0x1C`. Lines are played one after another and never expire. When a lot happens at once, a line can be heard long after its event.
+
+**Derived from the code.**
+
 ### Speaker identifiers
 
 | Prefix | Speaker |

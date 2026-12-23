@@ -49,9 +49,9 @@ The effects of `0x2000`, `0x4000` and `0x8000` are partly understood. The exact 
 
 ### Why can controller recordings diverge?
 
-The replay reader's X comparison is known. The first cause of divergence in a controller-only race remains unknown.
+The replay reader's X comparison is known. [Two causes of divergence](13-replay-system.md#two-causes-of-a-broken-replay) have been found: a crash camera that pauses inside a step, and a display device that is reset during the race. Whether they explain every broken recording is open.
 
-A useful comparison would follow the live and replay states from the first accepted command.
+For any case that remains, a useful comparison would follow the live and replay states from the first accepted command.
 
 | Data | Reason to compare it |
 |---|---|
@@ -93,11 +93,10 @@ A general rewind system would need to restore substantially more state than the 
 
 ### Does the sun look right?
 
-The [sun glow](11-rendering-and-effects.md#sun-glow) is always transparent in the original code. The cause is known.
+The [sun glow](11-rendering-and-effects.md#sun-glow) is always transparent in the original code. The cause is known, and a mod can make the glare visible.
 
 The remaining questions concern:
 
-- Its size and colour when it is drawn as an ordinary glow
 - Its position compared with the sun in the sky picture
 - Whether hills and buildings cover it correctly
 
@@ -251,7 +250,7 @@ The following [HP2Menu features](https://github.com/lucylicious23/HP2Menu) still
 | Individual AI settings | Measurable behaviour per driver |
 | Persistent police parameters | Effect and reset behaviour |
 | Track lights | Visible result in sections with actual data |
-| Sun glow | Visible, correctly placed sun |
+| Sun glow | Position compared with the sky picture |
 | Reflections on the paint | Fog and dark sky at night |
 | Full field of 24 vehicles | Memory, geometry cache and frame rate |
 | Reflection freeze | Behaviour with dynamic reflections |

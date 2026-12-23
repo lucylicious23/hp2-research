@@ -58,6 +58,14 @@ The catalogue lives within `VehicleManager`.
 
 The static and runtime catalogues both participate in model selection. A folder on disk alone does not make a vehicle selectable.
 
+### Vehicle class and the choice of opponents
+
+The class code of a model is at `+0x24` of its record, so at `VM+modelId×0x4CC+0x24`. Sports cars use the values `0x26` to `0x2A`.
+
+`0x4FC3E0` chooses the opponents. It takes the lowest class code of the cars that are already chosen and draws the others to match it. A mod that replaces an opponent's model has to compare this code. Otherwise a car of a much faster class can end up in the field.
+
+**Derived from the code.**
+
 ## Model IDs
 
 | ID | Folder | Vehicle |

@@ -92,6 +92,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4CFF50` | `Sim::ResetClocks` | `C(0)` | Reset simulation clocks |
 | `0x4D02F0` | `Sim::FrameUpdate` | `C(0)` | Catch-up loop |
 | `0x4D0370` | Call to `Sim::Step` | Call | Per-tick integration point. Used |
+| `0x4D037F` | Pause test after the step | Branch | Keeps the tick when a step paused the game |
 | `0x4D00A0` | `Sim::Step` | `C(4)` | One simulation tick. Used |
 | `0x4D0206` | Call to `Physics::StepBodies` | Call | Collision pass. Used |
 | `0x4CF4B0` | Simulation events | Function | Process pending events |
@@ -145,6 +146,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x46C150` | `FreeRunScreen::vf14` | Virtual | Configure Free Run |
 | `0x495C60` | `TrackSelectScreen::vf31` | Method | Track selection and Free Run sprint |
 | `0x502A90` | `RaceManager::InitializeRace` | `T(4)` | Create race class |
+| `0x4FC3E0` | Opponent selection | Function | Draws opponents of the same class |
 | `0x4FBD90` | `Race::CountParticipants` | `T(0)` | Calculate field size |
 | `0x4FCE00` | `Race::BuildCopSlots` | `T(4)` | Build participant slots |
 | `0x4FCD30` | Racer slot setup | `T(8)` | Prepare racer |
@@ -516,6 +518,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4B42B0` | Helicopter reservation | Method | Find free helicopter |
 | `0x4B47E0` | `HelicopterProjectile::HelicopterProjectile` | Constructor | Barrel object |
 | `0x4B4AC0` | Projectile activation | Method | Drop barrel |
+| `0x4B4EE0` | Projectile hit | `T(4)` | Extra spin and lift for the car, end of the barrel |
 | `0x4B5030` | `AI::Proto::vf30` | Method | Projectile lifetime and damage |
 
 ### Global police data
