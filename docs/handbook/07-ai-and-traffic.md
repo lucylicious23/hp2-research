@@ -545,11 +545,36 @@ The game prepares traffic cars at level load and reuses them during the race.
 | 3 | 5 s |
 | Other active setting | 20 s |
 
+The function then adds one second for every participant: the sum of the rules fields `+0xAC`, `+0xB0` and `+0xB4`. A single race with opponents and police therefore waits considerably longer than the table suggests.
+
 `TrafficManager::UpdateSpawning` at `0x4CC480` tests whether the current tick has reached the last successful spawn tick plus the interval multiplied by 60.
 
 `TrafficCar::TrySpawnNearPlayer` at `0x4CBED0` attempts to place a car. `Class_00663870::vf03` at `0x4CB620` handles recycling.
 
-The branch at `0x4CC11E` selects between same-direction and opposing traffic using a random comparison against 0.75.
+The spawner walks the road ahead of the player in steps of ten samples (`PathCursor::CountSamplesAhead`, `0x4BE320`). It stops where `GroundCache::ResolveGroundFace` at `0x43B140` finds no loaded ground and uses the last place before that. A new car thus starts at the far end of the loaded track, at 3 m/s.
+
+The branch at `0x4CC11E` selects between same-direction and opposing traffic using a random comparison against 0.75. Up to that value the car faces the player.
+
+The number of cars has a second limit. The geometry cache in `VehicleResource::AcquireGeometry` at `0x432D30` has room for 12 different vehicles and does not check its end, so a larger pool with more models would write past it.
+
+### Traffic on the PlayStation 2
+
+The PlayStation 2 version handles traffic differently, which explains why its roads feel busier. `0x2227E0` moves its cars around instead of waiting for a free one.
+
+| Property | PC | PlayStation 2 |
+|---|---|---|
+| Cars | 4 | 6 |
+| Time between two placements | 5, 10 or 20 s plus one second per participant | 1 to 11 s, `(1 − density) · 15 + 1` |
+| Density by option | – | 0.33, 0.667, 1.0 |
+| Distance of a new car | End of the loaded track | At least 250 m |
+| Opposing traffic | 75 % | 50 % |
+| Speed | From 3 m/s | 24.6 m/s (55 mph) |
+
+In recorded races of comparable length, an average of 0.5 moving traffic cars were within 400 m of the player on the PC, against 4.6 on the PlayStation 2.
+
+This matters for the police as well. In the recorded PlayStation 2 race most wrecked police cars had run into traffic. The closing speed decided the outcome: below 57.5 m/s all seven continued, above it nine of eleven were wrecked.
+
+**Derived from the code; numbers of cars and wrecks measured in recorded races.**
 
 **Tested in the game.** [HP2Menu](https://github.com/lucylicious23/HP2Menu) can change traffic direction, redistribute traffic, adjust density and remove traffic. The small pool limits the visible effect of higher density settings.
 

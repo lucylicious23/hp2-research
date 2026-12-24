@@ -336,24 +336,27 @@ The program still contains the text name `kTxtPoliceRadar`. The PlayStation 2 ve
 
 ### Points for driving
 
-The PlayStation 2 version awards points during a race and shows them for a moment (`0x17E3B0`, table at `0x2FBBF0`). The PC version has no such system. Passing a roadblock there only leads to a radio message (`0x4AC9A0`).
+The PlayStation 2 version awards points during a race. The table at `0x2FBBF0` has 30 entries of 36 bytes each, and `0x17E3B0` and `0x17E558` show them for a moment. The PC version has points for events of the career, but no messages of this kind have been found in it. Passing a roadblock there only leads to a radio message (`0x4AC9A0`).
 
-| Event | Points |
-|---|---:|
-| Dodge or smash a roadblock | +500 |
-| Lose the police | +2,000 |
-| Hit a police car | −1,000 |
-| Own tyres burst | −500 |
-| Clean lap | +2,000 |
-| Clean section | +500 |
-| Lead the first lap, lead a lap | +1,500, +1,000 |
-| Top speed | +1,000 |
-| Drift | +250 |
-| Jump | 250 per second |
-| Good start | +2,000 |
-| Reset the car | −1,000 |
+| Event | Points | Condition |
+|---|---:|---|
+| Beat the cops | +2,000 | The police give up in the last two kilometres of a long race (`0x229FE8`) |
+| Dodge roadblock | +500 | Past a roadblock (`0x229970`) |
+| Clean lap, clean segment | +2,000, +500 | No impact above 8.33 t·m/s, contact with the ground aside |
+| Led first lap, led a lap | +1,500, +1,000 | Only if the lap was not clean |
+| Top speed | +1,000 | 90 % of the car's top speed, 100 % from the second time on. Counted when the car slows down again |
+| Air, big air, huge air | 250 per second | In steps of 50, from 100, 200 and 350 points on |
+| Took 1st to 7th place | +5,000, +2,000, +1,000, +750, +500, +250, +100 | Once per place and race |
+| Start bonus | Sum of these places | For the places already held at the start |
+| 1st to 3rd place bonus | +10,000, +5,000, +2,500 | At the finish |
 
-**Derived from the code** of the PlayStation 2 version.
+The total never falls below zero (`0x17E350`).
+
+Five more entries have text and mostly points, but no call was found that awards them: reset car (−1,000), hit cop car (−1,000), smash roadblock (+500), drift (+250) and "Smack!" (none). Wrecking a police car earns nothing.
+
+Four entries belong to the mode in which you play the police: speeder busted (+2,000), quota filled (+5,000), blew their tires (+500) and blew your tires (−500).
+
+**Derived from the code and data** of the PlayStation 2 version. The running total and the marks for places already taken were also read from its memory during a race.
 
 ### Text names of missing features
 
@@ -385,27 +388,6 @@ The preview flight has a band of fire (`0x161820`, numbers set at `0x167208`). I
 Slow motion and spike strips play the same sound, called `SlomoZone`. In play a heartbeat is heard at that moment.
 
 **Derived from the code** of the PlayStation 2 version. The warp was found in the code only.
-
-### Points for actions
-
-The PlayStation 2 program contains a table of 30 messages with points at `0x2FBBF0`, 36 bytes each. `0x17E3B0` and `0x17E558` show them during a race.
-
-| Message | Points | Message | Points |
-|---|---:|---|---:|
-| Beat the cops | +2000 | Dodge roadblock | +500 |
-| Reset car | −1000 | Smash roadblock | +500 |
-| Hit cop car | −1000 | Air, big air, huge air | +250 each |
-| Clean lap | +2000 | Drift | +250 |
-| Led first lap | +1500 | Start bonus | +2000 |
-| Led a lap | +1000 | Took 1st to 7th place | +5000 to +100 |
-| Top speed | +1000 | 1st to 3rd place bonus | +10000 to +2500 |
-| Clean segment | +500 | Blew your tires | −500 |
-
-As a police officer there are also speeder busted (+2000), quota filled (+5000) and blew their tires (+500). A last message, "Smack!", has no points.
-
-Calls were found for beating the police (`0x229FE8`), a dodged roadblock (`0x229970`) and burst tyres (`0x227758`), and for laps, places, top speed and jumps. None was found for a rammed police car, a smashed roadblock or a drift. The PC version has points for events of the career, but no messages of this kind have been found in it.
-
-**Derived from the code and data.**
 
 ### GameCube fog
 
