@@ -411,7 +411,7 @@ A sentence of `Events.evt` can be sent without `QueueEvent`. The function pointe
 | `0x6A3598` | How each unit calls itself |
 | `0x6A35B0` | Voice of each unit |
 | `0x523320` | `Speech::FindLocation`, stdcall, returns the named place at a position or −1 |
-| `0x523890` | Turns a speed in miles per hour into the value the sentences expect |
+| `0x523890` | Turns a speed in miles per hour into the value the sentences expect, stdcall |
 
 ### The conversation on the PlayStation 2
 
@@ -444,6 +444,8 @@ The player also hears the radio about other racers. This is intended. The speech
 | `+0x59` | Set while the player is being pursued |
 
 `ChaseManager::BeginPursuit` at `0x4AAC10` announces the pursuit of another racer only while `+0x59` is zero. The branch is at `0x4AAF9C`. The PlayStation 2 version has no such condition (`0x22AFB8`) and announces every pursuit.
+
+The arrest of another racer has the same condition. `ChaseManager::ProcessBust` at `0x4AC370` reads `+0x59` at `0x4AC57A`, and the branch at `0x4AC57F` skips the message while the player is pursued.
 
 ### Late lines
 

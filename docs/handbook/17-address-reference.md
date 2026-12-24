@@ -453,6 +453,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A9160` | `AICop::AICop` | Constructor | Police entity |
 | `0x4A9490` | `AICop::UpdateControls` | Method | Police driving |
 | `0x4A9680` | `AICop::UpdateWaitingControls` | Method | Return a waiting officer to duty |
+| `0x4A98C0` | `AICop::UpdateSpeedTrap` | Method | Officer at a speed trap, takes him off again |
 | `0x4A9B00` | `AICop::DetectSpeeder` | Method | Radar detection |
 | `0x4A9CD0` | `AICop::TryStartPursuit` | `T(8)` | Request pursuit. Used |
 | `0x4A9D80` | `AICop::OnChaseLeft` | Method | Release an officer from a pursuit |
@@ -559,6 +560,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x703058` | `g_chase_startPhaseTicks` | `int` | Pursuit starting phase |
 | `0x70305C` | `g_chase_forceCopsWin` | `byte` | Force police victory. Used |
 | `0x703060` | `g_chase_bustContactGraceTicks` | `int` | Arrest contact tolerance |
+| `0x703064` | `g_chase_copBoredomTicks` | `int` | How long an officer waits for a distant racer. Used |
 | `0x703090` | `g_chase_initialSpawnDelayTicks` | `int` | Initial police spawn delay |
 | `0x703094` | `g_chase_maxBackupWaitTicks` | `int` | Maximum backup wait |
 | `0x703098` | `g_chase_minBackupWaitTicks` | `int` | Minimum backup wait |
@@ -663,6 +665,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x53EC99` | Mirror track call | Call | Track sections in the mirror |
 | `0x53ECDD` | Mirror vehicle call | Call | Second vehicle pass in the mirror |
 | `0x54E390` | `EAGLObject::Draw` | Method | Draw a model |
+| `0x55D070` | Find a drawing command | Function | Walks a command stream, no limit. Used |
 | `0x55E550` | `EAGL::DrawPart` | `T(4)` | Draw one part of a model. Used |
 | `0x8465B8` | Projection matrix | `float[16]` | Projection |
 | `0x846638` | `eagl_EAGL__ViewPort__gpViewProjection` | `float[16]` | Combined matrix |

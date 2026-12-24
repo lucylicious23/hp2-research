@@ -126,6 +126,12 @@ Because the source stays in memory, a mod can rewrite the colours of a buffer ri
 
 **Tested in the game.** HP2Menu lets the track light follow the time of day and the weather this way. The tracks are dark and bluish at night, warm at sunrise and sunset, and have no sunny patches in rain and snow.
 
+### Walking through a command stream
+
+The first word of a command holds its length in 32-bit words in the lower half and its number in the upper half. The function at `0x55D070` finds the n-th drawing command of a stream. It steps from command to command by that length, and it has no limit.
+
+**Tested.** A command with length zero that is not a drawing command keeps the function in the same place for ever. The game then hangs without an error message. This happens when a mod writes into memory that already belongs to a model, for instance through the address of a car from the previous race. The function also runs when a model is released, so the hang can appear at the end of a race, long after the wrong write.
+
 ### The four main materials
 
 The track uses eight materials.

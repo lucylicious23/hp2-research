@@ -173,6 +173,19 @@ The game selects an inactive regular officer and assigns an appropriate location
 
 `copSpawnDistanceThreshold=300.0` relates primarily to placement and deployment. Radar detection uses a separate range calculation.
 
+### How long an officer waits
+
+**Derived from the code and compared with recorded races.** A waiting officer does not stay for long. `AICop::UpdateSpeedTrap` at `0x4A98C0` takes him off the road again in two cases.
+
+- The racer he waits for is still more than 300 m away (`copSpawnDistanceThreshold`), and 5 seconds have passed (`copBoredomThreshold`). Both values come from `AI\AIChaseDefs.ini`. The time is stored in ticks at `0x703064`.
+- The racer he waits for has just passed him. The time does not matter then.
+
+Before that the game looks for any player within 300 m. If there is one, the officer stays and the clock starts again. An officer who has just been passed by a computer opponent is therefore removed at once when no player is near.
+
+A speed trap can lie 600 m ahead of the racer. To come within 300 m in 5 seconds he would have to average 216 km/h, so officers at distant traps are often gone before the racer arrives.
+
+The PlayStation 2 version gives the officer 15 seconds (`0x22E798`), and after that he stays as long as a player is within 250 m (`0x22E838`). In one recorded race on that version, 2 of 26 waiting officers were removed.
+
 ### Detecting a speeding racer
 
 `AICop::DetectSpeeder` at `0x4A9B00` requires a suitable officer state, automatic detection, no existing pursuit assignment and an eligible neighbouring racer.
