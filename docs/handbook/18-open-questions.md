@@ -213,10 +213,6 @@ The game contains names for nine officer states. Complete ordinary entry paths f
 
 The original [always gives them level 1](08-police-and-pursuits.md#arresting-an-ai-racer) and never tests them against spike strips. Both can be changed, and opponents then reach higher levels and get flat tyres. The balance remains open: how often strips should catch them, and how long their tyres should stay flat.
 
-### What does the elasticity of a barrel change?
-
-`HelicopterProjectile::Launch` at `0x4B4AC0` copies the [elasticity](08-police-and-pursuits.md#projectile-prediction) from `AIChaseDefs.ini` to `+0x38` of the physics body. The code that reads it there has not been identified. Barrels bounce much more in the PlayStation 2 version.
-
 ### How exactly is the threat radius reduced?
 
 The position factor and base radii are known. The denominator in the position-dependent expression still needs to be tied to the correct race participant count in every mode.

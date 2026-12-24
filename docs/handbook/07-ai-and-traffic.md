@@ -128,6 +128,8 @@ Each file holds two graphs, one after the other. The first is the road network. 
 
 The road network consists of nodes and edges. An edge can represent a main route, alternative road or another available connection.
 
+The files of one environment differ in how the roads are joined. On Parkland and Alpine, the two that were compared, `level00` and `level03` hold a closed circuit without dead ends, for lap races in both directions. `level02` and `level05` hold an open network with dead ends. A tool that follows the roads needs the file of the race it looks at.
+
 The graph base is `A+0x04+graphIndex×0xA460`. An identified edge area begins at `graph+0x41E0`.
 
 ### Edge layout
@@ -393,6 +395,8 @@ The road speed, driver skill, car specification, obstacle avoidance and other sp
 ### What this means on the road
 
 With police in the race, an opponent on the highest difficulty aims for 93% of the advised speed. The median advised speed is about 225 km/h, so most opponents drive around 200 km/h. `AIRacer::vf58` at `0x4C4820` fades the speedup out within the slack of ten seconds, so an opponent close behind the player gets almost nothing of the 15%.
+
+**Derived from the code.** The speedup has a ceiling as well. `AIRacer::ComputeDesiredSpeed` at `0x4C4BB0` multiplies the factors for skill, police, rubber banding, surface and the car's own top speed, and `0x4C4D6C` limits the product to 1.0. An opponent therefore never aims for more than the advised speed of the road, or its own top speed if that is lower. The speedup can only make up for the other reductions. A player who drives faster than the advised speed leaves the field behind on every difficulty.
 
 ### Rubber banding on the PlayStation 2
 

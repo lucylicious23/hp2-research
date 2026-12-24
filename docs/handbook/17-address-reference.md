@@ -401,7 +401,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4C3CF0` | `AIRacer::RecoverOrientation` | Method | Orientation recovery |
 | `0x4C4180` | `AIRacer::vf57` | Method | React to other vehicles |
 | `0x4C4330` | `AIRacer::DriveRaceRoute` | Method | Normal racing |
-| `0x4C4BB0` | `AIRacer::ComputeDesiredSpeed` | `T(4)`, `ST0` | Glue and skill |
+| `0x4C4BB0` | `AIRacer::ComputeDesiredSpeed` | `T(4)`, `ST0` | Glue and skill, at most the advised speed |
 | `0x4C5650` | `AIRacer::vf28` | Method | Forward driving |
 | `0x4C51F0` | `AIRacer::vf55` | Method | React to obstacles, steer around spike strips |
 | `0x4C5A40` | `AIRacer::vf36` | Method | Restore full physics |
@@ -459,7 +459,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4A9FB0` | `AICop::OnCollision` | Method | Pursuit entry and stun |
 | `0x4AA4F0` | `Cop::DetachFromChase` | Method | Clears the siren byte |
 | `0x4AA530` | `Cop::AttachToChase` | Method | Sets the siren byte |
-| `0x4AA960` | Speed trap count | Method | Desired deployments |
+| `0x4AA960` | `ChaseManager::Reset` | Method | Clears all pursuits and officers. Sets the number of speed traps |
 | `0x4AAC10` | `ChaseManager::BeginPursuit` | Method | Level and strategy |
 | `0x4AAD15` | Human target branch | Branch | Level 1 for AI racers |
 | `0x4AB090` | Roadblock availability | `T(4)` | Deployment check. Used |
@@ -481,6 +481,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4ACB10` | `ChaseManager::UpdateHelicopterRequest` | Method | Reserve and activate helicopter |
 | `0x4ACBE0` | `AIChase::LoadChaseDefs` | Method | Police configuration |
 | `0x4AD480` | `ChaseManager::PositionBackupCops` | Method | 200 m behind the pursued car, at 100 mph |
+| `0x4AD8D0` | `AICop::ComputePursuitRoute` | Method | Way to the target. Searches through `0x4BB120` |
 | `0x4ADF90` | Pursuit tactic | Method | Target lag |
 | `0x4AE140` | Pursuit target calculation | Method | Target point and speed. Lower limit of 160 km/h at `0x4AE88B` |
 | `0x4A9E00` | `AICop::vf55` | Method | Obstacle check that leaves out the target of the pursuit |
@@ -552,7 +553,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x69A048` | `g_heli_attackEnableDistance` | `float` | Attack activation distance |
 | `0x69A04C` | `g_heli_projectileDropHeight` | `float` | Drop height |
 | `0x69A108` | `g_heli_projectileMass` | Data | Projectile mass |
-| `0x69A10C` | `g_heli_projectileElasticity` | Data | Projectile elasticity |
+| `0x69A10C` | `g_heli_projectileElasticity` | Data | Projectile elasticity. No effect found |
 | `0x703050` | `g_chase_threatGraceTicks` | `int` | Threat grace period |
 | `0x703054` | `g_heli_activationDelayTicks` | `int` | Activation delay |
 | `0x703058` | `g_chase_startPhaseTicks` | `int` | Pursuit starting phase |

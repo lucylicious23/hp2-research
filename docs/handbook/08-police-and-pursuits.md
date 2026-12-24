@@ -62,6 +62,8 @@ The normal initial target is one active speed trap. A human `PlayerCop` can redu
 
 A police force of several cars therefore need not have several officers waiting visibly on the road at the same time.
 
+**Derived from the code.** `SpeedTrapManager::SelectLocation` at `0x4AF800` looks for a place ahead of a racer who is not being pursued. While every racer nearby is in a pursuit, no officer is posted. A player who is already pursued therefore does not meet parked officers who join in. Reinforcements come through [another path](#backup), from behind.
+
 ### Which races get police
 
 `Race::CountParticipants` at `0x4FBD90` is slot 7 of the race class tables. It reads the police option at `GameRules+0xF4`. If the option is set, the number of officers is `min(8, 12 − humans − opponents)`. `Race::BuildCopSlots` at `0x4FCE00` makes the last two of them roadblock officers. A field of seven opponents is reduced to five.
@@ -681,6 +683,12 @@ The lower limit is the comparison at `0x4AE88B` with the constant at `0x65DB6C`.
 
 **Measured in a recorded race.** In bends with a radius of 20 to 35 metres the player and the opponents drove about 75 km/h, police cars 107 km/h and at times more than 150 km/h. A police car left the road in the same hairpin in three laps.
 
+### The way to the target
+
+**Derived from the code.** `AICop::ComputePursuitRoute` at `0x4AD8D0` has `0x4BB120` search the shortest route over the road graph. The search joins either end of the officer's road with either end of the target's road and does not ask which way the two cars are driving. Near a fork the shortest route can lead back over the junction behind the officer, although the target is ahead. The officer then brakes and turns round.
+
+In five recorded lap races on Parkland and Alpine this happened in 46 to 244 decisions per race.
+
 ### Places around the target
 
 Within 10 metres (`AI+0x14A38`) and at nearly the same speed, a difference of less than 20 per cent, `0x4AE140` no longer aims at a point on the road. It picks one of several places around the target's car. The number of the place is at `Cop+0x244`.
@@ -1004,6 +1012,8 @@ The basic fall-time relationship is approximately the square root of `2×height/
 | Projectile lifetime | 6.0 s |
 
 Changing global gravity also changes the assumptions used for projectile prediction.
+
+**Derived from the code.** The elasticity has no effect. `HelicopterProjectile::Launch` at `0x4B4AC0` copies it to `+0x38` of the physics body, and no code that reads it there was found. How far a barrel bounces is decided by the ground: `Physics::ResolveGroundPenetration` at `0x4D2540` takes the first value of the surface from `Surface::LookupFriction` at `0x43E400` and hands it to `Physics::ResolveWorldImpulse` at `0x4D08A0`. In a recorded race with 23 barrels the highest jump was 1.2 m, half of them stayed below 0.7 m. The mass does have an effect.
 
 The mass is a global at `0x69A108`, the elasticity at `0x69A10C`. The default mass in the program is 250. The `helicopterProjectileMass` of 1,000 in `AIChaseDefs.ini` replaces it, so a barrel weighs almost as much as a car.
 
