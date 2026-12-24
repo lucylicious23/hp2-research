@@ -755,6 +755,25 @@ Contact position, impact direction, velocity, rotation and other body properties
 
 Cars hardly spring back from each other. The original function was run outside the game with two cars of 1.7 tonnes, at 2 to 15 m/s and up to 1.8 metres beside the middle. Between 0 and 3 per cent of the speed came back.
 
+Each body keeps a record of the last contact of a step at `B+0x25C` ([layout](08-police-and-pursuits.md#collision-detection)). The driver and `CarDamage::ProcessCollision` read it later in the same step and divide the impulse by a mass.
+
+### Weight in collisions
+
+The solver only knows the mass from the car's data sheet. Traffic is far lighter than it looks.
+
+| Car | Mass in the PC version |
+|---|---:|
+| Every traffic car except the four below, vans and pick-ups included | 861 kg |
+| Bus, school bus, fire engine, ambulance | 3,000 kg |
+| Crown Victoria as a police car (`car_cop.ini`) | 875 kg |
+| Crown Victoria in `car.ini` | 1,587 kg |
+
+861 kg is the figure of the Lotus Elise. The `car.ini` of the SUV still begins with the comment "Lotus Elise Statistics", so its sheet was copied and never filled in.
+
+The PlayStation 2 version uses 1,250 kg for traffic, 3,500 kg for the buses and 1.5 to 2 tonnes for [police cars](08-police-and-pursuits.md#comparison-with-the-playstation-2-version). In a collision every car counts as at least 1,300 kg (`0x1D8298`, `0x1D8318`), and only 40 per cent of the change in rotation is kept (`0x32EA48`, `0x19CFF8`). This is why cars there are harder to push aside.
+
+**Calculated with the original function.** A Diablo hits a standing van in the middle at 180 km/h. With the PC weight it keeps 112 km/h, with 1,300 kg for the van and 1,700 kg for the Diablo 100 km/h.
+
 ### Ghost mode
 
 The global `-ghost` switch affects vehicle pair checks. Road and wall collisions have additional paths.

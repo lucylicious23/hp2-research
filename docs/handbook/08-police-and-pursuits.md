@@ -475,7 +475,24 @@ A new star flies into its place (`0x17D130`, `0x23B5E0`). It starts 300 pixels t
 
 **Damage to police cars (`0x228310`).** A single hit of 40, 60 or 75 tonne metres per second, depending on the difficulty, puts a police car out of action. Every police car weighs 1.5, 1.75 or 2 tonnes there, whatever the model (`0x31C5B8`), so the limits are a loss of 27, 34 or 38 m/s. A hit against another car counts one and a half times. Hits do not add up. A helicopter barrel reaches 37.5 at most, just below the lowest limit, and the barrels of a roadblock are only pushed aside, so barrels never wreck a police car.
 
-**Ramming (`0x22FF58`, `0x22F598`).** From the third star on, a police car beside the player drives into the player's car with 7, 10 or 15 tonne metres per second. Against other racers it is always 15. Cars lighter than 1.3 tonnes get less of it, in proportion to their weight (`0x1D8318`). The police car stays beside its target for two seconds first, then swings out and back within 1.75 seconds.
+**Manoeuvres of a police car (`0x22FF58`).** Within 40 m of its target a police car runs through a fixed set of states. The distances are measured from middle to middle along the road.
+
+| State | What it does | Goes on when |
+|---|---|---|
+| Behind (`0x22F8D8`) | 6.5 m behind the target | After 3 s without contact, with a chance of 1/3, 1/2 or 1 by difficulty, if one side of the target has 3 m of road (`0x230248`) |
+| Pull out (`0x22F1D8`) | 3 m to the free side, still behind | After 2 s |
+| Beside (`0x22F398`) | Level with the target, 3 m to the side | As soon as it is ahead of the target's middle |
+| Ram (`0x22F598`) | Swings over into the target and back within 1.75 s | After the push, back to beside |
+| Overtake (`0x22FEE0`) | 1.1 times the target's speed | 6 m ahead |
+| Block (`0x22FC20`) | Moves into the target's lane at 1.1 times its speed, then drives half its speed, and wants to stand still if the target is slower than 60 mph | The target has passed |
+
+Without permission to ram the police car always overtakes. From the third star on it rams in 13 of 15 cases, and the second police car of a pursuit always does.
+
+A push in the last quarter of the swing gives the target 7, 10 or 15 tonne metres per second by difficulty, and always 15 to other racers. Cars lighter than 1.3 tonnes get less of it, in proportion to their weight (`0x1D8318`).
+
+`0x1A2110` turns these places into motion. Within 40 m the police car is given a wanted velocity: the target's speed plus one metre per second for each metre that is missing along the road, and 1.5 across it, or 10 while it rams. The PC version has the places, but neither the braking nor this kind of motion, see [places around the target](#places-around-the-target).
+
+**Weight of police cars (`0x22DB20`, `0x31C5B8`).** When a police car is built, its mass and inertia are set to 1.5, 1.75 or 2 tonnes by difficulty, whatever the model.
 
 **Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. After an arrest the dispatcher waits 11 to 67 seconds, depending on the length of the race, before it sends another car. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.
 
@@ -516,7 +533,7 @@ The posts are called `CS_RoadBlock_Barrel` but weigh 10 tonnes each (`0x24F0A8`)
 
 **Loss of control (`0x13BB40`).** A barrel, a rocket or a car of a roadblock takes the throttle away and pulls the handbrake until the car is down to 20 mph. The limit is 3.5 seconds after a barrel or rocket and 5 seconds after a roadblock.
 
-**Derived from the code** of the PlayStation 2 version. The four stars, the three arrests, the radar bar and the loss of control were also seen in play.
+**Derived from the code** of the PlayStation 2 version. The four stars, the three arrests, the radar bar, the loss of control and the police cars that overtake, block and ram were also seen in play.
 
 ### Arrest sequence
 
@@ -647,6 +664,26 @@ This explains why officers drop back behind a fast player. In a fast bend they k
 The lower limit is the comparison at `0x4AE88B` with the constant at `0x65DB6C`. It matters in tight bends. The road data does contain low speeds, down to 78 km/h in Alpine and 80 km/h in Tropics. Opponents keep to them, because `0x4C4330` has no such limit, and they also stop accelerating while they steer hard. Officers do neither.
 
 **Measured in a recorded race.** In bends with a radius of 20 to 35 metres the player and the opponents drove about 75 km/h, police cars 107 km/h and at times more than 150 km/h. A police car left the road in the same hairpin in three laps.
+
+### Places around the target
+
+Within 10 metres (`AI+0x14A38`) and at nearly the same speed, a difference of less than 20 per cent, `0x4AE140` no longer aims at a point on the road. It picks one of several places around the target's car. The number of the place is at `Cop+0x244`.
+
+| Number | Place | Chance |
+|---:|---|---:|
+| 2 | Beside the target, half a metre ahead | 1/3 |
+| 3 | Straight in front of it, one metre between the bumpers | 1/4 |
+| 4 | Level beside it | 1/6 |
+| 5 | Beside it, one metre back | 1/4 |
+| 6 | Straight behind it | Not drawn here |
+
+Beside means half a metre between the two cars. If the target drives more slowly than 80 mph, place 5 becomes 2 and place 6 becomes 3, so the officer moves ahead.
+
+A place is kept for 15 seconds (`Cop+0x250`). After the first 5 seconds the officer aims at the target's car itself instead, for 4 seconds at a time with half a second between (`Cop+0x248`, `Cop+0x254`). This is how officers ram in the PC version. There is no braking in front of the target; the wanted speed stays 1.1 times that of the target.
+
+`AICop::vf55` at `0x4A9E00` leaves the target of the pursuit out of the obstacles an officer steers around. All other cars stay in.
+
+**Derived from the code.**
 
 ### Strategy selection
 

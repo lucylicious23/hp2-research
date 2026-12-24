@@ -380,6 +380,8 @@ The PlayStation 2 program runs all of these effects through one function, `0x177
 | Warp | 2 times normal speed | 4 s |
 | Large jump | 0.4 times normal speed | Until landing, 8 s at most |
 
+The preview flight has a band of fire (`0x161820`, numbers set at `0x167208`). It is a strip of 32 pieces, 1.5 m wide and 1.5 m above the road, with one flame picture stretched over its whole length. The picture moves along the strip 15 times while the strip races ahead. The colour goes from yellow at the front to a transparent dark red. The camera flies about half a metre above it. The motion blur comes from the previous picture, which is blended in (`0x10F238`).
+
 Slow motion and spike strips play the same sound, called `SlomoZone`. In play a heartbeat is heard at that moment.
 
 **Derived from the code** of the PlayStation 2 version. The warp was found in the code only.
