@@ -9,6 +9,7 @@
 - [The active race](#the-active-race)
 - [Progress and lap registration](#progress-and-lap-registration)
 - [Results](#results)
+- [Points](#points)
 - [Free Run](#free-run)
 - [Career events](#career-events)
 - [Profiles and unlocks](#profiles-and-unlocks)
@@ -216,6 +217,7 @@ These are normal race configurations. The underlying arrays have separate [capac
 | `+0x0004` | Ranking criteria |
 | `+0x002C` | Results finalised |
 | `+0x0034` | Mode-specific time limits |
+| `+0x00A4` | Tables with the points for each award |
 | `+0x0248` | Participant records |
 | `+0x5EE8` | Position matrix by lap and participant |
 | `+0x8468` | Positions awarded per lap |
@@ -281,6 +283,8 @@ Each participant has a separate record at `R+0x248+slot×0x3DC`.
 | `+0x3AD` | Additional inactive state |
 | `+0x3AE` | Network-related exclusion |
 | `+0x3B0` | Participant type |
+| `+0x3B4` | Points earned, five sums |
+| `+0x3C8` | Number of awards, five counts |
 
 Changing the live position alone cannot guarantee a win. The results system uses the official participant records.
 
@@ -326,6 +330,60 @@ The game considers eliminations, arrests, completed laps, finish times and the c
 **Tested in the game.** The [instant win feature](https://github.com/lucylicious23/HP2Menu) reports missing laps with projected times through the original lap and result processing. Its confirmed scope is normal races.
 
 Live lap changes, difficulty changes and instant loss have also been tested.
+
+## Points
+
+Every participant has an account of five sums and five counts. `0x503290` adds an award to a sum and raises its count by one. `0x503270` reads a sum.
+
+| Index | Award | Paid by | Amount from |
+|---:|---|---|---|
+| 0 | Finishing place | `Race::BuildResults` | `0x5393E0(place, difficulty)` |
+| 1 | Leading a lap | `0x4FEBC0` | `0x539540(difficulty)` |
+| 2 | Escape from a pursuit | `0x4FEF20`, in the versus class `0x4F9840` | `0x5394F0(level, difficulty)` |
+| 3 | Medal bonus | `Race::BuildResults` | – |
+| 4 | Arrest in a timed police event or a speed trap race ("Tickets Issued") | `0x4FA1C0`, `0x4FB470` | `0x539590(difficulty)` |
+
+The amounts are plain numbers in the race object. `0x539230` fills the tables at `R+0xA4` when the object is constructed.
+
+| Award | Easy | Medium | Hard |
+|---|---:|---:|---:|
+| First place | 1000 | 1500 | 2000 |
+| Second place | 750 | 1000 | 1500 |
+| Third place | 500 | 750 | 1000 |
+| Leading a lap | 50 | 75 | 100 |
+
+`0x4FE810` decides whether a race pays points at all. Split screen, network sessions and mode 5 do not, and the race itself can switch them off through `R+0x8721`.
+
+An escape is reported by `ChaseManager::UpdateActiveChase` at `0x4AC0D0` as soon as `AIChase::UpdateEscapeTimer` returns 2.
+
+### From the race to the profile
+
+1. During the race the counter in the HUD adds up all five sums. It is a `HudText` of type 7 (`+0x140`), handled in `HudText::UpdateRaceValue` at `0x475970`. When the total differs from the last one at `+0x84`, the text flashes.
+2. `Race::Finalize` copies the race with `RaceManager::CloneRaceForResults`. `Race::BuildResults` then works on the copy at `raceManager+0x08` and adds the points for the finishing place there.
+3. `Race::ApplyProfileRewards` at `0x4FF5C0` adds the sums to the NFS points of the profile, and to separate totals for the race type and the game mode.
+4. The reward page at `0x488FF0` lists the sums with their counts.
+
+NFS points buy cars and tracks. The text table also contains "Bonus Points" (`0x5CF`), which the reward page never shows.
+
+### Points on the PlayStation 2
+
+The PlayStation 2 version pays for far more and in larger amounts. Its table is at `0x2FBBF0`.
+
+| Event | Points |
+|---|---:|
+| Finish in first, second, third place | 10000, 5000, 2500 |
+| Taking a place for the first time, first to seventh | 5000, 2000, 1000, 750, 500, 250, 100 |
+| Escape | 2000 |
+| Clean lap | 2000 |
+| Leading the first lap, any other lap | 1500, 1000 |
+| Clean fifth of a point-to-point race | 500 |
+| Dodged roadblock | 500 |
+| Top speed | 1000 |
+| Jump | 250 per second in the air |
+
+Wrecking a police car pays nothing.
+
+**Derived from the code. The awards, the copy and the transfer to the profile were checked by running the game's own functions outside the game.**
 
 ## Free Run
 
@@ -459,6 +517,8 @@ Each profile occupies `0xC3A8` bytes.
 |---|---|
 | `+0x0000` | Driver name, 26 bytes |
 | `+0x1C48` | NFS points |
+| `+0x1C4C` | NFS points by race type |
+| `+0x1C84` | NFS points by game mode |
 | `+0x1CA0` | Vehicle unlocks |
 | `+0x1D26` | Track unlocks |
 | `+0x1D56` | End of the identified track unlock area |

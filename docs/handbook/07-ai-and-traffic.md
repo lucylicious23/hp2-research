@@ -535,7 +535,7 @@ The game prepares traffic cars at level load and reuses them during the race.
 | `+0x23C` | Individual reuse delay |
 | `+0x240` | Traffic speed |
 | `+0x244` | Direction |
-| `+0x248` | Special behaviour state |
+| `+0x248` | Tick until which the car makes way, see below |
 
 `TrafficManager::Initialize` at `0x4CC3D0` calculates the basic interval.
 
@@ -557,6 +557,14 @@ The branch at `0x4CC11E` selects between same-direction and opposing traffic usi
 
 The number of cars has a second limit. The geometry cache in `VehicleResource::AcquireGeometry` at `0x432D30` has room for 12 different vehicles and does not check its end, so a larger pool with more models would write past it.
 
+### Making way for sirens
+
+Traffic pulls over for police cars. `0x4CB6B0` decides and `TrafficCar::vf40` at `0x4CBA30` carries it out.
+
+A car makes way while the current tick is below `E+0x248`, or when a police car with its siren on is within 50 m on the same or a neighbouring road edge. It then wants to drive 6.7 m/s (15 mph) and aims for the edge of the road. Once it is more than 0.75 of the way from the centre to the edge, it stops.
+
+At racing speed 50 m are little more than a second, so the player usually arrives before the road is clear.
+
 ### Traffic on the PlayStation 2
 
 The PlayStation 2 version handles traffic differently, which explains why its roads feel busier. `0x2227E0` moves its cars around instead of waiting for a free one.
@@ -571,6 +579,16 @@ The PlayStation 2 version handles traffic differently, which explains why its ro
 | Speed | From 3 m/s | 24.6 m/s (55 mph) |
 
 In recorded races of comparable length, an average of 0.5 moving traffic cars were within 400 m of the player on the PC, against 4.6 on the PlayStation 2.
+
+It also makes way much earlier (`AIActionPullOver`, `0x1C8400`):
+
+| Property | PC | PlayStation 2 |
+|---|---|---|
+| Distance of the siren | 50 m | 3.5 s at its own speed, at least 100 m |
+| Helicopter | No reaction | Within 150 m |
+| Behaviour | 24 km/h, then stops at the edge | Drives on at about 44 km/h, 2 to 4 m from the edge |
+
+This is why the denser traffic is easier to live with there. In the recorded races one of 37 traffic cars that came past was hit on the PlayStation 2, and one of 11 on the PC with a similar number of cars on the road.
 
 This matters for the police as well. In the recorded PlayStation 2 race most wrecked police cars had run into traffic. The closing speed decided the outcome: below 57.5 m/s all seven continued, above it nine of eleven were wrecked.
 

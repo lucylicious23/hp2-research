@@ -164,6 +164,14 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x5006C0` | `Race::FinishParticipant` | `T(4)` | Finish participant |
 | `0x5005B0` | `Race::GetRaceTime` | `T(0)` | Read race time |
 | `0x5003E0` | `Race::GetDisplayPosition` | `T(4)` | Official position |
+| `0x4FD560` | `Race::BuildResults` | `T(0)` | Ranks and points, on the copy of the race. Used |
+| `0x4FE810` | Points check | `T(0)` | Does this race pay points. Used |
+| `0x4FF5C0` | `Race::ApplyProfileRewards` | `T(0)` | Points to the profile. Used |
+| `0x503270` | Read points | `T(4)` | One of the five sums of a participant |
+| `0x503290` | Add points | `T(8)` | Sum and count of an award. Used |
+| `0x5393E0` | Points for a place | `T(8)` | Place and difficulty |
+| `0x539230` | Fill the point tables | `T(0)` | `R+0xA4` |
+| `0x475970` | `HudText::UpdateRaceValue` | `T(0)` | Numbers in the HUD, the points as type 7. Used |
 | `0x503720` | `RaceParticipant::RegisterLap` | `T(12)` | Store time and position |
 | `0x503EE0` | `SingleRace::vf31` | `T(12)` | Single-race arrest and loss, without a look at the limit. Used |
 | `0x4F9EB0` | `FreeRunRace::FreeRunRace` | Constructor | Disable points |
@@ -420,7 +428,8 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4CD1B0` | Spawn point search | `T(20)` | Path-based placement |
 | `0x4CB410` | `Class_00663870::Class_00663870` | `T(8)` | Construct traffic car |
 | `0x4CB620` | `Class_00663870::vf03` | Method | Recycle traffic. Used |
-| `0x4CBA30` | `TrafficCar::vf40` | Method | Traffic driving |
+| `0x4CB6B0` | Siren check | `T(0)` | Does this traffic car make way |
+| `0x4CBA30` | `TrafficCar::vf40` | Method | Traffic driving. Used |
 | `0x4CBED0` | `TrafficCar::TrySpawnNearPlayer` | Method | Place traffic. Used |
 | `0x4CC11E` | Direction branch | Branch | Select opposing traffic. Used |
 | `0x4CC3B0` | `TrafficManager::RegisterCar` | Method | Register traffic car |
