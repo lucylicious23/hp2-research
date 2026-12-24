@@ -492,6 +492,22 @@ A push in the last quarter of the swing gives the target 7, 10 or 15 tonne metre
 
 `0x1A2110` turns these places into motion. Within 40 m the police car is given a wanted velocity: the target's speed plus one metre per second for each metre that is missing along the road, and 1.5 across it, or 10 while it rams. The PC version has the places, but neither the braking nor this kind of motion, see [places around the target](#places-around-the-target).
 
+**How a police car moves (`0x1A1030`).** This is the greatest difference between the two versions. A police car there is not a car with tyres. It has a kind of movement of its own, called `CopMover`, one of seven that `0x131618` can choose from.
+
+| Property | Value |
+|---|---|
+| Acceleration | 11.25 to 15 m/s² by model, times what is left to its top speed (`0x1A0EA0`) |
+| Top speed | That of the target, less 4.5, 2.2 or 0 m/s by difficulty (`0x2B5808`) |
+| Braking | Up to 40 m/s², reached after half a second |
+| Across, within 40 m of the target | Up to 35 m/s², growing by 150 m/s³ |
+| Across, on the road | No limit. The nose turns by up to 120 degrees per second (`0x1A1BD0`) and the car goes where it points |
+| Aim | The point 20 m ahead on its route |
+| Speed of the road | 1.15, 1.2 or 1.25 times the value stored with the road, by difficulty |
+
+It sees the speed of the player 0.65 s late and the direction 0.25 s late (`0x1A2110`).
+
+A police car therefore cannot skid. It becomes an ordinary car with physics as soon as something touches it or the ground drops away. It goes back after a tenth of a second in which all wheels are down, it turns by no more than one radian per second, and the nose is within 10 degrees of its course or it is slower than 40 mph (`0x22E578`). In the PC version a police car has the same tyres as any other car, which is why it so often loses control when it tries to stay close.
+
 **Weight of police cars (`0x22DB20`, `0x31C5B8`).** When a police car is built, its mass and inertia are set to 1.5, 1.75 or 2 tonnes by difficulty, whatever the model.
 
 **Pursuits of other racers.** At most two run at the same time, with one police car each, and they never end by themselves. A racer who crashes and is put back on the road, lies on the roof, gets stuck or drives on flat tyres for 10 seconds counts as arrested. After an arrest the dispatcher waits 11 to 67 seconds, depending on the length of the race, before it sends another car. One or two arrests in a race are common. In the PC version the escape countdown nearly always ends such a pursuit first.

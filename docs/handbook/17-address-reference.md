@@ -327,6 +327,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x444680` | `Body::IntegrateRotationB` | `C(4)` | 60 Hz vehicle integration |
 | `0x444930` | `Body::PreparePhysicsStep` | `T(0)` | Gravity and contact |
 | `0x4D1290` | `Physics::ResolveBodyPairImpulse` | `C(16)` | Collision impulse |
+| `0x4D3280`, `0x4D34C0` | Box overlap tests | `C` | Middle of a side of one box inside the other. Opposite sign to the test of the corners |
 | `0x4D41C0` | `Physics::SeparateBodyPair` | `C(8)` | Separate bodies |
 | `0x4D4E30` | `Physics::ResolveGroundSupport` | `C(12)` | Friction and support |
 | `0x4D5340` | `Physics::StepBodies` | `C(4)` | Integration and collision. Used |

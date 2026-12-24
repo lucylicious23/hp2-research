@@ -774,6 +774,26 @@ The PlayStation 2 version uses 1,250 kg for traffic, 3,500 kg for the buses and 
 
 **Calculated with the original function.** A Diablo hits a standing van in the middle at 180 km/h. With the PC weight it keeps 112 km/h, with 1,300 kg for the van and 1,700 kg for the Diablo 100 km/h.
 
+### The direction of a push
+
+`Physics::SeparateBodyPair` at `0x4D41C0` finds out whether two boxes overlap, and moves them apart by a thirtieth of a metre at a time along the line between their centres. The direction of the last overlap is then used for the push. Two things go wrong with it.
+
+- **Fast bodies are found too late.** A step is 1/30 s. At 230 km/h a car travels 2.1 m in it and can be deep inside the other one when the overlap is found. The nearest way out is then often sideways. The car slides off instead of being stopped.
+- **The direction can be the wrong way round.** The function first tests the middle of each side of both boxes (`0x4D3280`, `0x4D34C0`), then their corners. The two tests give opposite signs. When the middle of a side is found last, `0x4D1290` takes the two bodies for parting and gives no push at all. That happens when one car runs into another almost exactly in line with it. At an angle of a few degrees a corner is found instead and the push is right.
+
+**Tested with the original functions** outside the game, a car at 230 km/h against a body of ten tonnes, with twelve different starting distances:
+
+| Contact | Speed lost |
+|---|---:|
+| In the middle, in line | 0 km/h |
+| 0.5 m beside the middle, in line | 0 to 183 km/h, moved aside by up to 0.8 m |
+| 1 m beside the middle, in line | 0 to 184 km/h |
+| 0.5 m beside the middle, turned by 30 degrees | 153 to 183 km/h |
+
+**Seen in recorded races.** A car went through a ten-tonne body at 230 km/h without losing speed and was moved 1.2 m aside. Another ran straight into the back of an opponent 20 km/h faster, who gained 2 km/h.
+
+The PlayStation 2 version goes back to the moment of the first touch. It halves the time of the step eight times (function before `0x1D4950`), moves both bodies to that moment and works out the push there.
+
 ### Ghost mode
 
 The global `-ghost` switch affects vehicle pair checks. Road and wall collisions have additional paths.

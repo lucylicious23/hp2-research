@@ -443,7 +443,7 @@ The player also hears the radio about other racers. This is intended. The speech
 | `+0x44` | Unit that speaks about the pursuit of another racer |
 | `+0x59` | Set while the player is being pursued |
 
-`ChaseManager::BeginPursuit` at `0x4AAC10` announces the pursuit of another racer only while `+0x59` is zero.
+`ChaseManager::BeginPursuit` at `0x4AAC10` announces the pursuit of another racer only while `+0x59` is zero. The branch is at `0x4AAF9C`. The PlayStation 2 version has no such condition (`0x22AFB8`) and announces every pursuit.
 
 ### Late lines
 

@@ -386,6 +386,27 @@ Slow motion and spike strips play the same sound, called `SlomoZone`. In play a 
 
 **Derived from the code** of the PlayStation 2 version. The warp was found in the code only.
 
+### Points for actions
+
+The PlayStation 2 program contains a table of 30 messages with points at `0x2FBBF0`, 36 bytes each. `0x17E3B0` and `0x17E558` show them during a race.
+
+| Message | Points | Message | Points |
+|---|---:|---|---:|
+| Beat the cops | +2000 | Dodge roadblock | +500 |
+| Reset car | −1000 | Smash roadblock | +500 |
+| Hit cop car | −1000 | Air, big air, huge air | +250 each |
+| Clean lap | +2000 | Drift | +250 |
+| Led first lap | +1500 | Start bonus | +2000 |
+| Led a lap | +1000 | Took 1st to 7th place | +5000 to +100 |
+| Top speed | +1000 | 1st to 3rd place bonus | +10000 to +2500 |
+| Clean segment | +500 | Blew your tires | −500 |
+
+As a police officer there are also speeder busted (+2000), quota filled (+5000) and blew their tires (+500). A last message, "Smack!", has no points.
+
+Calls were found for beating the police (`0x229FE8`), a dodged roadblock (`0x229970`) and burst tyres (`0x227758`), and for laps, places, top speed and jumps. None was found for a rammed police car, a smashed roadblock or a drift. The PC version has points for events of the career, but no messages of this kind have been found in it.
+
+**Derived from the code and data.**
+
 ### GameCube fog
 
 Several `drvpath.ini` files contain settings beginning with `Ngc`.
