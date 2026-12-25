@@ -40,9 +40,12 @@ The pool contains 40 bodies of `0x2E0` bytes each.
 | `+0x005` | Body-dependent integration selection |
 | `+0x008` | World linear velocity |
 | `+0x014` | World angular velocity |
+| `+0x028` | Kind of body, `0xD7` for a barrel |
+| `+0x03C` | Break-away energy. While it is not 0 the body is held in place, until something with more kinetic energy hits it |
 | `+0x048` | Derived or transposed rotation |
 | `+0x070` | Vehicle orientation component |
 | `+0x1D0` | Copied drag value |
+| `+0x1EC` | Last position with ground below it |
 | `+0x1FC` | `GroundCache` |
 | `+0x208` | Ground normal |
 | `+0x214` | Current ground face |
@@ -776,10 +779,11 @@ The PlayStation 2 version uses 1,250 kg for traffic, 3,500 kg for the buses and 
 
 ### The direction of a push
 
-`Physics::SeparateBodyPair` at `0x4D41C0` finds out whether two boxes overlap, and moves them apart by a thirtieth of a metre at a time along the line between their centres. The direction of the last overlap is then used for the push. Two things go wrong with it.
+`Physics::SeparateBodyPair` at `0x4D41C0` finds out whether two boxes overlap, and moves them apart by a thirtieth of a metre at a time along the line between their centres. The direction of the last overlap is then used for the push. Three things go wrong with it.
 
 - **Fast bodies are found too late.** A step is 1/30 s. At 230 km/h a car travels 2.1 m in it and can be deep inside the other one when the overlap is found. The nearest way out is then often sideways. The car slides off instead of being stopped.
 - **The direction can be the wrong way round.** The function first tests the middle of each side of both boxes (`0x4D3280`, `0x4D34C0`), then their corners. The two tests give opposite signs. When the middle of a side is found last, `0x4D1290` takes the two bodies for parting and gives no push at all. That happens when one car runs into another almost exactly in line with it. At an angle of a few degrees a corner is found instead and the push is right.
+- **The push can go straight up.** Two bodies on the same road stand at almost the same height, so the shortest way apart can be over the top. The push then acts along the vertical axis and does nothing to the movement along the road.
 
 **Tested with the original functions** outside the game, a car at 230 km/h against a body of ten tonnes, with twelve different starting distances:
 
@@ -791,6 +795,8 @@ The PlayStation 2 version uses 1,250 kg for traffic, 3,500 kg for the buses and 
 | 0.5 m beside the middle, turned by 30 degrees | 153 to 183 km/h |
 
 **Seen in recorded races.** A car went through a ten-tonne body at 230 km/h without losing speed and was moved 1.2 m aside. Another ran straight into the back of an opponent 20 km/h faster, who gained 2 km/h.
+
+**The upward push, tested with the original functions** on sloping ground. Two cars side by side were steered into each other at up to 6 m/s and at different angles. Between 43 and 93 per cent of the pushes had no effect sideways. A car at 150 to 210 km/h against a ten-tonne body standing flat on the road drove through it in 64 to 74 of 80 tries, even with the contact worked out at the moment of the first touch. The same thing happened twice in a recorded race: the body moved 1.5 cm and the car lost 1 km/h.
 
 The PlayStation 2 version goes back to the moment of the first touch. It halves the time of the step eight times (function before `0x1D4950`), moves both bodies to that moment and works out the push there.
 

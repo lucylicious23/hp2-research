@@ -399,6 +399,10 @@ The `GroundCache` begins at `B+0x1FC` and occupies `0x54` bytes.
 
 `Body::UpdateGroundAndSafePosition` at `0x442B20` supplies the current position to the ground query.
 
+A body without a road below it is put back to the last position that had one, `B+0x1EC`. If there is no ground there either, a loose object such as a barrel loses its body (`0x433720`). The object stays in the world, but nothing can touch it. Computer-controlled cars only have their physics switched off.
+
+This matters for anything that is placed far ahead of the player, where the ground is not loaded yet. Barrels placed 450 to 930 m away lost their bodies after 0.1 to 0.3 seconds in 17 of 33 cases.
+
 Caching the last successful ground surface avoids repeating the complete search when a body remains on the same road polygon.
 
 ## Ground surface information

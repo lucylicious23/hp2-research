@@ -428,7 +428,7 @@ Argument sizes in these abbreviations are decimal. The same notation applies to 
 | `0x4CD1B0` | Spawn point search | `T(20)` | Path-based placement |
 | `0x4CB410` | `Class_00663870::Class_00663870` | `T(8)` | Construct traffic car |
 | `0x4CB620` | `Class_00663870::vf03` | Method | Recycle traffic. Used |
-| `0x4CB6B0` | Siren check | `T(0)` | Does this traffic car make way |
+| `0x4CB6B0` | Siren check | `T(12)` | Does this traffic car make way |
 | `0x4CBA30` | `TrafficCar::vf40` | Method | Traffic driving. Used |
 | `0x4CBED0` | `TrafficCar::TrySpawnNearPlayer` | Method | Place traffic. Used |
 | `0x4CC11E` | Direction branch | Branch | Select opposing traffic. Used |
